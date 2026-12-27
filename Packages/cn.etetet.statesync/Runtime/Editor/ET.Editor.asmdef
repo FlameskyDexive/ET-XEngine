@@ -1,30 +1,24 @@
 {
     "name": "ET.Editor",
-    "rootNamespace": "",
+    "rootNamespace": "ET",
     "references": [
         "ET.Core",
-        "ET.Hotfix",
-        "ET.HotfixView",
-        "ET.HybridCLR",
         "ET.Init",
         "ET.Init.Editor",
         "ET.Loader",
         "ET.Model",
+        "ET.Hotfix",
         "ET.ModelView",
-        "ET.YIUIFramework",
-        "ET.YooAssets",
-        "Unity.Mathematics",
-        "Unity.ScriptableBuildPipeline",
-        "Unity.ScriptableBuildPipeline.Editor",
-        "Unity.TextMeshPro",
-        "UnityEngine.UI",
-        "ET.YooAssets.Editor"
+        "ET.HotfixView",
+        "ET.XAssets",
+        "ET.HotfixRuntime",
+        "ET.YIUIFramework"
     ],
     "includePlatforms": [
         "Editor"
     ],
     "excludePlatforms": [],
-    "allowUnsafeCode": true,
+    "allowUnsafeCode": false,
     "overrideReferences": false,
     "precompiledReferences": [],
     "autoReferenced": true,

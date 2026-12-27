@@ -1,4 +1,4 @@
-using UnityEngine;
+using XEngine.Runtime;
 
 namespace ET.Client
 {
@@ -8,9 +8,9 @@ namespace ET.Client
         [EntitySystem]
         private static void Awake(this GlobalComponent self)
         {
-            self.Global = GameObject.Find("/Global").transform;
-            self.Unit = GameObject.Find("/Global/Unit").transform;
-            self.GlobalConfig = Resources.Load<GlobalConfig>("GlobalConfig");
+            self.Global = SceneFindHelper.Find("Global")?.Transform;
+            self.Unit = SceneFindHelper.Find("Global/Unit")?.Transform;
+            self.GlobalConfig = GameResources.Load<GlobalConfig>("GlobalConfig");
         }
     }
 }

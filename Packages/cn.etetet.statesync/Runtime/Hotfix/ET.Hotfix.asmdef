@@ -4,28 +4,18 @@
     "references": [
         "ET.Core",
         "ET.Loader",
-        "ET.LSEntity",
         "ET.Model",
-        "ET.Recast",
-        "ET.TrueSync",
-        "Unity.Mathematics",
-        "ET.HybridCLR",
         "ET.Init",
-        "ET.YooAssets"
+        "ET.XAssets",
+        "ET.HotfixRuntime"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
-    "allowUnsafeCode": true,
+    "allowUnsafeCode": false,
     "overrideReferences": false,
     "precompiledReferences": [],
     "autoReferenced": true,
-    "defineConstraints": [
-        "INITED",
-        "IS_COMPILING || UNITY_EDITOR"
-    ],
+    "defineConstraints": [],
     "versionDefines": [],
-    "noEngineReferences": true,
-    "optionalUnityReferences": [],
-    "additionalReferences": [],
-    "compilerOptions": ""
+    "noEngineReferences": false
 }

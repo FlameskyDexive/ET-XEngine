@@ -1,30 +1,36 @@
 ﻿using System;
-using UnityEngine;
-using UnityEngine.Networking;
+using System.Net.Http;
+using XEngine.Runtime.AssetBundles;
 
 namespace ET
 {
     public static class CoroutineHelper
     {
-        // 有了这个方法，就可以直接await Unity的AsyncOperation了
-        public static async ETTask GetAwaiter(this AsyncOperation asyncOperation)
+        public static async ETTask GetAwaiter(this AsyncOperationBase asyncOperation)
         {
+            if (asyncOperation == null || asyncOperation.IsDone)
+            {
+                return;
+            }
+
             ETTask task = ETTask.Create(true);
-            asyncOperation.completed += _ => { task.SetResult(); };
+            asyncOperation.Completed += _ => { task.SetResult(); };
             await task;
         }
-        
+
         public static async ETTask<string> HttpGet(string link)
         {
             try
             {
-                UnityWebRequest req = UnityWebRequest.Get(link);
-                await req.SendWebRequest();
-                return req.downloadHandler.text;
+                using HttpClient httpClient = new();
+                HttpResponseMessage response = await httpClient.GetAsync(link);
+                return await response.Content.ReadAsStringAsync();
             }
             catch (Exception e)
             {
-                throw new Exception($"http request fail: {link.Substring(0,link.IndexOf('?'))}\n{e}");
+                int qIndex = link.IndexOf('?');
+                string prefix = qIndex >= 0 ? link.Substring(0, qIndex) : link;
+                throw new Exception($"http request fail: {prefix}\n{e}");
             }
         }
     }

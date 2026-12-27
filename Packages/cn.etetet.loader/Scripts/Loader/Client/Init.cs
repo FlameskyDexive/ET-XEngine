@@ -1,63 +1,69 @@
 ﻿using System;
 using CommandLine;
-using UnityEngine;
+using XEngine.Runtime;
+using XEngine.Runtime.Resources;
 
 namespace ET.Client
 {
-    public class Init: MonoBehaviour
+    public class Init : MonoBehaviour
     {
-        private void Start()
+        public override void Start()
         {
             this.StartAsync().Coroutine();
         }
-		
+
         private async ETTask StartAsync()
         {
-            DontDestroyOnLoad(gameObject);
-			
+            if (this.GameObject != null)
+            {
+                XEngine.Runtime.Resources.Scene.DontDestroyOnLoad(this.GameObject);
+            }
+
             AppDomain.CurrentDomain.UnhandledException += (sender, e) =>
             {
                 Log.Error(e.ExceptionObject.ToString());
             };
 
-            GlobalConfig globalConfig = Resources.Load<GlobalConfig>("GlobalConfig");
-            // 命令行参数
-            string[] args = { $"--SceneName={globalConfig.SceneName}" };
+            GlobalConfig globalConfig = GameResources.Load<GlobalConfig>("GlobalConfig");
+            string sceneName = globalConfig != null && !string.IsNullOrWhiteSpace(globalConfig.SceneName)
+                ? globalConfig.SceneName
+                : "StateSync";
+
+            string[] args = { $"--SceneName={sceneName}" };
             Parser.Default.ParseArguments<Options>(args)
                     .WithNotParsed(error => throw new Exception($"命令行格式错误! {error}"))
-                    .WithParsed((o)=>World.Instance.AddSingleton(o));
+                    .WithParsed((o) => World.Instance.AddSingleton(o));
 
-
-            
-            // 编辑器模式下如果开启了ENABLE_VIEW使用单线程，WEBGL模式也使用单线程
-#if (ENABLE_VIEW && UNITY_EDITOR) || UNITY_WEBGL
+#if ENABLE_VIEW && XENGINE_EDITOR
             Options.Instance.SingleThread = 1;
 #endif
-            
-            World.Instance.AddSingleton<Logger>().Log = new UnityLogger("None");
+
+            World.Instance.AddSingleton<Logger>().Log = new XEngineLogger("None");
             ETTask.ExceptionHandler += Log.Error;
-			
+
             World.Instance.AddSingleton<TimeInfo>();
             World.Instance.AddSingleton<FiberManager>();
 
             await World.Instance.AddSingleton<ResourcesComponent>().CreatePackageAsync("DefaultPackage", true);
-            
+
             World.Instance.AddSingleton<CodeLoader>().Start().Coroutine();
         }
 
-        private void Update()
+        public override void Update()
         {
-            FiberManager.Instance.Update();
+            ResourcesComponent.Instance?.Tick();
+            FiberManager.Instance?.Update();
         }
 
-        private void LateUpdate()
+        public override void LateUpdate()
         {
-            FiberManager.Instance.LateUpdate();
+            FiberManager.Instance?.LateUpdate();
         }
 
-        private void OnApplicationQuit()
+        public override void OnDispose()
         {
-            World.Instance.Dispose();
+            World.Instance?.Dispose();
+            base.OnDispose();
         }
     }
 }

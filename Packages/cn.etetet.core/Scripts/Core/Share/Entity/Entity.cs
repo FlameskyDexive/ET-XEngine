@@ -38,11 +38,11 @@ namespace ET
             return type.TypeHandle.Value.ToInt64();
         }
         
-#if ENABLE_VIEW && UNITY_EDITOR
+#if ENABLE_VIEW && XENGINE_EDITOR
         [BsonIgnore]
-        [UnityEngine.HideInInspector]
+        [XEngine.Runtime.HideInInspector]
         [MemoryPackIgnore]
-        public UnityEngine.GameObject ViewGO;
+        public XEngine.Runtime.GameObject ViewGO;
 #endif
 
         [MemoryPackIgnore]
@@ -95,17 +95,22 @@ namespace ET
                     this.RegisterSystem();
                 }
 
-#if ENABLE_VIEW && UNITY_EDITOR
+#if ENABLE_VIEW && XENGINE_EDITOR
                 if (value)
                 {
-                    this.ViewGO = new UnityEngine.GameObject(this.ViewName);
+                    this.ViewGO = new XEngine.Runtime.GameObject(this.ViewName);
                     this.ViewGO.AddComponent<ComponentView>().Component = this;
-                    this.ViewGO.transform.SetParent(this.parent == null? 
-                            UnityEngine.GameObject.Find("Global/Scenes").transform : this.parent.ViewGO.transform);
+                    var parentGo = this.parent == null
+                        ? SceneFindHelper.Find("Global/Scenes")
+                        : this.parent.ViewGO;
+                    if (parentGo != null)
+                    {
+                        this.ViewGO.SetParent(parentGo, false);
+                    }
                 }
                 else
                 {
-                    UnityEngine.Object.Destroy(this.ViewGO);
+                    XEngine.Runtime.EngineObject.Destroy(this.ViewGO);
                 }
 #endif
             }
@@ -232,10 +237,15 @@ namespace ET
                     this.IScene = this.parent.iScene;
                 }
 
-#if ENABLE_VIEW && UNITY_EDITOR
+#if ENABLE_VIEW && XENGINE_EDITOR
                 this.ViewGO.GetComponent<ComponentView>().Component = this;
-                this.ViewGO.transform.SetParent(this.parent == null ?
-                        UnityEngine.GameObject.Find("Global").transform : this.parent.ViewGO.transform);
+                var globalParent = this.parent == null
+                    ? SceneFindHelper.Find("Global")
+                    : this.parent.ViewGO;
+                if (globalParent != null)
+                {
+                    this.ViewGO.SetParent(globalParent, false);
+                }
                 foreach (Entity child in this.Children.Values)
                 {
                     child.ViewGO.transform.SetParent(this.ViewGO.transform);

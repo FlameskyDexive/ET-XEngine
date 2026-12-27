@@ -4,19 +4,15 @@
     "references": [
         "ET.Core",
         "ET.Loader",
-        "ET.Model",
-        "Unity.Mathematics"
+        "ET.Model"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
-    "allowUnsafeCode": true,
+    "allowUnsafeCode": false,
     "overrideReferences": false,
     "precompiledReferences": [],
     "autoReferenced": true,
-    "defineConstraints": [
-        "INITED",
-        "IS_COMPILING || UNITY_EDITOR"
-    ],
+    "defineConstraints": [],
     "versionDefines": [],
-    "noEngineReferences": true
+    "noEngineReferences": false
 }

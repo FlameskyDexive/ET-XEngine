@@ -1,18 +1,15 @@
 using System;
 using XEngine.Runtime;
-using UnityEngine;
 
 namespace ET
 {
-    [DisallowMultipleComponent]
     [AddComponentMenu("")]
     public partial class YIUIGameObjectEntityRef : MonoBehaviour
     {
         public EntityRef<Entity> EntityRef;
         public Entity Entity => EntityRef;
 
-        #if ENABLE_VIEW && UNITY_EDITOR
-
+#if ENABLE_VIEW && XENGINE_EDITOR
         [NonSerialized]
         private GameObject m_ViewGO;
 
@@ -33,6 +30,6 @@ namespace ET
                 return m_ViewGO;
             }
         }
-        #endif
+#endif
     }
 }

@@ -1,22 +1,20 @@
-#if ENABLE_VIEW && UNITY_EDITOR
+#if ENABLE_VIEW && XENGINE_EDITOR
 using System;
 using System.Collections.Generic;
 using System.Reflection;
 using XEngine.Runtime;
-using UnityEngine;
 
 namespace ET
 {
     [HideMonoScript]
     public class ComponentView : MonoBehaviour
     {
-        // 你的 Entity 对象
         public EntityRef<Entity> Component
         {
             get;
             set;
         }
-        
+
         [ShowInInspector, DisplayAsString]
         public long InstanceId => this.Entity?.InstanceId ?? 0;
 
@@ -33,7 +31,7 @@ namespace ET
                 this.RefreshDebugMembers();
                 return this.properties;
             }
-            set // 这里不能删除，删除后会变成无法编辑
+            set
             {
             }
         }
@@ -48,8 +46,8 @@ namespace ET
         [PropertyOrder(100)]
         private Entity Entity
         {
-            get => Component;
-            set => Component = value;
+            get => this.Component;
+            set => this.Component = value;
         }
 
         [InlineProperty, HideLabel, HideReferenceObjectPicker]
@@ -84,6 +82,7 @@ namespace ET
                     {
                         return default;
                     }
+
                     object value;
                     try
                     {
@@ -94,10 +93,12 @@ namespace ET
                         Log.Warning($"[ComponentView] 读取调试字段失败: {this.property?.DeclaringType?.FullName}.{this.property?.Name} {ex.GetType().Name} {ex.Message}");
                         return default;
                     }
+
                     if (value == null)
                     {
                         return default;
                     }
+
                     return (T)value;
                 }
                 set
@@ -109,6 +110,7 @@ namespace ET
                         {
                             return;
                         }
+
                         this.property.SetValue(target, value);
                     }
                     catch (Exception ex)
@@ -164,7 +166,6 @@ namespace ET
                 }
             }
         }
-
     }
 }
 #endif

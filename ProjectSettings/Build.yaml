@@ -21,6 +21,7 @@ PlatformProfiles:
         $values:
           - "INITED"
           - "ENABLE_VIEW"
+          - "ET10"
       $id: 5
       $type: "XEngine.Editor.Build.DesktopBuildProfile, XEngine.Editor"
 $id: 1

@@ -1,4 +1,4 @@
-using UnityEngine;
+using XEngine.Runtime;
 
 namespace ET
 {
@@ -8,22 +8,22 @@ namespace ET
         Server = 2,
         ClientServer = 3,
     }
-    
+
     public enum BuildType
     {
         Debug,
         Release,
     }
-    
-    [CreateAssetMenu(menuName = "ET/CreateGlobalConfig", fileName = "GlobalConfig", order = 0)]
-    public class GlobalConfig: ScriptableObject
+
+    [CreateAssetMenu("ET/CreateGlobalConfig", Order = 0)]
+    public class GlobalConfig : ScriptableObject
     {
-        public CodeMode CodeMode;
+        public CodeMode CodeMode = CodeMode.ClientServer;
 
-        public string SceneName;
+        public string SceneName = "StateSync";
 
-        public string Address;
+        public string Address = "127.0.0.1:30002";
 
-        public bool EditorScripts;
+        public bool EditorScripts = true;
     }
 }

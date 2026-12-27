@@ -1,9 +1,7 @@
 {
     "name": "ET.Core",
     "rootNamespace": "ET",
-    "references": [
-        "ET.MemoryPack"
-    ],
+    "references": [],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": true,

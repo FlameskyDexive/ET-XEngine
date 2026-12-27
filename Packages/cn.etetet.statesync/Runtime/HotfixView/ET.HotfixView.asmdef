@@ -2,37 +2,23 @@
     "name": "ET.HotfixView",
     "rootNamespace": "ET",
     "references": [
-        "Cinemachine",
-        "DamageNumbersPro",
         "ET.Core",
-        "ET.Hotfix",
         "ET.Init",
         "ET.Loader",
-        "ET.LSEntity",
         "ET.Model",
+        "ET.Hotfix",
         "ET.ModelView",
-        "ET.ReferenceCollector",
-        "ET.TrueSync",
-        "ET.YIUIFramework",
-        "ET.YooAssets",
-        "Unity.InputSystem",
-        "Unity.Mathematics",
-        "Unity.TextMeshPro",
-        "ET.HybridCLR"
+        "ET.XAssets",
+        "ET.HotfixRuntime",
+        "ET.YIUIFramework"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
-    "allowUnsafeCode": true,
+    "allowUnsafeCode": false,
     "overrideReferences": false,
     "precompiledReferences": [],
     "autoReferenced": true,
-    "defineConstraints": [
-        "INITED",
-        "IS_COMPILING || UNITY_EDITOR"
-    ],
+    "defineConstraints": [],
     "versionDefines": [],
-    "noEngineReferences": false,
-    "optionalUnityReferences": [],
-    "additionalReferences": [],
-    "compilerOptions": ""
+    "noEngineReferences": false
 }

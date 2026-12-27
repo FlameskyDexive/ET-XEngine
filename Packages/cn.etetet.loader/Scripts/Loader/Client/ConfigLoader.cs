@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
-using UnityEngine;
+using XEngine.Runtime.Resources;
 
 namespace ET
 {
@@ -40,7 +40,7 @@ namespace ET
             {
                 TextAsset dll = await ResourcesComponent.Instance.LoadAssetAsync<TextAsset>("ET.Config.dll");
                 TextAsset pdb = await ResourcesComponent.Instance.LoadAssetAsync<TextAsset>("ET.Config.pdb");
-                configAssembly = Assembly.Load(dll.bytes, pdb.bytes);
+                configAssembly = HotfixRuntimeLoader.LoadSingle(dll.Bytes, pdb.Bytes);
             }
 
             return ConfigLoaderHelper.CreateConfigFactories(configAssembly.GetTypes());

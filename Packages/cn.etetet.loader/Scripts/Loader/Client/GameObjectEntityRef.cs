@@ -1,15 +1,15 @@
-﻿using UnityEngine;
+﻿using XEngine.Runtime;
 
 namespace ET
 {
-    public class GameObjectEntityRef: MonoBehaviour
+    public class GameObjectEntityRef : MonoBehaviour
     {
         private EntityRef<Entity> entityRef;
-        
-#if UNITY_EDITOR && ENABLE_VIEW
+
+#if XENGINE_EDITOR && ENABLE_VIEW
         public GameObject gameObjectRef;
 #endif
-        
+
         public Entity Entity
         {
             get
@@ -20,8 +20,9 @@ namespace ET
             {
                 this.entityRef = value;
 
-#if UNITY_EDITOR && ENABLE_VIEW
-                this.gameObjectRef = value.ViewGO;
+#if XENGINE_EDITOR && ENABLE_VIEW
+                Entity entity = value;
+                this.gameObjectRef = entity?.ViewGO;
 #endif
             }
         }
