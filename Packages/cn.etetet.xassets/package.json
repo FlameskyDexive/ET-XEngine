@@ -1,0 +1,9 @@
+{
+  "name": "cn.etetet.xassets",
+  "displayName": "ET.XAssets",
+  "version": "4.0.0",
+  "description": "XEngine XAssets resource management bridge for ET11.",
+  "dependencies": {
+    "cn.etetet.core": "4.0.0"
+  }
+}

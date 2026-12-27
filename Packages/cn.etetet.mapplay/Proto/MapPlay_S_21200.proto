@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package ET;
+
+// ResponseType Map2G_Logout
+message G2Map_Logout // ILocationRequest
+{
+	int32 RpcId = 1;
+}
+
+message Map2G_Logout // ILocationResponse
+{
+	int32 RpcId = 1;
+	int32 Error = 2;
+	string Message = 3;
+}

@@ -1,0 +1,31 @@
+{
+"Id": 2,
+"Name": "Loader",
+"Level": 1,
+"ScriptsReferences": {
+  "ModelView": [
+    "ET.Loader",
+    "ET.Init"
+  ],
+  "Model": [
+    "ET.Core",
+    "Unity.Mathematics",
+    "ET.YooAssets"
+  ],
+  "HotfixView": [
+    "ET.Core",
+    "Unity.Mathematics",
+    "ET.Loader",
+    "ET.Model",
+    "ET.Hotfix",
+    "ET.ModelView",
+    "ET.YooAssets",
+    "ET.Init"
+  ],
+  "Hotfix": [
+    "ET.Core",
+    "Unity.Mathematics",
+    "ET.Model"
+  ]
+}
+}

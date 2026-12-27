@@ -1,0 +1,20 @@
+{
+  "name": "cn.etetet.achievement",
+  "displayName": "ET.Achievement",
+  "version": "4.0.0",
+  "description": "ET框架成就系统模块，提供完整的成就管理、进度追踪和奖励发放功能",
+  "author": {
+    "name": "tanghai",
+    "url": "https://github.com/egametang/ET"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/egametang/ET"
+  },
+  "relatedPackages": {},
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com/@ET-Packages"
+  },
+  "dependencies": {
+  }
+}

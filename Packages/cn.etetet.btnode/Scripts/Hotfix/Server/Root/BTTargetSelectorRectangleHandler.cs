@@ -1,0 +1,36 @@
+using System.Collections.Generic;
+using XEngine.Vector;
+
+namespace ET.Server
+{
+    public class BTTargetSelectorRectangleHandler: ABTHandler<TargetSelectorRectangle>
+    {
+        protected override int Run(TargetSelectorRectangle node, BTEnv env)
+        {
+            Buff buff = env.GetEntity<Buff>(node.Buff);
+            SpellTargetComponent spellTargetComponent = buff.GetBuffData().GetComponent<SpellTargetComponent>();
+
+            Unit caster = buff.GetCaster();
+            spellTargetComponent.Position = caster.Position;
+
+            Dictionary<long, EntityRef<AOIEntity>> seeUnits = caster.GetComponent<AOIEntity>().GetSeeUnits();
+
+            Float3 pos = caster.Position;
+
+            foreach ((long _, AOIEntity aoiEntity) in seeUnits)
+            {
+                Unit unit = aoiEntity.Unit;
+                if (!unit.UnitType.IsSame(node.UnitType))
+                {
+                    continue;
+                }
+                if (Maths.Distance(pos, unit.Position) > 5f)
+                {
+                    continue;
+                }
+                spellTargetComponent.Units.Add(aoiEntity.Unit.Id);
+            }
+            return 0;
+        }
+    }
+}

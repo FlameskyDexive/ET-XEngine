@@ -1,0 +1,48 @@
+# IDE
+.vs/
+.idea/
+_ReSharper.CSharp/
+*.user
+*.suo
+*.DotSettings.user
+
+# Excel temp
+~$*.xlsx
+
+# XEngine & Build caches
+/Bundles
+/Builds
+/Library
+/Logs
+/Log
+/Temp
+/UserSettings
+/Bin
+/bin
+/obj
+/**/bin/
+/**/obj/
+/Release
+/Publish
+*/Temp/
+*/TestResults/
+/Tools/MongoDB
+/MongoDB/
+.objs/
+.DS_Store
+
+# Generated project files (XEngine ScriptCompiler & CodeMode)
+/*.csproj
+/*.slnx
+AssemblyReference.asmref
+MainPackage.txt
+/ET.sln
+*.mainpackage_link_tmp
+*.MainPackage.g.props
+
+# Generated runtime code caches
+Assets/Bundles/Code/*
+Assets/Generate/Model/Proto*
+Assets/Generate/Model/Excel*
+.omx/
+.worktrees/

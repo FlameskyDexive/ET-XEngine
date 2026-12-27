@@ -1,0 +1,13 @@
+{
+  "Id": 7,
+  "Name": "XAssets",
+  "Level": 2,
+  "ScriptsReferences": {
+    "ModelView": [
+      "ET.XAssets"
+    ],
+    "HotfixView": [
+      "ET.XAssets"
+    ]
+  }
+}

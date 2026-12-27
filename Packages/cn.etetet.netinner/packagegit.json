@@ -1,0 +1,19 @@
+{
+"Id": 28,
+"Name": "NetInner",
+"Level": 3,
+"ScriptsReferences": {
+  "ModelView": [
+    "ET.Core"
+  ],
+  "Model": [
+    "ET.Core"
+  ],
+  "HotfixView": [
+    "ET.Core"
+  ],
+  "Hotfix": [
+    "ET.Core"
+  ]
+}
+}

@@ -1,0 +1,19 @@
+using XEngine.Vector;
+
+namespace ET
+{
+    public class BTTargetInFrontOfCasterHandler: ABTHandler<BTTargetInFrontOfCaster>
+    {
+        protected override int Run(BTTargetInFrontOfCaster node, BTEnv env)
+        {
+            Unit caster = env.GetEntity<Unit>(node.Caster);
+            Unit target = env.GetEntity<Unit>(node.Target);
+            float v = Maths.Dot(caster.Forward, target.Position - caster.Position);
+            if (v < 0)
+            {
+                return TextConstDefine.SpellCast_TargetNotInFrontOfCaster;
+            }
+            return 0;
+        }
+    }
+}

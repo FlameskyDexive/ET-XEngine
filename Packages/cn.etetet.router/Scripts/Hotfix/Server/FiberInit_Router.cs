@@ -1,0 +1,35 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Net;
+
+namespace ET.Server
+{
+    [Invoke(SceneType.Router)]
+    public class FiberInit_Router: AInvokeHandler<FiberInit, ETTask>
+    {
+        public override async ETTask Handle(FiberInit fiberInit)
+        {
+            Scene root = fiberInit.Fiber.Root;
+            root.AddComponent<MailBoxComponent, int>(MailBoxType.UnOrderedMessage);
+            root.AddComponent<TimerComponent>();
+            root.AddComponent<CoroutineLockComponent>();
+            root.AddComponent<ProcessInnerSender>();
+            root.AddComponent<MessageSender>();
+
+            AddressSingleton addressSingleton = root.GetSingleton<AddressSingleton>();
+            int outerPort = AddressHelper.GetSceneOuterPort(root.Fiber(), root.Name.GetSceneConfigName());
+            string innerIP = addressSingleton.InnerIP;
+            IPEndPoint outerIPOutPort = new Address(addressSingleton.OuterIP, outerPort);
+            
+            // 开发期间使用OuterIPPort，云服务器因为本机没有OuterIP，所以要改成InnerIPPort，然后在云防火墙中端口映射到InnerIPPort
+            RouterComponent routerComponent = root.AddComponent<RouterComponent, IPEndPoint, string>(outerIPOutPort, innerIP);
+            
+            // 注册服务发现
+            ServiceDiscoveryProxy serviceDiscoveryProxy = root.AddComponent<ServiceDiscoveryProxy>();
+            await serviceDiscoveryProxy.RegisterToServiceDiscovery(new StringKV()
+            {
+                { ServiceMetaKey.OuterIPOuterPort, $"{routerComponent.GetBindPoint()}" }
+            });
+        }
+    }
+}

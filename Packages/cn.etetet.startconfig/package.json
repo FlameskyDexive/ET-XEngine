@@ -1,0 +1,24 @@
+{
+  "name": "cn.etetet.startconfig",
+  "displayName": "ET.StartConfig",
+  "version": "2.0.1",
+  "unity": "2022.3",
+  "description": "\u670d\u52a1\u5668\u8d77\u670d\u914d\u7f6e",
+  "author": {
+    "name": "tanghai",
+    "url": "https://github.com/egametang/ET"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/egametang/ET"
+  },
+  "relatedPackages": {},
+  "dependencies": {
+    "cn.etetet.core": "4.0.0",
+    "cn.etetet.config": "4.0.0",
+    "cn.etetet.proto": "4.0.0"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com/@ET-Packages"
+  }
+}

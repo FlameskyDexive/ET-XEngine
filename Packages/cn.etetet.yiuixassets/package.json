@@ -1,0 +1,12 @@
+{
+  "name": "cn.etetet.yiuixassets",
+  "displayName": "ET.YIUI.XAssets",
+  "version": "4.0.0",
+  "category": "UI/YIUI",
+  "description": "YIUI XAssets resource loader integration for XEngine.",
+  "dependencies": {
+    "cn.etetet.core": "4.0.0",
+    "cn.etetet.xassets": "4.0.0",
+    "cn.etetet.yiuiframework": "4.0.0"
+  }
+}

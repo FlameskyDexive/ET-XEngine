@@ -1,0 +1,25 @@
+{
+  "name": "cn.etetet.loader",
+  "displayName": "ET.Loader",
+  "version": "2.0.7",
+  "unity": "2022.3",
+  "description": "et\u6846\u67b6\u6838\u5fc3\uff0c\u662f\u4e00\u4e2a\u52a0\u8f7d\u5668\uff0c\u7528\u4e8e\u52a0\u8f7dmodel modelview hotfix hotfixview",
+  "author": {
+    "name": "tanghai",
+    "url": "https://github.com/egametang/ET"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/egametang/ET"
+  },
+  "relatedPackages": {},
+  "dependencies": {
+    "cn.etetet.core": "2.0.8",
+    "cn.etetet.startconfig": "2.0.1",
+    "cn.etetet.xassets": "2.3.14"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com/@ET-Packages"
+  }
+}
+

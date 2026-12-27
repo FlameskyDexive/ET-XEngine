@@ -1,0 +1,10 @@
+{
+  "name": "cn.etetet.bridge",
+  "displayName": "ET.Bridge",
+  "version": "4.0.0",
+  "description": "XEngine Editor local file IPC bridge and CLI tool for ET11.",
+  "dependencies": {
+    "cn.etetet.core": "4.0.0",
+    "cn.etetet.proto": "4.0.0"
+  }
+}

@@ -1,0 +1,18 @@
+﻿using System.Collections.Generic;
+
+namespace ET.Server
+{
+    [NumericWatcher(SceneType.Map, NumericType.HP)]
+    public class NumericChange_DamageRemoveBuff: INumericWatcher
+    {
+        public void Run(Unit unit, NumbericChange args)
+        {
+            if (args.New >= args.Old)
+            {
+                return;
+            }
+
+            BuffHelper.RemoveBuffFlag(unit, BuffFlags.DamageRemove);
+        }
+    }
+}

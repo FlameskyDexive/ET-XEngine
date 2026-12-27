@@ -1,0 +1,27 @@
+{
+  "name": "cn.etetet.quest",
+  "displayName": "ET.Quest",
+  "version": "4.0.0",
+  "description": "ET\u6846\u67b6\u4efb\u52a1\u7cfb\u7edf\u6a21\u5757\uff0c\u63d0\u4f9b\u5b8c\u6574\u7684\u4efb\u52a1\u7ba1\u7406\u3001\u76ee\u6807\u8ffd\u8e2a\u548c\u8fdb\u5ea6\u76d1\u63a7\u529f\u80fd",
+  "author": {
+    "name": "tanghai",
+    "url": "https://github.com/egametang/ET"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/egametang/ET"
+  },
+  "relatedPackages": {},
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com/@ET-Packages"
+  },
+  "dependencies": {
+    "cn.etetet.config": "2.0.0",
+    "cn.etetet.login": "2.0.1",
+    "cn.etetet.map": "1.0.0",
+    "cn.etetet.proto": "4.0.0",
+    "cn.etetet.spell": "4.0.0",
+    "cn.etetet.unit": "2.0.0",
+    "cn.etetet.core": "4.0.0"
+  }
+}

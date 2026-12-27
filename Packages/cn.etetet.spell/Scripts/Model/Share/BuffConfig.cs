@@ -1,0 +1,148 @@
+using System;
+using System.Collections.Generic;
+using MongoDB.Bson.Serialization.Attributes;
+using MongoDB.Bson.Serialization.Options;
+using XEngine.Runtime;
+
+namespace ET
+{
+    [ConfigProcess(ConfigType.Code)]
+    public partial class BuffConfigCategory : Singleton<BuffConfigCategory>, IConfig
+    {
+        [BsonElement]
+        [BsonDictionaryOptions(DictionaryRepresentation.ArrayOfArrays)]
+        private Dictionary<int, BuffConfig> _dataMap = new();
+
+        public BuffConfigCategory(System.Collections.Generic.Dictionary<int, ET.BuffConfig> dataMap)
+        {
+            _dataMap = dataMap;
+        }
+        
+        public void Add(BuffConfig buffConfig)
+        {
+            this._dataMap.Add(buffConfig.Id, buffConfig);
+        }
+
+        public BuffConfig Get(int id)
+        {
+            this._dataMap.TryGetValue(id, out BuffConfig item);
+            return item;
+        }
+
+        public bool Contain(int id)
+        {
+            return this._dataMap.ContainsKey(id);
+        }
+
+        public IReadOnlyDictionary<int, BuffConfig> GetAll()
+        {
+            return this._dataMap;
+        }
+
+        public void ResolveRef()
+        {
+            foreach (var kv in this._dataMap)
+            {
+                kv.Value.ResolveRef();
+            }
+            EndRef();
+        }
+        
+        partial void EndRef();
+    }
+
+    [HideReferenceObjectPicker]
+    [System.Serializable]
+    public partial class BuffConfig : Object
+    {
+        [ReadOnly]
+        [LabelText("ID")]
+        public int Id;
+
+        [LabelText("描述")]
+        public string Desc;
+
+        [LabelText("持续时间")]
+        public int Duration = 1000000000;
+
+        [LabelText("Tick间隔时间")]
+        public int TickTime;
+
+        [LabelText("最大层数")]
+        public int MaxStack = 1;
+
+        [LabelText("层数")]
+        public int Stack = 1;
+
+        [LabelText("叠加规则类型")]
+        public OverLayRuleType OverLayRuleType;
+
+        [LabelText("移除条件")]
+        public HashSet<BuffFlags> Flags = new();
+
+        [LabelText("广播客户端类型")]
+        public NoticeType NoticeType;
+
+        [LabelText("  ")]
+        [BoxGroup("效果节点")]
+        public List<EffectNode> Effects = new();
+
+#if XENGINE
+        [NonSerialized]
+        [HideInInspector]
+#endif
+        [BsonIgnore]
+        public Dictionary<Type, EffectNode> effectDict;
+
+        public void OnBeforeSerialize()
+        {
+            this.effectDict ??= new Dictionary<Type, EffectNode>();
+            this.effectDict.Clear();
+            foreach (EffectNode effectNode in this.Effects)
+            {
+                this.effectDict.Add(effectNode.GetType(), effectNode);
+            }
+        }
+
+        public void OnAfterDeserialize()
+        {
+            this.effectDict ??= new Dictionary<Type, EffectNode>();
+            this.effectDict.Clear();
+            foreach (EffectNode effectNode in this.Effects)
+            {
+                this.effectDict.Add(effectNode.GetType(), effectNode);
+            }
+        }
+
+        public T GetEffect<T>() where T : EffectNode
+        {
+            this.effectDict.TryGetValue(typeof(T), out EffectNode effectNode);
+            return effectNode as T;
+        }
+        
+        public void ResolveRef()
+        {
+            EndRef();
+        }
+
+        void EndRef()
+        {
+            OnAfterDeserialize();
+        }
+    }
+
+    public enum OverLayRuleType
+    {
+        [LabelText("无")]
+        None,
+
+        [LabelText("层数")]
+        AddStack,
+
+        [LabelText("时间")]
+        AddTime,
+
+        [LabelText("替换")]
+        Replace,
+    }
+}

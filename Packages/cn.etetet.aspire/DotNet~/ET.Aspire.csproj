@@ -1,0 +1,75 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <Sdk Name="Aspire.AppHost.Sdk" Version="9.5.0"/>
+
+    <PropertyGroup>
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+        <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+        <LangVersion>default</LangVersion>
+        <Configurations>Debug;Release</Configurations>
+        <Platforms>AnyCPU</Platforms>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net11.0</TargetFramework>
+        <ImplicitUsings>disable</ImplicitUsings>
+        <Nullable>disable</Nullable>
+        <UserSecretsId>8f9c0f1d-7d76-4862-aca9-702a42bd47d0</UserSecretsId>
+        <RootNamespace>ET</RootNamespace>
+    </PropertyGroup>
+
+    <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+      <OutputPath>$(ProjectDir)../../../Bin</OutputPath>
+      <WorkingDirectory>$(ProjectDir)</WorkingDirectory>
+      <NoWarn>;NU1903;NU1902</NoWarn>
+    </PropertyGroup>
+
+    <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+      <OutputPath>$(ProjectDir)../../../Bin</OutputPath>
+      <WorkingDirectory>$(ProjectDir)</WorkingDirectory>
+      <Optimize>false</Optimize>
+      <DebugSymbols>true</DebugSymbols>
+      <NoWarn>;NU1903;NU1902</NoWarn>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Aspire.Hosting.AppHost" Version="13.0.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <None Update="appsettings.Release.json">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </None>
+      <None Update="appsettings.Develop.json">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </None>
+      <None Update="Properties\launchSettings.json">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </None>
+    </ItemGroup>
+
+    <!-- 直接引用编译好的dll -->
+    <ItemGroup>
+        <Reference Include="ET.Core">
+            <HintPath>$(ProjectDir)../../../Bin/ET.Core.dll</HintPath>
+        </Reference>
+        <Reference Include="ET.Model">
+            <HintPath>$(ProjectDir)../../../Bin/ET.Model.dll</HintPath>
+        </Reference>
+        <Reference Include="ET.Mathematics">
+            <HintPath>$(ProjectDir)../../../Bin/ET.Mathematics.dll</HintPath>
+        </Reference>
+        <Reference Include="ET.Config">
+            <HintPath>$(ProjectDir)../../../Bin/ET.Config.dll</HintPath>
+        </Reference>
+        
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="CommandLineParser" Version="2.9.1" />
+        <PackageReference Include="MongoDB.Driver" Version="3.5.0" />
+        <PackageReference Include="NLog" Version="6.0.6" />
+    </ItemGroup>
+
+</Project>

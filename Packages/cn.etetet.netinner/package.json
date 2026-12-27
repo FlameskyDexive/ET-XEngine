@@ -1,0 +1,26 @@
+{
+  "name": "cn.etetet.netinner",
+  "displayName": "ET.NetInner",
+  "version": "2.0.1",
+  "description": "\u5185\u7f51\u6d88\u606f\u6a21\u5757",
+  "author": {
+    "name": "tanghai",
+    "url": "https://github.com/egametang/ET"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/egametang/ET"
+  },
+  "relatedPackages": {},
+  "dependencies": {
+    "cn.etetet.core": "4.0.0",
+    "cn.etetet.config": "4.0.0",
+    "cn.etetet.loader": "2.0.7",
+    "cn.etetet.proto": "2.0.1",
+    "cn.etetet.startconfig": "4.0.0",
+    "cn.etetet.sourcegenerator": "0.0.5"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com/@ET-Packages"
+  }
+}

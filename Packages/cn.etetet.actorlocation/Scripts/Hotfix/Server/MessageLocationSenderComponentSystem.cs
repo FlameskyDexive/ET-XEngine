@@ -1,0 +1,342 @@
+using System;
+
+namespace ET.Server
+{
+    [EntitySystemOf(typeof(MessageLocationSenderOneType))]
+    public static partial class MessageLocationSenderComponentSystem
+    {
+        [Invoke(TimerInvokeType.MessageLocationSenderChecker)]
+        public class MessageLocationSenderChecker: ATimer<MessageLocationSenderOneType>
+        {
+            protected override void Run(MessageLocationSenderOneType self)
+            {
+                try
+                {
+                    self.Check();
+                }
+                catch (Exception e)
+                {
+                    Log.Error($"move timer error: {self.Id}\n{e}");
+                }
+            }
+        }
+    
+        [EntitySystem]
+        private static void Awake(this MessageLocationSenderOneType self)
+        {
+            // 每10s扫描一次过期的actorproxy进行回收,过期时间是2分钟
+            // 可能由于bug或者进程挂掉，导致ActorLocationSender发送的消息没有确认，结果无法自动删除，每一分钟清理一次这种ActorLocationSender
+            self.CheckTimer = self.Root().TimerComponent.NewRepeatedTimer(10 * 1000, TimerInvokeType.MessageLocationSenderChecker, self);
+        }
+        
+        [EntitySystem]
+        private static void Destroy(this MessageLocationSenderOneType self)
+        {
+            Scene root = self.Root();
+            if (root != null)
+            {
+                root.TimerComponent?.Remove(ref self.CheckTimer);    
+            }
+        }
+
+        private static void Check(this MessageLocationSenderOneType self)
+        {
+            using ListComponent<long> list = ListComponent<long>.Create();
+            
+            long timeNow = self.GetSingleton<TimeInfo>().ServerNow();
+            foreach ((long key, Entity value) in self.Children)
+            {
+                MessageLocationSender messageLocationMessageSender = (MessageLocationSender) value;
+
+                if (timeNow > messageLocationMessageSender.LastSendOrRecvTime + MessageLocationSenderOneType.TIMEOUT_TIME)
+                {
+                    list.Add(key);
+                }
+            }
+
+            foreach (long id in list)
+            {
+                self.Remove(id);
+            }
+        }
+
+        private static MessageLocationSender GetOrCreate(this MessageLocationSenderOneType self, long id)
+        {
+            if (id == 0)
+            {
+                throw new Exception($"actor id is 0");
+            }
+
+            if (self.Children.TryGetValue(id, out Entity actorLocationSender))
+            {
+                return (MessageLocationSender) actorLocationSender;
+            }
+
+            actorLocationSender = self.AddChildWithId<MessageLocationSender>(id);
+            return (MessageLocationSender) actorLocationSender;
+        }
+
+        // 有需要主动删除actorMessageSender的需求，比如断线重连，玩家登录了不同的Gate，这时候需要通知map删掉之前的actorMessageSender
+        // 然后重新创建新的，重新请求新的ActorId
+        public static void Remove(this MessageLocationSenderOneType self, long id)
+        {
+            if (!self.Children.TryGetValue(id, out Entity actorMessageSender))
+            {
+                return;
+            }
+
+            actorMessageSender.Dispose();
+        }
+        
+        // 发给不会改变位置的actorlocation用这个，这种actor消息不会阻塞发送队列，性能更高
+        // 发送过去找不到actor不会重试,用此方法，你得保证actor提前注册好了location
+        public static void Send(this MessageLocationSenderOneType self, long entityId, IMessage message)
+        {
+            self.SendInner(entityId, message).Coroutine();
+        }
+
+        public static async ETTask SendAsync(this MessageLocationSenderOneType self, long entityId, IMessage message)
+        {
+            await self.SendInner(entityId, message);
+        }
+        
+        private static async ETTask SendInner(this MessageLocationSenderOneType self, long entityId, IMessage message)
+        {
+            EntityRef<MessageLocationSenderOneType> selfRef = self;
+            MessageLocationSender messageLocationSender = self.GetOrCreate(entityId);
+            EntityRef<MessageLocationSender> messageLocationSenderRef = messageLocationSender;
+            Scene root = self.Root();
+            EntityRef<Scene> rootRef = root;
+            
+            using (await root.CoroutineLockComponent.Wait(CoroutineLockType.MessageLocationSender, entityId))
+            {
+                messageLocationSender = messageLocationSenderRef;
+                if (messageLocationSender == null)
+                {
+                    throw new RpcException(ErrorCode.ERR_MessageTimeout, $"{message}");
+                }
+                
+                if (messageLocationSender.ActorId == default)
+                {
+                    root = rootRef;
+                    self = selfRef;
+                    ActorId actorId = await root.GetComponent<LocationProxyComponent>().Get((int)self.Id, messageLocationSender.Id);
+                    messageLocationSender = messageLocationSenderRef;
+                    if (messageLocationSender == null)
+                    {
+                        throw new RpcException(ErrorCode.ERR_ActorLocationSenderTimeout2, $"{message}");
+                    }
+
+                    if (actorId == default)
+                    {
+                        self = selfRef;
+                        self?.Remove(entityId);
+                        throw new RpcException(ErrorCode.ERR_NotFoundActor, $"{message}");
+                    }
+
+                    messageLocationSender.ActorId = actorId;
+                }
+                
+                messageLocationSender = messageLocationSenderRef;
+                messageLocationSender.LastSendOrRecvTime = messageLocationSender.GetSingleton<TimeInfo>().ServerNow();
+                root = rootRef;
+                root.GetComponent<MessageSender>().Send(messageLocationSender.ActorId, message);
+            }
+        }
+
+        // 发给不会改变位置的actorlocation用这个，这种actor消息不会阻塞发送队列，性能更高，发送过去找不到actor不会重试
+        // 发送过去找不到actor不会重试,用此方法，你得保证actor提前注册好了location
+        public static async ETTask<IResponse> Call(this MessageLocationSenderOneType self, long entityId, IRequest request)
+        {
+            MessageLocationSender messageLocationSender = self.GetOrCreate(entityId);
+            EntityRef<MessageLocationSender> messageLocationSenderRef = messageLocationSender;
+
+            Scene root = self.Root();
+            EntityRef<MessageLocationSenderOneType> selfRef = self;
+            EntityRef<Scene> rootRef = root;
+            
+            using (await root.CoroutineLockComponent.Wait(CoroutineLockType.MessageLocationSender, entityId))
+            {
+                messageLocationSender = messageLocationSenderRef;
+                if (messageLocationSender == null)
+                {
+                    throw new RpcException(ErrorCode.ERR_MessageTimeout, $"{request}");
+                }
+
+                if (messageLocationSender.ActorId == default)
+                {
+                    self = selfRef;
+                    root = rootRef;
+                    ActorId actorId = await root.GetComponent<LocationProxyComponent>().Get((int)self.Id, messageLocationSender.Id);
+                    messageLocationSender = messageLocationSenderRef;
+                    if (messageLocationSender == null)
+                    {
+                        throw new RpcException(ErrorCode.ERR_ActorLocationSenderTimeout2, $"{request}");
+                    }
+                    messageLocationSender.ActorId = actorId;
+                }
+            }
+
+            messageLocationSender = messageLocationSenderRef;
+            messageLocationSender.LastSendOrRecvTime = messageLocationSender.GetSingleton<TimeInfo>().ServerNow();
+            root = rootRef;
+            return await root.GetComponent<MessageSender>().Call(messageLocationSender.ActorId, request);
+        }
+
+        public static void Send(this MessageLocationSenderOneType self, long entityId, ILocationMessage message)
+        {
+            self.Call(entityId, message).Coroutine();
+        }
+
+        public static async ETTask<IResponse> Call(this MessageLocationSenderOneType self, long entityId, ILocationRequest iRequest)
+        {
+            EntityRef<MessageLocationSenderOneType> selfRef = self;
+            MessageLocationSender messageLocationSender = self.GetOrCreate(entityId);
+            long messageLocationSenderId = messageLocationSender.Id;
+            EntityRef<MessageLocationSender> messageLocationSenderRef = messageLocationSender;
+            Scene root = self.Root();
+            Type iRequestType = iRequest.GetType();
+            using (await root.CoroutineLockComponent.Wait(CoroutineLockType.MessageLocationSender, entityId))
+            {
+                messageLocationSender = messageLocationSenderRef;
+                if (messageLocationSender == null)
+                {
+                    throw new RpcException(ErrorCode.ERR_NotFoundActor, $"{iRequest}");
+                }
+
+                try
+                {
+                    IResponse response = await self.CallInner(messageLocationSender, iRequest);
+                    return response;
+                }
+                catch (RpcException)
+                {
+                    self = selfRef;
+                    self.Remove(messageLocationSenderId);
+                    throw;
+                }
+                catch (Exception e)
+                {
+                    self = selfRef;
+                    self.Remove(messageLocationSenderId);
+                    throw new Exception($"{iRequestType.FullName}", e);
+                }
+            }
+        }
+
+        private static async ETTask<IResponse> CallInner(this MessageLocationSenderOneType self, MessageLocationSender messageLocationSender, IRequest iRequest)
+        {
+            int failTimes = 0;
+            EntityRef<MessageLocationSender> messageLocationSenderRef = messageLocationSender;
+            EntityRef<MessageLocationSenderOneType> selfRef = self;
+            messageLocationSender.LastSendOrRecvTime = self.GetSingleton<TimeInfo>().ServerNow();
+            
+            Scene root = self.Root();
+            EntityRef<Scene> rootRef = root;
+            
+            Type requestType = iRequest.GetType();
+            while (true)
+            {
+                self = selfRef;
+                root = rootRef;
+                messageLocationSender = messageLocationSenderRef;
+                if (self == null || messageLocationSender == null)
+                {
+                    throw new RpcException(ErrorCode.ERR_ActorLocationSenderTimeout2, $"{iRequest}");
+                }
+
+                if (messageLocationSender.ActorId == default)
+                {
+                    long messageLocationSenderEntityId = messageLocationSender.Id;
+                    ActorId locationActorId = await root.GetComponent<LocationProxyComponent>().Get((int)self.Id, messageLocationSenderEntityId);
+                    messageLocationSender = messageLocationSenderRef;
+                    if (messageLocationSender == null)
+                    {
+                        throw new RpcException(ErrorCode.ERR_ActorLocationSenderTimeout2, $"{iRequest}");
+                    }
+
+                    messageLocationSender.ActorId = locationActorId;
+                }
+
+                if (messageLocationSender.ActorId == default)
+                {
+                    return MessageHelper.CreateResponse(requestType, 0, ErrorCode.ERR_NotFoundActor);
+                }
+
+                root = rootRef;
+                ActorId targetActorId = messageLocationSender.ActorId;
+                IResponse response = await root.GetComponent<MessageSender>().Call(targetActorId, iRequest, needException: false);
+                messageLocationSender = messageLocationSenderRef;
+                if (messageLocationSender == null)
+                {
+                    throw new RpcException(ErrorCode.ERR_ActorLocationSenderTimeout3, $"{requestType.FullName}");
+                }
+                
+                switch (response.Error)
+                {
+                    case ErrorCode.ERR_NotFoundActor:
+                    {
+                        // 如果没找到Actor,重试
+                        ++failTimes;
+                        if (failTimes > 10)
+                        {
+                            Log.Debug($"actor send message fail, actorid: {messageLocationSender.Id} {requestType.FullName}");
+                            
+                            // 这里删除actor，后面等待发送的消息会判断InstanceId，InstanceId不一致返回ERR_NotFoundActor
+                            self = selfRef;
+                            if (self != null)
+                            {
+                                self.Remove(messageLocationSender.Id);
+                            }
+                            return response;
+                        }
+
+                        // 等待0.5s再发送
+                        root = rootRef;
+                        await root.TimerComponent.WaitAsync(failTimes * failTimes * 10);
+                        messageLocationSender = messageLocationSenderRef;
+                        if (messageLocationSender == null)
+                        {
+                            throw new RpcException(ErrorCode.ERR_ActorLocationSenderTimeout4, $"{requestType.FullName}");
+                        }
+
+                        messageLocationSender.ActorId = default;
+                        continue;
+                    }
+                    case ErrorCode.ERR_MessageTimeout:
+                    {
+                        throw new RpcException(response.Error, $"{requestType.FullName}");
+                    }
+                }
+
+                if (ErrorCode.IsRpcNeedThrowException(response.Error))
+                {
+                    throw new RpcException(response.Error, $"Message: {response.Message} Request: {requestType.FullName}");
+                }
+
+                return response;
+            }
+        }
+    }
+
+    [EntitySystemOf(typeof(MessageLocationSenderComponent))]
+    public static partial class MessageLocationSenderManagerComponentSystem
+    {
+        [EntitySystem]
+        private static void Awake(this MessageLocationSenderComponent self)
+        {
+        }
+        
+        public static MessageLocationSenderOneType Get(this MessageLocationSenderComponent self, int locationType)
+        {
+            MessageLocationSenderOneType messageLocationSenderOneType = self.GetChild<MessageLocationSenderOneType>(locationType);
+            if (messageLocationSenderOneType != null)
+            {
+                return messageLocationSenderOneType;
+            }
+
+            messageLocationSenderOneType = self.AddChildWithId<MessageLocationSenderOneType>(locationType);
+            return messageLocationSenderOneType;
+        }
+    }
+}

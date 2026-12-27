@@ -1,0 +1,9 @@
+{
+  "name": "cn.etetet.hotfix",
+  "displayName": "ET.HotfixRuntime",
+  "version": "4.0.0",
+  "description": "XEngine CoreCLR AssemblyLoadContext and ILInterpreter hotfix runtime for ET11.",
+  "dependencies": {
+    "cn.etetet.core": "4.0.0"
+  }
+}
