@@ -3,15 +3,13 @@
     "rootNamespace": "ET",
     "references": [
         "ET.Core",
-        "Unity.TextMeshPro"
+        "XEngine.XGUI.Runtime"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": true,
     "overrideReferences": false,
-    "precompiledReferences": [
-        ""
-    ],
+    "precompiledReferences": [],
     "autoReferenced": true,
     "defineConstraints": [],
     "versionDefines": [],

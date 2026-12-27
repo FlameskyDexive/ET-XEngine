@@ -1,7 +1,7 @@
 using System;
-using Sirenix.OdinInspector;
-using UnityEngine;
-using UnityEngine.UI;
+using XEngine.Runtime;
+using XEngine.Runtime;
+using XEngine.Runtime.UI;
 
 namespace YIUIFramework
 {
@@ -33,7 +33,7 @@ namespace YIUIFramework
         [InfoBox(">0时 则设置值时会以动画的形式慢慢变化 需要运行时")]
         [SerializeField]
         [LabelText("滑动动画速度")]
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         [OnValueChanged("OnTweenSpeedValueChanged")]
         #endif
         private float m_TweenSpeed = 0.0f;
@@ -90,7 +90,7 @@ namespace YIUIFramework
             }
         }
 
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         private void OnTweenSpeedValueChanged()
         {
             //如果突然吧动画速度改为0

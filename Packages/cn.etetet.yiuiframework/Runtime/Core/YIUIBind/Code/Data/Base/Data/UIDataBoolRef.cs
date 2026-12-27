@@ -1,7 +1,7 @@
-﻿using System;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
+
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {
@@ -21,14 +21,14 @@ namespace YIUIFramework
         [ReadOnly]
         private string m_DataName;
 
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         [ShowInInspector]
         [LabelText("值")]
         [ReadOnly]
         private string m_DataValue;
         #endif
         [SerializeField]
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         [OnValueChanged("OnValueChangedCompareMode")]
         #endif
         [ShowIf("ShowCompareMode")]
@@ -74,7 +74,7 @@ namespace YIUIFramework
         {
             m_Data     = data;
             m_DataName = m_Data.Name;
-            #if UNITY_EDITOR
+            #if XENGINE_EDITOR
             m_DataValue = m_Data.GetValueToString();
             #endif
             if (m_Data.DataValue.UIBindDataType == EUIBindDataType.Bool ||
@@ -89,7 +89,7 @@ namespace YIUIFramework
             }
         }
 
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
 
         //比较运算的修改
         private void OnValueChangedCompareMode()

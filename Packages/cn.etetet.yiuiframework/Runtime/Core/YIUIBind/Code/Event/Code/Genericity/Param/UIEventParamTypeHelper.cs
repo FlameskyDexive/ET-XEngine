@@ -1,6 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using UnityEngine;
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {
@@ -107,7 +107,7 @@ namespace YIUIFramework
                 case EUIEventParamType.Float:
                     return "System.float";
                 case EUIEventParamType.Vector3:
-                    return "UnityEngine.Vector3";
+                    return "XEngine.Runtime.Vector3";
                 case EUIEventParamType.List_Int:
                     return "System.Collections.Generic.List<int>";
                 case EUIEventParamType.List_Long:
@@ -123,9 +123,9 @@ namespace YIUIFramework
                 case EUIEventParamType.Double:
                     return "System.double";
                 case EUIEventParamType.Vector2:
-                    return "UnityEngine.Vector2";
+                    return "XEngine.Runtime.Vector2";
                 case EUIEventParamType.UnityGameObject:
-                    return "UnityEngine.GameObject";
+                    return "XEngine.Runtime.GameObject";
                 default:
                     Logger.LogError($"没有实现这个新类型 {paramType}");
                     return "";

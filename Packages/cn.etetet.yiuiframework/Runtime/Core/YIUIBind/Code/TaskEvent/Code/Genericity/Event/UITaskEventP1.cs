@@ -104,7 +104,7 @@ namespace YIUIFramework
             return m_UITaskEventHandles.Remove(handle);
         }
 
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         public override string GetEventType()
         {
             return $"UITaskEventP1<{GetParamTypeString(0)}>";

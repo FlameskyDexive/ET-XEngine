@@ -1,6 +1,6 @@
-﻿using System.Collections.Generic;
-using Sirenix.OdinInspector;
-using UnityEngine;
+using System.Collections.Generic;
+using XEngine.Runtime;
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {
@@ -18,7 +18,7 @@ namespace YIUIFramework
         [BoxGroup("通用界面", centerLabel: true)]
         [LabelText("所有子界面父对象")]
         [ReadOnly]
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         [ShowIf("ShowIfAllView")]
         [DisableIf("DisableIf")]
         #endif
@@ -26,7 +26,7 @@ namespace YIUIFramework
 
         [BoxGroup("通用界面", centerLabel: true)]
         [LabelText("所有通用界面(已存在不创建的)")]
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         [ShowIf("ShowIfAllView")]
         [DisableIf("DisableIf")]
         #endif
@@ -34,7 +34,7 @@ namespace YIUIFramework
 
         [BoxGroup("通用界面", centerLabel: true)]
         [LabelText("所有需要被创建的界面")]
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         [ShowIf("ShowIfAllView")]
         [DisableIf("DisableIf")]
         #endif
@@ -43,7 +43,7 @@ namespace YIUIFramework
         [BoxGroup("弹窗界面", centerLabel: true)]
         [LabelText("所有弹出界面父级")]
         [ReadOnly]
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         [ShowIf("ShowIfAllPopup")]
         [DisableIf("DisableIf")]
         #endif
@@ -51,13 +51,13 @@ namespace YIUIFramework
 
         [BoxGroup("弹窗界面", centerLabel: true)]
         [LabelText("所有弹出界面")]
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         [ShowIf("ShowIfAllPopup")]
         [DisableIf("DisableIf")]
         #endif
         public List<RectTransform> AllPopupView = new();
 
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
 
         private bool ShowIfAllView()
         {

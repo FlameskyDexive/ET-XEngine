@@ -1,8 +1,8 @@
-﻿#if UNITY_EDITOR
+#if XENGINE_EDITOR
 using UnityEditor;
 #endif
-using UnityEngine;
-using UnityEngine.UI;
+using XEngine.Runtime;
+using XEngine.Runtime.UI;
 
 namespace YIUIFramework
 {
@@ -28,7 +28,7 @@ namespace YIUIFramework
             this.AdaptResolution();
         }
 
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         private void Update()
         {
             this.AdaptResolution();
@@ -42,7 +42,7 @@ namespace YIUIFramework
 
         private void AdaptResolution()
         {
-            #if UNITY_EDITOR
+            #if XENGINE_EDITOR
             var prefabType = PrefabUtility.GetPrefabAssetType(this.gameObject);
             if (prefabType == PrefabAssetType.Regular)
             {

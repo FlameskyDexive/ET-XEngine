@@ -1,6 +1,5 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using Random = UnityEngine.Random;
 
 namespace YIUIFramework
 {
@@ -13,7 +12,7 @@ namespace YIUIFramework
         {
             for (int i = 0; i < array.Length; ++i)
             {
-                var randIdx = Random.Range(0, array.Length);
+                var randIdx = Random.Shared.Next(0, array.Length);
                 (array[randIdx], array[i]) = (array[i], array[randIdx]);
             }
         }

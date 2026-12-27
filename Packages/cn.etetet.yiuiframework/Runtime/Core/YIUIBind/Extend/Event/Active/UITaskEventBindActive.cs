@@ -1,13 +1,13 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using ET;
-using Sirenix.OdinInspector;
-using UnityEngine;
+using XEngine.Runtime;
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {
-    [InfoBox("提示: 可用事件参数 <参数1:Unity.GameObj(被控制的对象),bool(激活状态)>")]
-    [LabelText("显隐<Unity.GameObj,bool>")]
+    [InfoBox("提示: 可用事件参数 <参数1:XENGINE.GameObj(被控制的对象),bool(激活状态)>")]
+    [LabelText("显隐<XENGINE.GameObj,bool>")]
     [AddComponentMenu("YIUIBind/TaskEvent/显隐 【Active】 UITaskEventBindActive")]
     public class UITaskEventBindActive : UIEventBind
     {

@@ -1,7 +1,7 @@
-﻿using System;
-using UnityEngine;
-using Object = UnityEngine.Object;
-#if UNITY_EDITOR
+using System;
+using XEngine.Runtime;
+using Object = XEngine.Runtime.EngineObject;
+#if XENGINE_EDITOR
 using ET;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -28,7 +28,7 @@ namespace YIUIFramework
                 return true;
             }
 
-            #if UNITY_EDITOR
+            #if XENGINE_EDITOR
 
             //编辑器时 点开始的一瞬间是不算正在运行的 在我这里算运行中
             return EditorApplication.isPlayingOrWillChangePlaymode;
@@ -52,7 +52,7 @@ namespace YIUIFramework
             return true;
         }
 
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
 
         //UI通用判断 运行时是否可显示
         //通过切换宏可以在运行时提供可修改
@@ -244,7 +244,7 @@ namespace YIUIFramework
 
         #endif
 
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         public static bool CurrentPrefabIsSelf(GameObject obj)
         {
             if (obj == null) return false;

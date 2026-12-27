@@ -1,6 +1,6 @@
-﻿using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.SceneManagement;
+using System.Collections.Generic;
+using XEngine.Runtime;
+using XEngine.Runtime.Resources;
 
 namespace YIUIFramework
 {
@@ -79,21 +79,19 @@ namespace YIUIFramework
         internal static readonly List<Recycler> g_recyclers = new List<Recycler>();
         internal static          bool           g_dirty;
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void OnLoad()
         {
-            SceneManager.sceneLoaded -= OnSceneLoadedHandler;
-            SceneManager.sceneLoaded += OnSceneLoadedHandler;
+            XEngine.Runtime.Resources.Scene.OnSceneLoaded -= OnSceneLoadedHandler;
+            XEngine.Runtime.Resources.Scene.OnSceneLoaded += OnSceneLoadedHandler;
         }
 
-        private static void OnSceneLoadedHandler(UnityEngine.SceneManagement.Scene arg0, LoadSceneMode arg1)
+        private static void OnSceneLoadedHandler(XEngine.Runtime.Resources.Scene arg0)
         {
             var autoListPoolGo = new GameObject("AutoListPool");
-            autoListPoolGo.hideFlags = HideFlags.HideInHierarchy;
             autoListPoolGo.AddComponent<AutoListPool>();
         }
 
-        private void LateUpdate()
+        public override void LateUpdate()
         {
             if (!g_dirty)
             {

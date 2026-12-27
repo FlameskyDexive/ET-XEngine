@@ -1,10 +1,10 @@
-﻿using UnityEngine;
-using UnityEngine.Assertions;
+using XEngine.Runtime;
+
 
 namespace YIUIFramework
 {
     /// <summary>
-    /// <see cref="UnityEngine.Component"/>.
+    /// <see cref="XEngine.Runtime.Component"/>.
     /// </summary>
     public static class ComponentExtensions
     {

@@ -1,19 +1,19 @@
 using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.Events;
+using XEngine.Runtime;
+
 
 namespace YIUIFramework
 {
     public class ObjectPool<T> where T : new()
     {
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         public static    bool       isRunning = false;
         private readonly HashSet<T> Trace     = new HashSet<T>();
         #endif
 
         private readonly Stack<T>       m_Stack = new Stack<T>();
-        private readonly UnityAction<T> m_ActionOnGet;
-        private readonly UnityAction<T> m_ActionOnRelease;
+        private readonly System.Action<T> m_ActionOnGet;
+        private readonly System.Action<T> m_ActionOnRelease;
 
         public int countAll { get; private set; }
 
@@ -27,7 +27,7 @@ namespace YIUIFramework
             get { return m_Stack.Count; }
         }
 
-        public ObjectPool(UnityAction<T> actionOnGet, UnityAction<T> actionOnRelease)
+        public ObjectPool(System.Action<T> actionOnGet, System.Action<T> actionOnRelease)
         {
             m_ActionOnGet     = actionOnGet;
             m_ActionOnRelease = actionOnRelease;
@@ -40,7 +40,7 @@ namespace YIUIFramework
             {
                 element = new T();
                 countAll++;
-                #if UNITY_EDITOR
+                #if XENGINE_EDITOR
                 Trace.Add(element);
                 #endif
             }
@@ -56,7 +56,7 @@ namespace YIUIFramework
 
         public void Release(T element)
         {
-            #if UNITY_EDITOR
+            #if XENGINE_EDITOR
             if (m_Stack.Count > 0 && ReferenceEquals(m_Stack.Peek(), element))
                 Debug.LogError("Internal error. Trying to destroy object that is already released to pool.");
             if (element == null)

@@ -1,6 +1,6 @@
-﻿using System;
+using System;
 using ET;
-using UnityEngine;
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {
@@ -31,7 +31,7 @@ namespace YIUIFramework
         {
             if (g_Inst != null)
             {
-                #if UNITY_EDITOR
+                #if XENGINE_EDITOR
                 throw new Exception(this + "是单例类，不能实例化两次");
                 #endif
             }

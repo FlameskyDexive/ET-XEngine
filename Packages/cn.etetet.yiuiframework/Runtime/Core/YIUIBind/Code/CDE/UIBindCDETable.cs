@@ -1,4 +1,4 @@
-﻿//------------------------------------------------------------
+//------------------------------------------------------------
 // Author: 亦亦
 // Mail: 379338943@qq.com
 // Data: 2023年2月12日
@@ -7,9 +7,9 @@
 using ET;
 using System;
 using System.Collections.Generic;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
-using UnityEngine;
+using XEngine.Runtime;
+
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {
@@ -19,7 +19,7 @@ namespace YIUIFramework
     [LabelText("UI CDE总表")]
     [DisallowMultipleComponent]
     [AddComponentMenu("YIUIBind/★★★★★YIUI CDE Table 总表★★★★★")]
-    public sealed partial class UIBindCDETable : SerializedMonoBehaviour
+    public sealed partial class UIBindCDETable : MonoBehaviour
     {
         [NonSerialized]
         private EntityRef<Entity> m_EntityRef;

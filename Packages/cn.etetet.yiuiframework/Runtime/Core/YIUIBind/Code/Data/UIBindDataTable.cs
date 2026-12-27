@@ -1,4 +1,4 @@
-﻿//------------------------------------------------------------
+//------------------------------------------------------------
 // Author: 亦亦
 // Mail: 379338943@qq.com
 // Data: 2023年2月12日
@@ -7,9 +7,9 @@
 using System;
 using System.Collections.Generic;
 using ET;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
-using UnityEngine;
+using XEngine.Runtime;
+
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {
@@ -20,7 +20,7 @@ namespace YIUIFramework
     [HideMonoScript]
     [DisallowMultipleComponent]
     [AddComponentMenu("")]
-    public sealed partial class UIBindDataTable : SerializedMonoBehaviour
+    public sealed partial class UIBindDataTable : MonoBehaviour
     {
         [OdinSerialize]
         [HideLabel]

@@ -96,7 +96,7 @@ namespace YIUIFramework
             return m_UIEventHandles.Remove(handle);
         }
 
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         public override string GetEventType()
         {
             return $"UIEventP2<{GetParamTypeString(0)},{GetParamTypeString(1)}>";

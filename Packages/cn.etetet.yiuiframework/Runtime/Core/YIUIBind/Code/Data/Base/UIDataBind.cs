@@ -1,11 +1,11 @@
-﻿//------------------------------------------------------------
+//------------------------------------------------------------
 // Author: 亦亦
 // Mail: 379338943@qq.com
 // Data: 2023年2月12日
 //------------------------------------------------------------
 
-using Sirenix.OdinInspector;
-using UnityEngine;
+using XEngine.Runtime;
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {
@@ -15,7 +15,7 @@ namespace YIUIFramework
     [ExecuteInEditMode]
     [HideLabel]
     [HideReferenceObjectPicker]
-    public abstract class UIDataBind : SerializedMonoBehaviour
+    public abstract class UIDataBind : MonoBehaviour
     {
         [Required("必须选择")]
         [SerializeField]
@@ -98,7 +98,7 @@ namespace YIUIFramework
             }
         }
 
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
 
         /// <summary>
         /// 因为UIData被删除了

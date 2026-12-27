@@ -1,14 +1,14 @@
-﻿#if !UNITY_EDITOR && UNITY_ANDROID
+#if !XENGINE_EDITOR && UNITY_ANDROID
 using System.Collections.Generic;
 #endif
 using System.IO;
-using UnityEngine;
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {
     public static class StreamingAssets
     {
-        #if !UNITY_EDITOR && UNITY_ANDROID
+        #if !XENGINE_EDITOR && UNITY_ANDROID
         private static AndroidJavaObject assetManager;
         private static Dictionary<string, HashSet<string>> folderLookup =
             new Dictionary<string, HashSet<string>>();
@@ -47,7 +47,7 @@ namespace YIUIFramework
         /// </summary>
         public static string ReadAllText(string filePath)
         {
-            #if !UNITY_EDITOR && UNITY_ANDROID
+            #if !XENGINE_EDITOR && UNITY_ANDROID
             var inputStream = assetManager.Call<AndroidJavaObject>(
                 "open", filePath);
 
@@ -82,7 +82,7 @@ namespace YIUIFramework
         /// </summary>
         public static bool Existed(string filePath)
         {
-            #if !UNITY_EDITOR && UNITY_ANDROID
+            #if !XENGINE_EDITOR && UNITY_ANDROID
             var fileDir = Path.GetDirectoryName(filePath);
             var fileName = Path.GetFileName(filePath);
             var fileTable = GetFilesInDir(fileDir);
@@ -93,7 +93,7 @@ namespace YIUIFramework
             #endif
         }
 
-        #if !UNITY_EDITOR && UNITY_ANDROID
+        #if !XENGINE_EDITOR && UNITY_ANDROID
         private static HashSet<string> GetFilesInDir(string dir)
         {
             HashSet<string> fileTable;

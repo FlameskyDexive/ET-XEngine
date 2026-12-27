@@ -1,14 +1,14 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using ET;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
-using UnityEngine;
+using XEngine.Runtime;
+
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {
     [ExecuteInEditMode]
-    public abstract partial class UIEventBind : SerializedMonoBehaviour
+    public abstract partial class UIEventBind : MonoBehaviour
     {
         [OdinSerialize]
         [ReadOnly]
@@ -22,7 +22,7 @@ namespace YIUIFramework
 
         [OdinSerialize]
         [LabelText("事件名称")]
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         [ValueDropdown("GetEventNameKeys")]
         [OnValueChanged("OnEventNameSelected")]
         [EnableIf("@UIOperationHelper.CommonShowIf()")]
@@ -91,13 +91,13 @@ namespace YIUIFramework
         private void OnRefreshEvent()
         {
             RefreshEventTable();
-            #if UNITY_EDITOR
+            #if XENGINE_EDITOR
             UnbindEvent();
             #endif
             RefreshEventName();
             m_UIEvent = GetEvent(m_EventName);
             RefreshEventName();
-            #if UNITY_EDITOR
+            #if XENGINE_EDITOR
             BindEvent();
             #endif
             RefreshBind();

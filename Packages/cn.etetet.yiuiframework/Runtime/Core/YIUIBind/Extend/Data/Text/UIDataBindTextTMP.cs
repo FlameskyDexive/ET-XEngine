@@ -1,7 +1,7 @@
-﻿#if TextMeshPro
-using Sirenix.OdinInspector;
+#if TextMeshPro
+using XEngine.Runtime;
 using TMPro;
-using UnityEngine;
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {

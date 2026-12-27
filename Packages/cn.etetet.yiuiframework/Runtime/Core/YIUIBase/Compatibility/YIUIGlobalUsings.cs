@@ -1,0 +1,14 @@
+global using XEngine.Echo;
+global using XEngine.Runtime;
+global using XEngine.Runtime.Resources;
+global using XEngine.Runtime.UI;
+global using XEngine.Vector;
+global using SerializeFieldAttribute = XEngine.Echo.SerializeFieldAttribute;
+global using FormerlySerializedAsAttribute = XEngine.Echo.FormerlySerializedAsAttribute;
+global using Vector2 = XEngine.Vector.Float2;
+global using Vector3 = XEngine.Vector.Float3;
+global using Vector4 = XEngine.Vector.Float4;
+global using Bounds = XEngine.Vector.AABB;
+global using Canvas = XEngine.Runtime.GameCanvas;
+global using Component = XEngine.Runtime.MonoBehaviour;
+global using DefaultExecutionOrderAttribute = XEngine.Runtime.ExecutionOrderAttribute;

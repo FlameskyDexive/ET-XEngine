@@ -5,9 +5,9 @@
 //------------------------------------------------------------
 
 using System.Collections.Generic;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
-using UnityEngine;
+using XEngine.Runtime;
+
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {
@@ -18,7 +18,7 @@ namespace YIUIFramework
     {
         [SerializeField]
         [LabelText("所有结果逻辑")]
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         [EnableIf("@UIOperationHelper.CommonShowIf()")]
         #endif
         private UIBooleanLogic m_BooleanLogic = UIBooleanLogic.And;
@@ -26,7 +26,7 @@ namespace YIUIFramework
         [OdinSerialize]
         [LabelText("所有计算结果的变量")]
         [ListDrawerSettings(IsReadOnly = true)]
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         [EnableIf("@UIOperationHelper.CommonShowIf()")]
         #endif
         private List<UIDataBoolRef> m_Datas = new List<UIDataBoolRef>();

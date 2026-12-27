@@ -1,7 +1,7 @@
 using System;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
-using UnityEngine;
+using XEngine.Runtime;
+
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {
@@ -18,12 +18,12 @@ namespace YIUIFramework
         [LabelText("值")]
         [HideReferenceObjectPicker]
         [Delayed]
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         [OnValueChanged("OnValueChanged")]
         #endif
         private T m_Value;
 
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         private void OnValueChanged()
         {
             InvokeValueChangAction();

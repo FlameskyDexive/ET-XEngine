@@ -1,6 +1,6 @@
-﻿using System;
-using Object = UnityEngine.Object;
-#if UNITY_EDITOR
+using System;
+using Object = XEngine.Runtime.EngineObject;
+#if XENGINE_EDITOR
 using UnityEditor;
 #endif
 
@@ -17,7 +17,7 @@ namespace YIUIFramework
         /// <param name="content"></param>
         public static void Show(string content)
         {
-            #if UNITY_EDITOR
+            #if XENGINE_EDITOR
             EditorUtility.DisplayDialog("提示", content, "确认");
             #endif
         }
@@ -27,7 +27,7 @@ namespace YIUIFramework
         /// </summary>
         public static void ShowLog(string message)
         {
-            #if UNITY_EDITOR
+            #if XENGINE_EDITOR
             Show(message);
             Logger.Log(message);
             #endif
@@ -38,7 +38,7 @@ namespace YIUIFramework
         /// </summary>
         public static void ShowLog(object message)
         {
-            #if UNITY_EDITOR
+            #if XENGINE_EDITOR
             Show(message.ToString());
             Logger.Log(message);
             #endif
@@ -49,7 +49,7 @@ namespace YIUIFramework
         /// </summary>
         public static void ShowWarning(string message)
         {
-            #if UNITY_EDITOR
+            #if XENGINE_EDITOR
             Show(message);
             Logger.LogWarning(message);
             #endif
@@ -60,7 +60,7 @@ namespace YIUIFramework
         /// </summary>
         public static void ShowWarning(object message)
         {
-            #if UNITY_EDITOR
+            #if XENGINE_EDITOR
             Show(message.ToString());
             Logger.LogWarning(message);
             #endif
@@ -71,7 +71,7 @@ namespace YIUIFramework
         /// </summary>
         public static void ShowError(string message)
         {
-            #if UNITY_EDITOR
+            #if XENGINE_EDITOR
             Show(message);
             Logger.LogError(message);
             #endif
@@ -82,7 +82,7 @@ namespace YIUIFramework
         /// </summary>
         public static void ShowError(object message)
         {
-            #if UNITY_EDITOR
+            #if XENGINE_EDITOR
             Show(message.ToString());
             Logger.LogError(message);
             #endif
@@ -93,7 +93,7 @@ namespace YIUIFramework
         /// </summary>
         public static void ShowErrorContext(Object context, string message)
         {
-            #if UNITY_EDITOR
+            #if XENGINE_EDITOR
             Show(message);
             Logger.LogErrorContext(context, message);
             #endif
@@ -104,7 +104,7 @@ namespace YIUIFramework
         /// </summary>
         public static void ShowErrorContext(Object context, object message)
         {
-            #if UNITY_EDITOR
+            #if XENGINE_EDITOR
             Show(message.ToString());
             Logger.LogErrorContext(context, message);
             #endif
@@ -115,7 +115,7 @@ namespace YIUIFramework
         /// </summary>
         public static void CallBack(string content, Action okCallBack, Action cancelCallBack = null)
         {
-            #if UNITY_EDITOR
+            #if XENGINE_EDITOR
             var selectIndex = EditorUtility.DisplayDialogComplex("提示", content, "确认", "取消", null);
             if (selectIndex == 0) //确定
             {
@@ -149,7 +149,7 @@ namespace YIUIFramework
         /// </summary>
         public static void CallBackOk(string content, Action okCallBack, Action cancelCallBack = null)
         {
-            #if UNITY_EDITOR
+            #if XENGINE_EDITOR
             var result = EditorUtility.DisplayDialog("提示", content, "确认");
             if (result) //确定
             {

@@ -1,6 +1,6 @@
-﻿using Sirenix.OdinInspector;
-using Sirenix.Serialization;
-using UnityEngine;
+using XEngine.Runtime;
+
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {
@@ -17,12 +17,12 @@ namespace YIUIFramework
         [HideLabel]
         [BoxGroup("面板拆分数据", centerLabel: true)]
         [OdinSerialize]
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         [ShowIf("ShowIfPanelSplit")]
         #endif
         internal UIPanelSplitData PanelSplitData = new();
 
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
 
         private bool ShowIfPanelSplit()
         {

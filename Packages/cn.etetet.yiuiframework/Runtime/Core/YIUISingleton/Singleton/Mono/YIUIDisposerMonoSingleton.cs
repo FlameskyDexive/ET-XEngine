@@ -1,13 +1,13 @@
-﻿using System;
+using System;
 using ET;
-using Sirenix.OdinInspector;
-using UnityEngine;
+using XEngine.Runtime;
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {
     //基类使用odin 方便做一些显示
-    //没有的不需要的可以改为UnityEngine.MonoBehaviour
-    public abstract class YIUIDisposerMonoSingleton : SerializedMonoBehaviour, IYIUIManagerAsyncInit
+    //没有的不需要的可以改为XEngine.Runtime.MonoBehaviour
+    public abstract class YIUIDisposerMonoSingleton : MonoBehaviour, IYIUIManagerAsyncInit
     {
         private bool m_Disposed;
         public bool Disposed => m_Disposed;

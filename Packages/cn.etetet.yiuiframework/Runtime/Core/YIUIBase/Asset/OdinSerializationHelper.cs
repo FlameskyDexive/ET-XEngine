@@ -1,85 +1,73 @@
 ﻿using System;
 using System.IO;
+using System.Text;
+using System.Text.Json;
 using ET;
-using Sirenix.Serialization;
-using UnityEngine;
-using UnityObject = UnityEngine.Object;
+using XEngine.Runtime;
+using XEngine.Runtime.Resources;
 
 namespace YIUIFramework
 {
     /// <summary>
-    /// odin 序列化文件存储 适用于大数据
-    /// 只读 存储必须在编辑器下
+    /// 序列化文件存储助手（替代原版 OdinSerializationHelper，使用 System.Text.Json）。
     /// </summary>
     public static class OdinSerializationHelper
     {
-        #if UNITY_EDITOR
-
-        public static T EditorLoad<T>(string path, DataFormat dataFormat = DataFormat.JSON)
+        private static readonly JsonSerializerOptions JsonOptions = new()
         {
-            var bytes = ReadAllBytes(path);
-            if (bytes == null)
-            {
-                return default;
-            }
+            IncludeFields = true,
+            WriteIndented = true,
+        };
 
-            var data = SerializationUtility.DeserializeValue<T>(bytes, dataFormat);
-            if (data == null)
-            {
-                Debug.LogError($"反序列化错误 {path}");
-                return default;
-            }
-
-            return data;
-        }
-
-        private static byte[] ReadAllBytes(string path)
+#if XENGINE_EDITOR
+        public static T EditorLoad<T>(string path, DataFormat dataFormat = DataFormat.JSON)
         {
             try
             {
                 if (!File.Exists(path))
                 {
-                    return null;
+                    return default;
                 }
 
-                return File.ReadAllBytes(path);
+                string json = File.ReadAllText(path, Encoding.UTF8);
+                return JsonSerializer.Deserialize<T>(json, JsonOptions);
             }
             catch (Exception e)
             {
-                Debug.LogError("读取文件失败: path =" + path + ", err=" + e);
-                return null;
+                Debug.LogError($"读取文件失败: path = {path}, err = {e}");
+                return default;
             }
         }
+#endif
 
-        #endif
-
-        public static async ETTask<T> RuntimeLoad<T>(Scene scene, string assetName, DataFormat dataFormat = DataFormat.JSON)
+        public static async ETTask<T> RuntimeLoad<T>(ET.Scene scene, string assetName, DataFormat dataFormat = DataFormat.JSON)
         {
-            var loadResult = await EventSystem.Instance?.YIUIInvokeEntityAsync<YIUIInvokeEntity_Load, ETTask<UnityObject>>(scene, new YIUIInvokeEntity_Load
+            EngineObject loadResult = await EventSystem.Instance?.YIUIInvokeEntityAsync<YIUIInvokeEntity_Load, ETTask<EngineObject>>(scene, new YIUIInvokeEntity_Load
             {
                 LoadType = typeof(TextAsset),
                 ResName = assetName
             });
 
-            if (loadResult == null)
+            if (loadResult is not TextAsset textAsset)
             {
                 return default;
             }
 
-            var bytes = ((TextAsset)loadResult).bytes;
-            if (bytes == null)
+            string text = textAsset.Text;
+            if (string.IsNullOrEmpty(text))
             {
                 return default;
             }
 
-            var data = SerializationUtility.DeserializeValue<T>(bytes, dataFormat);
-            if (data == null)
+            try
             {
-                Debug.LogError($"反序列化错误 {typeof(T).Name} {assetName}");
+                return JsonSerializer.Deserialize<T>(text, JsonOptions);
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"反序列化错误 {typeof(T).Name} {assetName}: {e}");
                 return default;
             }
-
-            return data;
         }
     }
 }

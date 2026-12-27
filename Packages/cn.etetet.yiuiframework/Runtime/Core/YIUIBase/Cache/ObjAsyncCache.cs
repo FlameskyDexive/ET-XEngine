@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using ET;
 
@@ -50,7 +50,7 @@ namespace YIUIFramework
 
                 if (m_LastCreateTime > 0)
                 {
-                    var waitTime = m_LastCreateTime - UnityEngine.Time.time;
+                    var waitTime = m_LastCreateTime - XEngine.Runtime.Time.time;
                     if (waitTime > 0)
                     {
                         await EventSystem.Instance.YIUIInvokeEntityAsync<YIUIInvokeEntity_WaitAsync, ETTask>(Entity, new YIUIInvokeEntity_WaitAsync
@@ -60,9 +60,9 @@ namespace YIUIFramework
                     }
                 }
 
-                var createBeforeTime = UnityEngine.Time.time;
+                var createBeforeTime = XEngine.Runtime.Time.time;
                 var item = await m_CreateCallback.Invoke();
-                var currentTime = UnityEngine.Time.time;
+                var currentTime = XEngine.Runtime.Time.time;
                 var residueTime = m_CreateInterval - (currentTime - createBeforeTime);
                 m_LastCreateTime = residueTime <= 0 ? 0 : currentTime + residueTime;
                 return item;

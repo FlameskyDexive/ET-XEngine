@@ -1,6 +1,6 @@
-﻿using System;
-using Sirenix.OdinInspector;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {
@@ -21,7 +21,7 @@ namespace YIUIFramework
         [ReadOnly]
         private EUIBindDataType m_DataType;
 
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         [ShowInInspector]
         [LabelText("值")]
         [ReadOnly]

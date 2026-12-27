@@ -1,9 +1,9 @@
-﻿#define YIUIMACRO_SINGLETON_LOG
+#define YIUIMACRO_SINGLETON_LOG
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using ET;
-using Debug = UnityEngine.Debug;
+using Debug = XEngine.Runtime.Debug;
 
 namespace YIUIFramework
 {

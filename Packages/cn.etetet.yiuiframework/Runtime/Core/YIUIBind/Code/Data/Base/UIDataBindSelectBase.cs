@@ -1,4 +1,4 @@
-﻿//------------------------------------------------------------
+//------------------------------------------------------------
 // Author: 亦亦
 // Mail: 379338943@qq.com
 // Data: 2023年2月12日
@@ -7,8 +7,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
+using XEngine.Runtime;
+
 
 namespace YIUIFramework
 {
@@ -24,7 +24,7 @@ namespace YIUIFramework
         [DictionaryDrawerSettings(KeyLabel = "数据名称", ValueLabel = "数据内容", IsReadOnly = true,
                                   DisplayMode = DictionaryDisplayOptions.ExpandedFoldout)]
         [ReadOnly]
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         [EnableIf("@UIOperationHelper.CommonShowIf()")]
         #endif
         private Dictionary<string, UIDataSelect> m_DataSelectDic = new Dictionary<string, UIDataSelect>();
@@ -90,7 +90,7 @@ namespace YIUIFramework
                 }
 
                 data.AddValueChangeAction(OnValueChanged);
-                #if UNITY_EDITOR
+                #if XENGINE_EDITOR
                 data.OnDataChangAction += OnNameChanged;
                 data.AddBind(this);
                 #endif
@@ -118,7 +118,7 @@ namespace YIUIFramework
             }
 
             data.RemoveValueChangeAction(OnValueChanged);
-            #if UNITY_EDITOR
+            #if XENGINE_EDITOR
             data.OnDataChangAction -= OnNameChanged;
             data.RemoveBind(this);
             #endif

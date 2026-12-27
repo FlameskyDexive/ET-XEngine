@@ -7,9 +7,9 @@
 using System;
 using System.Collections.Generic;
 using ET;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
-using UnityEngine;
+using XEngine.Runtime;
+
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {
@@ -20,7 +20,7 @@ namespace YIUIFramework
     [HideMonoScript]
     [DisallowMultipleComponent]
     [AddComponentMenu("")]
-    public sealed partial class UIBindEventTable : SerializedMonoBehaviour
+    public sealed partial class UIBindEventTable : MonoBehaviour
     {
         [OdinSerialize]
         [ShowInInspector]

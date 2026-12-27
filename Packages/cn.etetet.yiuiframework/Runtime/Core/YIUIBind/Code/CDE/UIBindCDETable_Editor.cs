@@ -1,18 +1,18 @@
-﻿#if UNITY_EDITOR
+#if XENGINE_EDITOR
 using System;
 using System.Reflection;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
+using XEngine.Runtime;
+
 using UnityEditor;
 using UnityEditor.SceneManagement;
-using UnityEngine;
+using XEngine.Runtime;
 using YIUIFramework.Editor;
 
 namespace YIUIFramework
 {
     public sealed partial class UIBindCDETable
     {
-        #if ENABLE_VIEW && UNITY_EDITOR
+        #if ENABLE_VIEW && XENGINE_EDITOR
 
         [NonSerialized]
         private GameObject m_YIUIChildViewGO;
@@ -105,7 +105,7 @@ namespace YIUIFramework
         [GUIColor(0, 1, 1)]
         [LabelText("缓存时间")]
         [EnableIf("@UIOperationHelper.CommonShowIf()")]
-        [MinValue(0.01)]
+        [Min(0.01)]
         public float CachePanelTime = 10;
 
         private bool ShowCachePanelTime => PanelOption.HasFlag(EPanelOption.TimeCache) && !PanelOption.HasFlag(EPanelOption.ForeverCache);
@@ -230,7 +230,7 @@ namespace YIUIFramework
 
             var assetPath = stage.assetPath;
             StageUtility.GoToMainStage();
-            var assetObj = AssetDatabase.LoadAssetAtPath<UnityEngine.Object>(assetPath);
+            var assetObj = AssetDatabase.LoadAssetAtPath<XEngine.Runtime.EngineObject>(assetPath);
             EditorGUIUtility.PingObject(assetObj);
             Selection.activeObject = assetObj;
         }

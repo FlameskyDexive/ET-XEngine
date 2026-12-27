@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
-using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.UI;
+using XEngine.Runtime;
+
+using XEngine.Runtime;
+using XEngine.Runtime.UI;
+using XEngine.Runtime.UI;
 
 namespace YIUIFramework
 {
@@ -27,7 +27,7 @@ Event 那边已经做好一个自动关联 可以直接关联到事件回调
         [ShowInInspector]
         [LabelText("所有需要改变的数据")]
         [ListDrawerSettings(IsReadOnly = true)]
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         [EnableIf("@UIOperationHelper.CommonShowIf()")]
         #endif
         private List<UIDataChangeRef> m_Datas = new List<UIDataChangeRef>();
@@ -35,7 +35,7 @@ Event 那边已经做好一个自动关联 可以直接关联到事件回调
         [OdinSerialize]
         [ShowInInspector]
         [LabelText("响应点击")]
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         [EnableIf("@UIOperationHelper.CommonShowIf()")]
         #endif
         private bool m_InvokeClick = true;
@@ -43,7 +43,7 @@ Event 那边已经做好一个自动关联 可以直接关联到事件回调
         [SerializeField]
         [LabelText("拖拽时不响应点击")]
         [ShowIf("m_InvokeClick")]
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         [EnableIf("@UIOperationHelper.CommonShowIf()")]
         #endif
         private bool m_SkipWhenDrag;
@@ -174,7 +174,7 @@ Event 那边已经做好一个自动关联 可以直接关联到事件回调
             }
         }
 
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
 
         [SerializeField]
         [HideInInspector]
@@ -182,7 +182,7 @@ Event 那边已经做好一个自动关联 可以直接关联到事件回调
 
         [ShowIf("ShowAddEventBtn")]
         [Button("添加事件", 30)]
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         [EnableIf("@UIOperationHelper.CommonShowIf()")]
         #endif
         private void AddEventChange()

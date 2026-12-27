@@ -1,8 +1,8 @@
-﻿using System.Collections.Generic;
-using Sirenix.OdinInspector;
-using UnityEngine;
+using System.Collections.Generic;
+using XEngine.Runtime;
+using XEngine.Runtime;
 
-#if UNITY_EDITOR
+#if XENGINE_EDITOR
 using UnityEditor;
 #endif
 
@@ -48,7 +48,7 @@ namespace YIUIFramework
             if (m_Animation != null)
             {
                 m_Animation.playAutomatically = false;
-                #if UNITY_EDITOR
+                #if XENGINE_EDITOR
                 m_AllClipName.Clear();
 
                 var clips = AnimationUtility.GetAnimationClips(m_Animation.gameObject);
@@ -61,7 +61,7 @@ namespace YIUIFramework
             }
             else
             {
-                #if UNITY_EDITOR
+                #if XENGINE_EDITOR
                 m_AllClipName.Clear();
                 #endif
             }

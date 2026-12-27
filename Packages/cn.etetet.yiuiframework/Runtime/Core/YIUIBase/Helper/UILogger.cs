@@ -1,6 +1,6 @@
-﻿using UnityEngine;
-using Object = UnityEngine.Object;
-#if UNITY_EDITOR
+using XEngine.Runtime;
+using Object = XEngine.Runtime.EngineObject;
+#if XENGINE_EDITOR
 using UnityEditor;
 #endif
 
@@ -58,13 +58,13 @@ namespace YIUIFramework
 
         public static void LogError(Object obj, object message)
         {
-            #if UNITY_EDITOR
+            #if XENGINE_EDITOR
             SelectObj(obj);
             #endif
             Debug.LogError(message);
         }
 
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         public static void SelectObj(Object obj)
         {
             Selection.activeObject = obj;

@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {
@@ -8,7 +8,7 @@ namespace YIUIFramework
         {
             if (obj == null) return;
 
-            #if UNITY_EDITOR
+            #if XENGINE_EDITOR
             if (!Application.isPlaying)
                 Object.DestroyImmediate(obj);
             else

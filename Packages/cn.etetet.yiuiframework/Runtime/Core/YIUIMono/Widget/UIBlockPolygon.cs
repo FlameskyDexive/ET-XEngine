@@ -1,5 +1,5 @@
-﻿using UnityEngine;
-using UnityEngine.UI;
+using XEngine.Runtime;
+using XEngine.Runtime.UI;
 
 namespace YIUIFramework
 {
@@ -90,7 +90,7 @@ namespace YIUIFramework
         {
         }
 
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         protected override void Reset()
         {
             base.Reset();

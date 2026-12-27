@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
-using Sirenix.OdinInspector;
-using UnityEngine;
+using XEngine.Runtime;
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {
@@ -14,7 +14,7 @@ namespace YIUIFramework
         [ReadOnly]
         [HideIf("IsTaskEvent")]
         [PropertyOrder(-10)]
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         [InfoBox("此事件没有任何关联", InfoMessageType.Warning, "ShowIfBindsTips")]
         #endif
         private string m_EventName;
@@ -24,7 +24,7 @@ namespace YIUIFramework
         [ShowInInspector]
         [ShowIf("IsTaskEvent")]
         [PropertyOrder(-10)]
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         [InfoBox("此事件没有任何关联", InfoMessageType.Warning, "ShowIfBindsTips")]
         #endif
         public string EventName => m_EventName;
@@ -32,7 +32,7 @@ namespace YIUIFramework
         [SerializeField]
         [ReadOnly]
         [LabelText("当前所有参数列表")]
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         [ShowIf("ShowIfAllEventParamType")]
         #endif
         public List<EUIEventParamType> AllEventParamType = new List<EUIEventParamType>();

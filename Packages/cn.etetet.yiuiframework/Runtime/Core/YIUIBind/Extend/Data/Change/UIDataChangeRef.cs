@@ -1,7 +1,7 @@
-﻿using System;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
+
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {
@@ -21,7 +21,7 @@ namespace YIUIFramework
         [ReadOnly]
         private string m_DataName;
 
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         [ShowInInspector]
         [LabelText("值")]
         [ReadOnly]
@@ -54,7 +54,7 @@ namespace YIUIFramework
                 m_ChangeData = UIDataHelper.GetNewDataValue(data.DataValue);
             }
 
-            #if UNITY_EDITOR
+            #if XENGINE_EDITOR
             m_DataValue = m_Data.GetValueToString();
             #endif
         }

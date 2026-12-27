@@ -1,12 +1,11 @@
-﻿using UnityEngine;
-using UnityEngine.EventSystems;
-using DG.Tweening;
-using UnityEngine.UI;
+﻿using XEngine.Runtime;
+using XEngine.Runtime.UI;
+using XEngine.Vector;
 
 namespace YIUIFramework
 {
     /// <summary>
-    /// 点击按钮影响组件大小
+    /// 点击按钮影响组件大小（基于 XEngine.XGUI UITween，零 DOTween 依赖）。
     /// </summary>
     [AddComponentMenu("YIUIFramework/Widget/点击动画 【YIUIClickEffect】")]
     public class YIUIClickEffect : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
@@ -24,63 +23,49 @@ namespace YIUIFramework
         public float popTime = 0;
 
         private Button m_button;
+        private Float3 targetScale;
+        private Float3 atScale;
 
-        private Vector3 targetScale; //目标大小
-        private Vector3 atScale;     //当前大小
+        public UIEase ease = UIEase.OutElastic;
 
-        /// <summary>
-        /// 可调整动画状态
-        /// </summary>
-        public Ease ease = Ease.OutElastic;
-
-        private void Awake()
+        public override void Start()
         {
-            m_button = GetComponent<Button>(); //需要先挂button 否则无效
-            if (targetTsf == null)             //如果没有目标则默认自己为目标
+            this.m_button = this.GetComponent<Button>();
+            if (this.targetTsf == null)
             {
-                targetTsf = transform.gameObject.GetComponent<RectTransform>();
+                this.targetTsf = this.GameObject?.GetComponent<RectTransform>();
             }
 
-            atScale     = targetTsf.localScale;
-            targetScale = atScale * scaleValue;
+            if (this.targetTsf != null)
+            {
+                this.atScale = this.targetTsf.LocalScale;
+                this.targetScale = this.atScale * this.scaleValue;
+            }
         }
 
-        private void OnDestroy()
-        {
-            targetTsf.DOKill();
-        }
-
-        //按下
         public void OnPointerDown(PointerEventData eventData)
         {
-            if (m_button)
+            if (this.targetTsf == null)
             {
-                if (m_button.enabled && m_button.interactable)
-                {
-                    targetTsf.DOScale(targetScale, scaleTime).SetEase(ease);
-                }
+                return;
             }
-            else
+
+            if (this.m_button != null && (!this.m_button.Enabled || !this.m_button.Interactable))
             {
-                targetTsf.DOScale(targetScale, scaleTime).SetEase(ease);
+                return;
             }
+
+            UITween.ScaleTo(this.targetTsf.GameObject, this.targetScale, this.scaleTime, this.ease);
         }
 
-        //抬起
         public void OnPointerUp(PointerEventData eventData)
         {
-            targetTsf.DOKill();
-            targetTsf.DOScale(atScale, popTime).SetEase(ease); //回到本来大小
-        }
-
-        #if UNITY_EDITOR
-        private void OnValidate()
-        {
-            if (targetTsf == null) //如果没有目标则默认自己为目标
+            if (this.targetTsf == null)
             {
-                targetTsf = transform.gameObject.GetComponent<RectTransform>();
+                return;
             }
+
+            UITween.ScaleTo(this.targetTsf.GameObject, this.atScale, this.popTime, this.ease);
         }
-        #endif
     }
 }

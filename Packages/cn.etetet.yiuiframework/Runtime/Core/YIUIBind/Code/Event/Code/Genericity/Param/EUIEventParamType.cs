@@ -1,4 +1,4 @@
-﻿using Sirenix.OdinInspector;
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {
@@ -50,7 +50,7 @@ namespace YIUIFramework
         [LabelText("Vector2")]
         Vector2 = 14,
 
-        [LabelText("Unity.GameObject")]
+        [LabelText("XENGINE.GameObject")]
         UnityGameObject = 15,
     }
 }

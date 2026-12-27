@@ -1,7 +1,7 @@
-﻿using System;
+using System;
 using System.Linq;
-using Sirenix.OdinInspector;
-using UnityEngine;
+using XEngine.Runtime;
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {
@@ -277,7 +277,7 @@ namespace YIUIFramework
 
         #region 编辑器工具
 
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         public const string YIUIGraphicSelectorEnableKey = "YIUIGraphicSelector_Enable";
 
         [BoxGroup("编辑器工具", CenterLabel = true)]
