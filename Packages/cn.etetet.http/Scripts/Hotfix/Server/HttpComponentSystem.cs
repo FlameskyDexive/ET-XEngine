@@ -27,6 +27,29 @@ namespace ET.Server
 
                 self.Accept().Coroutine();
             }
+            catch (HttpListenerException e) when (e.ErrorCode == 5 && address.Contains("://+:", StringComparison.Ordinal))
+            {
+                string fallback = address.Replace("://+:", "://127.0.0.1:", StringComparison.Ordinal);
+                Log.Warning($"HttpListener prefix '{address}' access denied (no Windows URLACL), falling back to '{fallback}'.");
+                try
+                {
+                    self.Listener?.Close();
+                }
+                catch (Exception)
+                {
+                }
+                self.Listener = new HttpListener();
+                foreach (string s in fallback.Split(';'))
+                {
+                    if (s.Trim() == "")
+                    {
+                        continue;
+                    }
+                    self.Listener.Prefixes.Add(s);
+                }
+                self.Listener.Start();
+                self.Accept().Coroutine();
+            }
             catch (HttpListenerException e)
             {
                 throw new Exception($"请先在cmd中运行: netsh http add urlacl url=http://*:你的address中的端口/ user=Everyone, address: {address}", e);

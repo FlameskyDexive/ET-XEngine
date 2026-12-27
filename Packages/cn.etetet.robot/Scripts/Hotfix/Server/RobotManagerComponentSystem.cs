@@ -58,18 +58,23 @@ namespace ET.Server
         private static string GetRouterManagerAddress(this RobotManagerComponent self)
         {
             Fiber routerManagerFiber = self.Fiber().GetFiber("RouterManager");
-            if (routerManagerFiber == null)
+            if (routerManagerFiber != null)
             {
-                throw new Exception($"RouterManager fiber not found under fiber: {self.Fiber().Name}");
+                string address = routerManagerFiber.Root.GetComponent<RouterManagerAddressComponent>()?.Address;
+                if (!string.IsNullOrWhiteSpace(address))
+                {
+                    return address;
+                }
             }
 
-            string address = routerManagerFiber.Root.GetComponent<RouterManagerAddressComponent>()?.Address;
-            if (string.IsNullOrWhiteSpace(address))
+            int port = AddressHelper.GetSceneOuterPort(self.Fiber(), "RouterManager");
+            string outerIp = self.GetSingleton<AddressSingleton>().OuterIP;
+            if (string.IsNullOrWhiteSpace(outerIp) || outerIp == "0.0.0.0")
             {
-                throw new Exception("RouterManagerAddressComponent is missing on RouterManager scene.");
+                outerIp = "127.0.0.1";
             }
 
-            return address;
+            return $"{outerIp}:{port}";
         }
     }
 }

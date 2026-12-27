@@ -26,6 +26,10 @@ namespace ET.Server
                                 .WithParsed(o => { options = o; });
 
                         RobotManagerComponent robotManagerComponent = fiber.Root.GetComponent<RobotManagerComponent>();
+                        if (robotManagerComponent == null)
+                        {
+                            robotManagerComponent = fiber.Root.AddComponent<RobotManagerComponent>();
+                        }
 
                         EntityRef<RobotManagerComponent> robotManagerComponentRef = robotManagerComponent;
                     
