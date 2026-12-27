@@ -1,0 +1,88 @@
+{
+  "$id": 1,
+  "$type": "XEngine.Runtime.Resources.Scene, XEngine.Runtime",
+  "serializeObj": {
+    "$id": 2,
+    "array": [
+      {
+        "$id": 3,
+        "Name": "Main Camera",
+        "AssetPath": "",
+        "Identifier": "20000000-0000-4000-8000-000000000001",
+        "Static": 0B,
+        "Enabled": 1B,
+        "EnabledInHierarchy": 1B,
+        "TagIndex": 1,
+        "LayerIndex": 0,
+        "HideFlags": 0,
+        "Transform": {
+          "$id": 4,
+          "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+          "_localPosition": { "X": 0F, "Y": 8F, "Z": -12F },
+          "_localScale": { "X": 1F, "Y": 1F, "Z": 1F },
+          "_localRotation": { "X": 0.2588F, "Y": 0F, "Z": 0F, "W": 0.9659F }
+        },
+        "Components": [
+          {
+            "$id": 5,
+            "$type": "XEngine.Runtime.Camera, XEngine.Runtime",
+            "ClearFlags": 1L,
+            "ClearColor": { "R": 0.32F, "G": 0.47F, "B": 0.65F, "A": 1F },
+            "ProjectionMode": 0L,
+            "FieldOfView": 60F
+          }
+        ],
+        "Children": []
+      },
+      {
+        "$id": 6,
+        "Name": "Directional Light",
+        "AssetPath": "",
+        "Identifier": "20000000-0000-4000-8000-000000000002",
+        "Static": 0B,
+        "Enabled": 1B,
+        "EnabledInHierarchy": 1B,
+        "TagIndex": 0,
+        "LayerIndex": 0,
+        "HideFlags": 0,
+        "Transform": {
+          "$id": 7,
+          "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+          "_localPosition": { "X": 0F, "Y": 10F, "Z": 0F },
+          "_localScale": { "X": 1F, "Y": 1F, "Z": 1F },
+          "_localRotation": { "X": 0.38268F, "Y": -0.2588F, "Z": 0.1072F, "W": 0.8805F }
+        },
+        "Components": [
+          {
+            "$id": 8,
+            "$type": "XEngine.Runtime.DirectionalLight, XEngine.Runtime",
+            "Color": { "R": 1F, "G": 0.96F, "B": 0.88F, "A": 1F },
+            "Intensity": 1.2F
+          }
+        ],
+        "Children": []
+      },
+      {
+        "$id": 9,
+        "Name": "MapRoot",
+        "AssetPath": "",
+        "Identifier": "20000000-0000-4000-8000-000000000003",
+        "Static": 1B,
+        "Enabled": 1B,
+        "EnabledInHierarchy": 1B,
+        "TagIndex": 0,
+        "LayerIndex": 0,
+        "HideFlags": 0,
+        "Transform": {
+          "$id": 10,
+          "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+          "_localPosition": { "X": 0F, "Y": 0F, "Z": 0F },
+          "_localScale": { "X": 1F, "Y": 1F, "Z": 1F },
+          "_localRotation": { "X": 0F, "Y": 0F, "Z": 0F, "W": 1F }
+        },
+        "Components": [],
+        "Children": []
+      }
+    ]
+  }
+}

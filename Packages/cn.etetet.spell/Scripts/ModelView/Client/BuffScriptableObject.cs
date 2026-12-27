@@ -1,46 +1,30 @@
-#if UNITY_EDITOR
-
+#if XENGINE_EDITOR
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using XEngine.Runtime;
 using XEngine.Runtime;
 
 namespace ET.Client
 {
-    [CreateAssetMenu(menuName = "ET/BuffScriptableObject")]
+    [CreateAssetMenu("ET/BuffScriptableObject", Order = 1)]
     [EnableClass]
-    [HideMonoScript]
-    public class BuffScriptableObject : SerializedScriptableObject
+    public class BuffScriptableObject : ScriptableObject
     {
         private const string BuffAssetPrefix = "b";
         private const string LegacyBuffAssetPrefix = "Buff";
 
-        [Title("Buff 配置", TitleAlignment = TitleAlignments.Centered)]
-        [NonSerialized, OdinSerialize]
-        [HideLabel]
-        [HideReferenceObjectPicker]
         public BuffConfig BuffConfig = new();
 
-        private void OnValidate()
+        public void SyncIdFromName()
         {
-#if UNITY_EDITOR
-            if (!TryParseAssetName(BuffAssetPrefix, LegacyBuffAssetPrefix, this.name, out int id))
+            if (TryParseAssetName(BuffAssetPrefix, LegacyBuffAssetPrefix, this.Name, out int id))
             {
-                return;
+                this.BuffConfig.Id = id;
             }
-
-            this.BuffConfig.Id = id;    // ScriptableObject 的 name 就是 asset 名称
-#endif
         }
 
         private static bool TryParseAssetName(string prefix, string legacyPrefix, string assetName, out int id)
         {
             id = 0;
-            if (string.IsNullOrEmpty(assetName))
-            {
-                return false;
-            }
+            if (string.IsNullOrEmpty(assetName)) return false;
 
             string idText = assetName;
             if (assetName.StartsWith(prefix, StringComparison.Ordinal))
@@ -52,28 +36,8 @@ namespace ET.Client
                 idText = assetName.Substring(legacyPrefix.Length);
             }
 
-            return TryParseId(idText, out id);
-        }
-
-        private static bool TryParseId(string idText, out int id)
-        {
-            id = 0;
-            if (string.IsNullOrEmpty(idText))
-            {
-                return false;
-            }
-
-            foreach (char c in idText)
-            {
-                if (c < '0' || c > '9')
-                {
-                    return false;
-                }
-            }
-
             return int.TryParse(idText, out id);
         }
     }
 }
-
 #endif

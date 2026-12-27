@@ -1,851 +1,351 @@
-%YAML 1.1
-%TAG !u! tag:unity3d.com,2011:
---- !u!114 &11400000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 077118824dd24d999790456b019f2e9d, type: 3}
-  m_Name: b100030
-  m_EditorClassIdentifier: 
-  serializationData:
-    SerializedFormat: 2
-    SerializedBytes: 
-    ReferencedUnityObjects: []
-    SerializedBytesString: 
-    Prefab: {fileID: 0}
-    PrefabModificationsReferencedUnityObjects: []
-    PrefabModifications: []
-    SerializationNodes:
-    - Name: BuffConfig
-      Entry: 7
-      Data: 0|ET.BuffConfig, ET.Model
-    - Name: Id
-      Entry: 3
-      Data: 100030
-    - Name: Desc
-      Entry: 1
-      Data: "\u6355\u83B7\u5BA0\u7269"
-    - Name: Duration
-      Entry: 3
-      Data: 8000
-    - Name: TickTime
-      Entry: 3
-      Data: 0
-    - Name: MaxStack
-      Entry: 3
-      Data: 1
-    - Name: Stack
-      Entry: 3
-      Data: 1
-    - Name: OverLayRuleType
-      Entry: 3
-      Data: 0
-    - Name: Flags
-      Entry: 7
-      Data: 1|System.Collections.Generic.HashSet`1[[ET.BuffFlags, ET.Model]], System.Core
-    - Name: 
-      Entry: 12
-      Data: 2
-    - Name: 
-      Entry: 3
-      Data: 15
-    - Name: 
-      Entry: 3
-      Data: 5
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: NoticeType
-      Entry: 3
-      Data: 2
-    - Name: Effects
-      Entry: 7
-      Data: 2|System.Collections.Generic.List`1[[ET.EffectNode, ET.Model]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 4
-    - Name: 
-      Entry: 7
-      Data: 3|ET.EffectServerBuffAdd, ET.Model
-    - Name: Id
-      Entry: 3
-      Data: 1
-    - Name: Children
-      Entry: 7
-      Data: 4|System.Collections.Generic.List`1[[ET.BTNode, ET.Model]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 2
-    - Name: 
-      Entry: 7
-      Data: 5|ET.BTGetSpellTargetUnit, ET.Model
-    - Name: Id
-      Entry: 3
-      Data: 2
-    - Name: Children
-      Entry: 7
-      Data: 6|System.Collections.Generic.List`1[[ET.BTNode, ET.Model]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: Desc
-      Entry: 6
-      Data: 
-    - Name: IsCollapsed
-      Entry: 5
-      Data: false
-    - Name: ChildrenCollapsed
-      Entry: 5
-      Data: false
-    - Name: DescCollapsed
-      Entry: 5
-      Data: true
-    - Name: EditorLayoutVisible
-      Entry: 5
-      Data: false
-    - Name: EditorNodeWidth
-      Entry: 4
-      Data: 0
-    - Name: EditorHorizontalSpacing
-      Entry: 4
-      Data: 0
-    - Name: Position
-      Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
-    - Name: 
-      Entry: 4
-      Data: 300
-    - Name: 
-      Entry: 4
-      Data: -100
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: Buff
-      Entry: 1
-      Data: Buff
-    - Name: Unit
-      Entry: 1
-      Data: Target
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 7|ET.BTAddBuff, ET.Model
-    - Name: Id
-      Entry: 3
-      Data: 3
-    - Name: Children
-      Entry: 7
-      Data: 8|System.Collections.Generic.List`1[[ET.BTNode, ET.Model]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: Desc
-      Entry: 6
-      Data: 
-    - Name: IsCollapsed
-      Entry: 5
-      Data: false
-    - Name: ChildrenCollapsed
-      Entry: 5
-      Data: false
-    - Name: DescCollapsed
-      Entry: 5
-      Data: true
-    - Name: EditorLayoutVisible
-      Entry: 5
-      Data: false
-    - Name: EditorNodeWidth
-      Entry: 4
-      Data: 0
-    - Name: EditorHorizontalSpacing
-      Entry: 4
-      Data: 0
-    - Name: Position
-      Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
-    - Name: 
-      Entry: 4
-      Data: 300
-    - Name: 
-      Entry: 4
-      Data: 100
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: Caster
-      Entry: 1
-      Data: Caster
-    - Name: Target
-      Entry: 1
-      Data: Target
-    - Name: Buff
-      Entry: 1
-      Data: Buff
-    - Name: ConfigId
-      Entry: 3
-      Data: 200031
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: Desc
-      Entry: 6
-      Data: 
-    - Name: IsCollapsed
-      Entry: 5
-      Data: false
-    - Name: ChildrenCollapsed
-      Entry: 5
-      Data: false
-    - Name: DescCollapsed
-      Entry: 5
-      Data: true
-    - Name: EditorLayoutVisible
-      Entry: 5
-      Data: false
-    - Name: EditorNodeWidth
-      Entry: 4
-      Data: 0
-    - Name: EditorHorizontalSpacing
-      Entry: 4
-      Data: 0
-    - Name: Position
-      Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: TreeId
-      Entry: 3
-      Data: 305420984166975435
-    - Name: Buff
-      Entry: 1
-      Data: Buff
-    - Name: Unit
-      Entry: 1
-      Data: Unit
-    - Name: Caster
-      Entry: 1
-      Data: Caster
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 9|ET.EffectServerBuffRemove, ET.Model
-    - Name: Id
-      Entry: 3
-      Data: 1
-    - Name: Children
-      Entry: 7
-      Data: 10|System.Collections.Generic.List`1[[ET.BTNode, ET.Model]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 3
-    - Name: 
-      Entry: 7
-      Data: 11|ET.BTBuffRemoveTypeCase, ET.Model
-    - Name: Id
-      Entry: 3
-      Data: 2
-    - Name: Children
-      Entry: 7
-      Data: 12|System.Collections.Generic.List`1[[ET.BTNode, ET.Model]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: Desc
-      Entry: 6
-      Data: 
-    - Name: IsCollapsed
-      Entry: 5
-      Data: false
-    - Name: ChildrenCollapsed
-      Entry: 5
-      Data: false
-    - Name: DescCollapsed
-      Entry: 5
-      Data: true
-    - Name: EditorLayoutVisible
-      Entry: 5
-      Data: false
-    - Name: EditorNodeWidth
-      Entry: 4
-      Data: 0
-    - Name: EditorHorizontalSpacing
-      Entry: 4
-      Data: 0
-    - Name: Position
-      Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
-    - Name: 
-      Entry: 4
-      Data: 300
-    - Name: 
-      Entry: 4
-      Data: -200
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: Buff
-      Entry: 1
-      Data: Buff
-    - Name: BuffRemoveType
-      Entry: 3
-      Data: 1
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 13|ET.BTGetSpellTargetUnit, ET.Model
-    - Name: Id
-      Entry: 3
-      Data: 3
-    - Name: Children
-      Entry: 7
-      Data: 14|System.Collections.Generic.List`1[[ET.BTNode, ET.Model]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: Desc
-      Entry: 6
-      Data: 
-    - Name: IsCollapsed
-      Entry: 5
-      Data: false
-    - Name: ChildrenCollapsed
-      Entry: 5
-      Data: false
-    - Name: DescCollapsed
-      Entry: 5
-      Data: true
-    - Name: EditorLayoutVisible
-      Entry: 5
-      Data: false
-    - Name: EditorNodeWidth
-      Entry: 4
-      Data: 0
-    - Name: EditorHorizontalSpacing
-      Entry: 4
-      Data: 0
-    - Name: Position
-      Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
-    - Name: 
-      Entry: 4
-      Data: 300
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: Buff
-      Entry: 1
-      Data: Buff
-    - Name: Unit
-      Entry: 1
-      Data: Target
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 15|ET.BTTameBeast, ET.Model
-    - Name: Id
-      Entry: 3
-      Data: 4
-    - Name: Children
-      Entry: 7
-      Data: 16|System.Collections.Generic.List`1[[ET.BTNode, ET.Model]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: Desc
-      Entry: 6
-      Data: 
-    - Name: IsCollapsed
-      Entry: 5
-      Data: false
-    - Name: ChildrenCollapsed
-      Entry: 5
-      Data: false
-    - Name: DescCollapsed
-      Entry: 5
-      Data: true
-    - Name: EditorLayoutVisible
-      Entry: 5
-      Data: false
-    - Name: EditorNodeWidth
-      Entry: 4
-      Data: 0
-    - Name: EditorHorizontalSpacing
-      Entry: 4
-      Data: 0
-    - Name: Position
-      Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
-    - Name: 
-      Entry: 4
-      Data: 300
-    - Name: 
-      Entry: 4
-      Data: 200
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: Unit
-      Entry: 1
-      Data: Caster
-    - Name: Target
-      Entry: 1
-      Data: Target
-    - Name: Buff
-      Entry: 1
-      Data: Buff
-    - Name: AIConfigId
-      Entry: 3
-      Data: 200032
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: Desc
-      Entry: 6
-      Data: 
-    - Name: IsCollapsed
-      Entry: 5
-      Data: false
-    - Name: ChildrenCollapsed
-      Entry: 5
-      Data: false
-    - Name: DescCollapsed
-      Entry: 5
-      Data: true
-    - Name: EditorLayoutVisible
-      Entry: 5
-      Data: false
-    - Name: EditorNodeWidth
-      Entry: 4
-      Data: 0
-    - Name: EditorHorizontalSpacing
-      Entry: 4
-      Data: 0
-    - Name: Position
-      Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: TreeId
-      Entry: 3
-      Data: 1655162310235262046
-    - Name: Buff
-      Entry: 1
-      Data: Buff
-    - Name: Unit
-      Entry: 1
-      Data: Unit
-    - Name: Caster
-      Entry: 1
-      Data: Caster
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 17|ET.EffectClientBuffAdd, ET.Model
-    - Name: Id
-      Entry: 3
-      Data: 1
-    - Name: Children
-      Entry: 7
-      Data: 18|System.Collections.Generic.List`1[[ET.BTNode, ET.Model]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 2
-    - Name: 
-      Entry: 7
-      Data: 19|ET.BTAnimatorSetBool, ET.Model
-    - Name: Id
-      Entry: 3
-      Data: 2
-    - Name: Children
-      Entry: 7
-      Data: 20|System.Collections.Generic.List`1[[ET.BTNode, ET.Model]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: Desc
-      Entry: 6
-      Data: 
-    - Name: IsCollapsed
-      Entry: 5
-      Data: false
-    - Name: ChildrenCollapsed
-      Entry: 5
-      Data: false
-    - Name: DescCollapsed
-      Entry: 5
-      Data: true
-    - Name: EditorLayoutVisible
-      Entry: 5
-      Data: false
-    - Name: EditorNodeWidth
-      Entry: 4
-      Data: 0
-    - Name: EditorHorizontalSpacing
-      Entry: 4
-      Data: 0
-    - Name: Position
-      Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
-    - Name: 
-      Entry: 4
-      Data: 300
-    - Name: 
-      Entry: 4
-      Data: -100
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: Unit
-      Entry: 1
-      Data: Caster
-    - Name: MotionType
-      Entry: 3
-      Data: 13
-    - Name: Value
-      Entry: 5
-      Data: true
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 21|ET.BTShowCastSlider, ET.Model
-    - Name: Id
-      Entry: 3
-      Data: 3
-    - Name: Children
-      Entry: 7
-      Data: 22|System.Collections.Generic.List`1[[ET.BTNode, ET.Model]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: Desc
-      Entry: 6
-      Data: 
-    - Name: IsCollapsed
-      Entry: 5
-      Data: false
-    - Name: ChildrenCollapsed
-      Entry: 5
-      Data: false
-    - Name: DescCollapsed
-      Entry: 5
-      Data: true
-    - Name: EditorLayoutVisible
-      Entry: 5
-      Data: false
-    - Name: EditorNodeWidth
-      Entry: 4
-      Data: 0
-    - Name: EditorHorizontalSpacing
-      Entry: 4
-      Data: 0
-    - Name: Position
-      Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
-    - Name: 
-      Entry: 4
-      Data: 300
-    - Name: 
-      Entry: 4
-      Data: 100
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: Buff
-      Entry: 1
-      Data: Buff
-    - Name: IsIncrease
-      Entry: 5
-      Data: false
-    - Name: ShowDisplayName
-      Entry: 1
-      Data: TameBeast
-    - Name: IconName
-      Entry: 1
-      Data: Ability_Druid_Berserk
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: Desc
-      Entry: 6
-      Data: 
-    - Name: IsCollapsed
-      Entry: 5
-      Data: false
-    - Name: ChildrenCollapsed
-      Entry: 5
-      Data: false
-    - Name: DescCollapsed
-      Entry: 5
-      Data: true
-    - Name: EditorLayoutVisible
-      Entry: 5
-      Data: false
-    - Name: EditorNodeWidth
-      Entry: 4
-      Data: 0
-    - Name: EditorHorizontalSpacing
-      Entry: 4
-      Data: 0
-    - Name: Position
-      Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: TreeId
-      Entry: 3
-      Data: 5929167979800978287
-    - Name: Buff
-      Entry: 1
-      Data: Buff
-    - Name: Unit
-      Entry: 1
-      Data: Unit
-    - Name: Caster
-      Entry: 1
-      Data: Caster
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 23|ET.EffectClientBuffRemove, ET.Model
-    - Name: Id
-      Entry: 3
-      Data: 1
-    - Name: Children
-      Entry: 7
-      Data: 24|System.Collections.Generic.List`1[[ET.BTNode, ET.Model]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 25|ET.BTAnimatorSetBool, ET.Model
-    - Name: Id
-      Entry: 3
-      Data: 2
-    - Name: Children
-      Entry: 7
-      Data: 26|System.Collections.Generic.List`1[[ET.BTNode, ET.Model]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: Desc
-      Entry: 6
-      Data: 
-    - Name: IsCollapsed
-      Entry: 5
-      Data: false
-    - Name: ChildrenCollapsed
-      Entry: 5
-      Data: false
-    - Name: DescCollapsed
-      Entry: 5
-      Data: true
-    - Name: EditorLayoutVisible
-      Entry: 5
-      Data: false
-    - Name: EditorNodeWidth
-      Entry: 4
-      Data: 0
-    - Name: EditorHorizontalSpacing
-      Entry: 4
-      Data: 0
-    - Name: Position
-      Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
-    - Name: 
-      Entry: 4
-      Data: 300
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: Unit
-      Entry: 1
-      Data: Caster
-    - Name: MotionType
-      Entry: 3
-      Data: 13
-    - Name: Value
-      Entry: 5
-      Data: false
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: Desc
-      Entry: 6
-      Data: 
-    - Name: IsCollapsed
-      Entry: 5
-      Data: false
-    - Name: ChildrenCollapsed
-      Entry: 5
-      Data: false
-    - Name: DescCollapsed
-      Entry: 5
-      Data: true
-    - Name: EditorLayoutVisible
-      Entry: 5
-      Data: false
-    - Name: EditorNodeWidth
-      Entry: 4
-      Data: 0
-    - Name: EditorHorizontalSpacing
-      Entry: 4
-      Data: 0
-    - Name: Position
-      Entry: 7
-      Data: UnityEngine.Vector2, UnityEngine.CoreModule
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 4
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: TreeId
-      Entry: 3
-      Data: 8552968827601575299
-    - Name: Buff
-      Entry: 1
-      Data: Buff
-    - Name: Unit
-      Entry: 1
-      Data: Unit
-    - Name: Caster
-      Entry: 1
-      Data: Caster
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
+{
+  "$id": 1,
+  "$type": "ET.Client.BuffScriptableObject, ET.ModelView",
+  "Name": "b100030",
+  "BuffConfig": {
+    "$id": 10,
+    "$type": "ET.BuffConfig, ET.Model",
+    "Id": 100030,
+    "Desc": "捕获宠物",
+    "Duration": 8000,
+    "TickTime": 0,
+    "MaxStack": 1,
+    "Stack": 1,
+    "OverLayRuleType": 0,
+    "Flags": {
+      "$id": 11,
+      "$type": "System.Collections.Generic.HashSet`1[[ET.BuffFlags, ET.Model]], System.Core",
+      "$values": [
+        15,
+        5
+      ]
+    },
+    "NoticeType": 2,
+    "Effects": {
+      "$id": 12,
+      "$type": "System.Collections.Generic.List`1[[ET.EffectNode, ET.Model]], mscorlib",
+      "$values": [
+        {
+          "$id": 13,
+          "$type": "ET.EffectServerBuffAdd, ET.Model",
+          "Id": 1,
+          "Children": {
+            "$id": 14,
+            "$type": "System.Collections.Generic.List`1[[ET.BTNode, ET.Model]], mscorlib",
+            "$values": [
+              {
+                "$id": 15,
+                "$type": "ET.BTGetSpellTargetUnit, ET.Model",
+                "Id": 2,
+                "Children": {
+                  "$id": 16,
+                  "$type": "System.Collections.Generic.List`1[[ET.BTNode, ET.Model]], mscorlib",
+                  "$values": []
+                },
+                "Desc": null,
+                "IsCollapsed": false,
+                "ChildrenCollapsed": false,
+                "DescCollapsed": true,
+                "EditorLayoutVisible": false,
+                "EditorNodeWidth": 0.0,
+                "EditorHorizontalSpacing": 0.0,
+                "Position": {
+                  "$id": 17,
+                  "$type": "UnityEngine.Vector2, UnityEngine.CoreModule",
+                  "_field_36": 300.0,
+                  "_field_37": -100.0
+                },
+                "Buff": "Buff",
+                "Unit": "Target"
+              },
+              {
+                "$id": 18,
+                "$type": "ET.BTAddBuff, ET.Model",
+                "Id": 3,
+                "Children": {
+                  "$id": 19,
+                  "$type": "System.Collections.Generic.List`1[[ET.BTNode, ET.Model]], mscorlib",
+                  "$values": []
+                },
+                "Desc": null,
+                "IsCollapsed": false,
+                "ChildrenCollapsed": false,
+                "DescCollapsed": true,
+                "EditorLayoutVisible": false,
+                "EditorNodeWidth": 0.0,
+                "EditorHorizontalSpacing": 0.0,
+                "Position": {
+                  "$id": 20,
+                  "$type": "UnityEngine.Vector2, UnityEngine.CoreModule",
+                  "_field_56": 300.0,
+                  "_field_57": 100.0
+                },
+                "Caster": "Caster",
+                "Target": "Target",
+                "Buff": "Buff",
+                "ConfigId": 200031
+              }
+            ]
+          },
+          "Desc": null,
+          "IsCollapsed": false,
+          "ChildrenCollapsed": false,
+          "DescCollapsed": true,
+          "EditorLayoutVisible": false,
+          "EditorNodeWidth": 0.0,
+          "EditorHorizontalSpacing": 0.0,
+          "Position": {
+            "$id": 21,
+            "$type": "UnityEngine.Vector2, UnityEngine.CoreModule",
+            "_field_74": 0.0,
+            "_field_75": 0.0
+          },
+          "TreeId": 305420984166975435,
+          "Buff": "Buff",
+          "Unit": "Unit",
+          "Caster": "Caster"
+        },
+        {
+          "$id": 22,
+          "$type": "ET.EffectServerBuffRemove, ET.Model",
+          "Id": 1,
+          "Children": {
+            "$id": 23,
+            "$type": "System.Collections.Generic.List`1[[ET.BTNode, ET.Model]], mscorlib",
+            "$values": [
+              {
+                "$id": 24,
+                "$type": "ET.BTBuffRemoveTypeCase, ET.Model",
+                "Id": 2,
+                "Children": {
+                  "$id": 25,
+                  "$type": "System.Collections.Generic.List`1[[ET.BTNode, ET.Model]], mscorlib",
+                  "$values": []
+                },
+                "Desc": null,
+                "IsCollapsed": false,
+                "ChildrenCollapsed": false,
+                "DescCollapsed": true,
+                "EditorLayoutVisible": false,
+                "EditorNodeWidth": 0.0,
+                "EditorHorizontalSpacing": 0.0,
+                "Position": {
+                  "$id": 26,
+                  "$type": "UnityEngine.Vector2, UnityEngine.CoreModule",
+                  "_field_100": 300.0,
+                  "_field_101": -200.0
+                },
+                "Buff": "Buff",
+                "BuffRemoveType": 1
+              },
+              {
+                "$id": 27,
+                "$type": "ET.BTGetSpellTargetUnit, ET.Model",
+                "Id": 3,
+                "Children": {
+                  "$id": 28,
+                  "$type": "System.Collections.Generic.List`1[[ET.BTNode, ET.Model]], mscorlib",
+                  "$values": []
+                },
+                "Desc": null,
+                "IsCollapsed": false,
+                "ChildrenCollapsed": false,
+                "DescCollapsed": true,
+                "EditorLayoutVisible": false,
+                "EditorNodeWidth": 0.0,
+                "EditorHorizontalSpacing": 0.0,
+                "Position": {
+                  "$id": 29,
+                  "$type": "UnityEngine.Vector2, UnityEngine.CoreModule",
+                  "_field_120": 300.0,
+                  "_field_121": 0.0
+                },
+                "Buff": "Buff",
+                "Unit": "Target"
+              },
+              {
+                "$id": 30,
+                "$type": "ET.BTTameBeast, ET.Model",
+                "Id": 4,
+                "Children": {
+                  "$id": 31,
+                  "$type": "System.Collections.Generic.List`1[[ET.BTNode, ET.Model]], mscorlib",
+                  "$values": []
+                },
+                "Desc": null,
+                "IsCollapsed": false,
+                "ChildrenCollapsed": false,
+                "DescCollapsed": true,
+                "EditorLayoutVisible": false,
+                "EditorNodeWidth": 0.0,
+                "EditorHorizontalSpacing": 0.0,
+                "Position": {
+                  "$id": 32,
+                  "$type": "UnityEngine.Vector2, UnityEngine.CoreModule",
+                  "_field_140": 300.0,
+                  "_field_141": 200.0
+                },
+                "Unit": "Caster",
+                "Target": "Target",
+                "Buff": "Buff",
+                "AIConfigId": 200032
+              }
+            ]
+          },
+          "Desc": null,
+          "IsCollapsed": false,
+          "ChildrenCollapsed": false,
+          "DescCollapsed": true,
+          "EditorLayoutVisible": false,
+          "EditorNodeWidth": 0.0,
+          "EditorHorizontalSpacing": 0.0,
+          "Position": {
+            "$id": 33,
+            "$type": "UnityEngine.Vector2, UnityEngine.CoreModule",
+            "_field_158": 0.0,
+            "_field_159": 0.0
+          },
+          "TreeId": 1655162310235262046,
+          "Buff": "Buff",
+          "Unit": "Unit",
+          "Caster": "Caster"
+        },
+        {
+          "$id": 34,
+          "$type": "ET.EffectClientBuffAdd, ET.Model",
+          "Id": 1,
+          "Children": {
+            "$id": 35,
+            "$type": "System.Collections.Generic.List`1[[ET.BTNode, ET.Model]], mscorlib",
+            "$values": [
+              {
+                "$id": 36,
+                "$type": "ET.BTAnimatorSetBool, ET.Model",
+                "Id": 2,
+                "Children": {
+                  "$id": 37,
+                  "$type": "System.Collections.Generic.List`1[[ET.BTNode, ET.Model]], mscorlib",
+                  "$values": []
+                },
+                "Desc": null,
+                "IsCollapsed": false,
+                "ChildrenCollapsed": false,
+                "DescCollapsed": true,
+                "EditorLayoutVisible": false,
+                "EditorNodeWidth": 0.0,
+                "EditorHorizontalSpacing": 0.0,
+                "Position": {
+                  "$id": 38,
+                  "$type": "UnityEngine.Vector2, UnityEngine.CoreModule",
+                  "_field_184": 300.0,
+                  "_field_185": -100.0
+                },
+                "Unit": "Caster",
+                "MotionType": 13,
+                "Value": true
+              },
+              {
+                "$id": 39,
+                "$type": "ET.BTShowCastSlider, ET.Model",
+                "Id": 3,
+                "Children": {
+                  "$id": 40,
+                  "$type": "System.Collections.Generic.List`1[[ET.BTNode, ET.Model]], mscorlib",
+                  "$values": []
+                },
+                "Desc": null,
+                "IsCollapsed": false,
+                "ChildrenCollapsed": false,
+                "DescCollapsed": true,
+                "EditorLayoutVisible": false,
+                "EditorNodeWidth": 0.0,
+                "EditorHorizontalSpacing": 0.0,
+                "Position": {
+                  "$id": 41,
+                  "$type": "UnityEngine.Vector2, UnityEngine.CoreModule",
+                  "_field_205": 300.0,
+                  "_field_206": 100.0
+                },
+                "Buff": "Buff",
+                "IsIncrease": false,
+                "ShowDisplayName": "TameBeast",
+                "IconName": "Ability_Druid_Berserk"
+              }
+            ]
+          },
+          "Desc": null,
+          "IsCollapsed": false,
+          "ChildrenCollapsed": false,
+          "DescCollapsed": true,
+          "EditorLayoutVisible": false,
+          "EditorNodeWidth": 0.0,
+          "EditorHorizontalSpacing": 0.0,
+          "Position": {
+            "$id": 42,
+            "$type": "UnityEngine.Vector2, UnityEngine.CoreModule",
+            "_field_223": 0.0,
+            "_field_224": 0.0
+          },
+          "TreeId": 5929167979800978287,
+          "Buff": "Buff",
+          "Unit": "Unit",
+          "Caster": "Caster"
+        },
+        {
+          "$id": 43,
+          "$type": "ET.EffectClientBuffRemove, ET.Model",
+          "Id": 1,
+          "Children": {
+            "$id": 44,
+            "$type": "System.Collections.Generic.List`1[[ET.BTNode, ET.Model]], mscorlib",
+            "$values": [
+              {
+                "$id": 45,
+                "$type": "ET.BTAnimatorSetBool, ET.Model",
+                "Id": 2,
+                "Children": {
+                  "$id": 46,
+                  "$type": "System.Collections.Generic.List`1[[ET.BTNode, ET.Model]], mscorlib",
+                  "$values": []
+                },
+                "Desc": null,
+                "IsCollapsed": false,
+                "ChildrenCollapsed": false,
+                "DescCollapsed": true,
+                "EditorLayoutVisible": false,
+                "EditorNodeWidth": 0.0,
+                "EditorHorizontalSpacing": 0.0,
+                "Position": {
+                  "$id": 47,
+                  "$type": "UnityEngine.Vector2, UnityEngine.CoreModule",
+                  "_field_249": 300.0,
+                  "_field_250": 0.0
+                },
+                "Unit": "Caster",
+                "MotionType": 13,
+                "Value": false
+              }
+            ]
+          },
+          "Desc": null,
+          "IsCollapsed": false,
+          "ChildrenCollapsed": false,
+          "DescCollapsed": true,
+          "EditorLayoutVisible": false,
+          "EditorNodeWidth": 0.0,
+          "EditorHorizontalSpacing": 0.0,
+          "Position": {
+            "$id": 48,
+            "$type": "UnityEngine.Vector2, UnityEngine.CoreModule",
+            "_field_266": 0.0,
+            "_field_267": 0.0
+          },
+          "TreeId": 8552968827601575299,
+          "Buff": "Buff",
+          "Unit": "Unit",
+          "Caster": "Caster"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "$id": 1,
+  "$type": "XEngine.Runtime.Resources.Scene, XEngine.Runtime",
+  "serializeObj": {
+    "$id": 2,
+    "array": [
+      {
+        "$id": 3,
+        "Name": "Global",
+        "AssetPath": "",
+        "Identifier": "10000000-0000-4000-8000-000000000001",
+        "Static": 0B,
+        "Enabled": 1B,
+        "EnabledInHierarchy": 1B,
+        "TagIndex": 0,
+        "LayerIndex": 0,
+        "HideFlags": 0,
+        "Transform": {
+          "$id": 4,
+          "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+          "_localPosition": { "X": 0F, "Y": 0F, "Z": 0F },
+          "_localScale": { "X": 1F, "Y": 1F, "Z": 1F },
+          "_localRotation": { "X": 0F, "Y": 0F, "Z": 0F, "W": 1F }
+        },
+        "Components": [
+          {
+            "$id": 5,
+            "$type": "ET.Init, ET.Loader"
+          }
+        ],
+        "Children": [
+          {
+            "$id": 6,
+            "Name": "Unit",
+            "AssetPath": "",
+            "Identifier": "10000000-0000-4000-8000-000000000002",
+            "Static": 0B,
+            "Enabled": 1B,
+            "EnabledInHierarchy": 1B,
+            "TagIndex": 0,
+            "LayerIndex": 0,
+            "HideFlags": 0,
+            "Transform": {
+              "$id": 7,
+              "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+              "_localPosition": { "X": 0F, "Y": 0F, "Z": 0F },
+              "_localScale": { "X": 1F, "Y": 1F, "Z": 1F },
+              "_localRotation": { "X": 0F, "Y": 0F, "Z": 0F, "W": 1F }
+            },
+            "Components": [],
+            "Children": []
+          },
+          {
+            "$id": 8,
+            "Name": "UI",
+            "AssetPath": "",
+            "Identifier": "10000000-0000-4000-8000-000000000003",
+            "Static": 0B,
+            "Enabled": 1B,
+            "EnabledInHierarchy": 1B,
+            "TagIndex": 0,
+            "LayerIndex": 0,
+            "HideFlags": 0,
+            "Transform": {
+              "$id": 9,
+              "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+              "_localPosition": { "X": 0F, "Y": 0F, "Z": 0F },
+              "_localScale": { "X": 1F, "Y": 1F, "Z": 1F },
+              "_localRotation": { "X": 0F, "Y": 0F, "Z": 0F, "W": 1F }
+            },
+            "Components": [
+              {
+                "$id": 10,
+                "$type": "XEngine.Runtime.GameCanvas, XEngine.Runtime",
+                "RenderMode": 0L,
+                "SortOrder": 0,
+                "ReferenceResolution": { "X": 1920F, "Y": 1080F },
+                "MatchWidthOrHeight": 0.5F
+              }
+            ],
+            "Children": []
+          },
+          {
+            "$id": 11,
+            "Name": "Virtual Camera",
+            "AssetPath": "",
+            "Identifier": "10000000-0000-4000-8000-000000000004",
+            "Static": 0B,
+            "Enabled": 1B,
+            "EnabledInHierarchy": 1B,
+            "TagIndex": 0,
+            "LayerIndex": 0,
+            "HideFlags": 0,
+            "Transform": {
+              "$id": 12,
+              "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+              "_localPosition": { "X": 0F, "Y": 6F, "Z": -10F },
+              "_localScale": { "X": 1F, "Y": 1F, "Z": 1F },
+              "_localRotation": { "X": 0F, "Y": 0F, "Z": 0F, "W": 1F }
+            },
+            "Components": [
+              {
+                "$id": 13,
+                "$type": "XEngine.CameraRig.CameraRigVirtualCamera, XEngine.CameraRig.Runtime"
+              }
+            ],
+            "Children": []
+          }
+        ]
+      },
+      {
+        "$id": 14,
+        "Name": "Main Camera",
+        "AssetPath": "",
+        "Identifier": "10000000-0000-4000-8000-000000000005",
+        "Static": 0B,
+        "Enabled": 1B,
+        "EnabledInHierarchy": 1B,
+        "TagIndex": 1,
+        "LayerIndex": 0,
+        "HideFlags": 0,
+        "Transform": {
+          "$id": 15,
+          "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+          "_localPosition": { "X": 0F, "Y": 6F, "Z": -10F },
+          "_localScale": { "X": 1F, "Y": 1F, "Z": 1F },
+          "_localRotation": { "X": 0F, "Y": 0F, "Z": 0F, "W": 1F }
+        },
+        "Components": [
+          {
+            "$id": 16,
+            "$type": "XEngine.Runtime.Camera, XEngine.Runtime",
+            "ClearFlags": 1L,
+            "ClearColor": { "R": 0.2F, "G": 0.3F, "B": 0.45F, "A": 1F },
+            "ProjectionMode": 0L,
+            "FieldOfView": 60F
+          }
+        ],
+        "Children": []
+      }
+    ]
+  }
+}
