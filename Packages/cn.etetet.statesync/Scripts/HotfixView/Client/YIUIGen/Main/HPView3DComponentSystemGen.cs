@@ -1,5 +1,5 @@
-﻿using System;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
 using YIUIFramework;
 using System.Collections.Generic;
 
@@ -26,7 +26,7 @@ namespace ET.Client
         {
             self.u_UIBase = self.GetParent<YIUIChild>();
 
-            self.u_ComHPContent = self.UIBase.ComponentTable.FindComponent<UnityEngine.RectTransform>("u_ComHPContent");
+            self.u_ComHPContent = self.UIBase.ComponentTable.FindComponent<XEngine.Vector.RectTransform>("u_ComHPContent");
             self.u_DataHPRatio = self.UIBase.DataTable.FindDataValue<YIUIFramework.UIDataValueFloat>("u_DataHPRatio");
             self.u_DataShow = self.UIBase.DataTable.FindDataValue<YIUIFramework.UIDataValueBool>("u_DataShow");
 

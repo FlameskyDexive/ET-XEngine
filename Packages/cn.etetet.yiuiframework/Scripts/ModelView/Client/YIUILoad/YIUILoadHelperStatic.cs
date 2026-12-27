@@ -1,10 +1,10 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 
 namespace ET.Client
 {
     public static class YIUILoadHelperStatic
     {
         [StaticField]
-        public static Dictionary<UnityEngine.Object, UnityEngine.Object> g_ObjectMap = new();
+        public static Dictionary<XEngine.Runtime.EngineObject, XEngine.Runtime.EngineObject> g_ObjectMap = new();
     }
 }

@@ -4,18 +4,14 @@ namespace YIUIFramework
 {
     public static class UnityObjectExtensions
     {
-        public static void SafeDestroySelf(this Object obj)
+        public static void SafeDestroySelf(this EngineObject obj)
         {
-            if (obj == null) return;
+            if (obj == null)
+            {
+                return;
+            }
 
-            #if XENGINE_EDITOR
-            if (!Application.isPlaying)
-                Object.DestroyImmediate(obj);
-            else
-                Object.Destroy(obj);
-            #else
-            Object.Destroy(obj);
-            #endif
+            EngineObject.Destroy(obj);
         }
     }
 }

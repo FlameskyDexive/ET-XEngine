@@ -1,8 +1,8 @@
-/*using UnityEngine;
+/*using XEngine.Runtime;
 using System.Collections;
 using ET;
 
-namespace UnityEngine.UI
+namespace XEngine.Runtime.UI
 {
     [AddComponentMenu("UI/Loop Horizontal Scroll Rect(MultiPrefab)", 52)]
     [DisallowMultipleComponent]
@@ -18,24 +18,24 @@ namespace UnityEngine.UI
             float size = includeSpacing ? contentSpacing : 0;
             if (m_GridLayout != null)
             {
-                size += m_GridLayout.cellSize.x;
+                size += m_GridLayout.CellSize.X;
             }
             else
             {
                 size += LayoutUtility.GetPreferredWidth(item);
             }
-            size *= m_Content.localScale.x;
+            size *= m_Content.LocalScale.X;
             return size;
         }
 
         protected override float GetDimension(Vector2 vector)
         {
-            return -vector.x;
+            return -vector.X;
         }
         
         protected override float GetAbsDimension(Vector2 vector)
         {
-            return vector.x;
+            return vector.X;
         }
 
         protected override Vector2 GetVector(float value)
@@ -49,9 +49,9 @@ namespace UnityEngine.UI
             if (m_Content)
             {
                 GridLayoutGroup layout = m_Content.GetComponent<GridLayoutGroup>();
-                if (layout != null && layout.constraint != GridLayoutGroup.Constraint.FixedRowCount)
+                if (layout != null && layout.GridConstraint != GridLayoutGroup.Constraint.FixedRowCount)
                 {
-                    Debug.LogError($"[LoopScrollRect] {this.gameObject.name} 不支持的GridLayoutGroup约束 必须使用 FixedRowCount",this);
+                    Debug.LogError($"[LoopScrollRect] {this.GameObject.Name} 不支持的GridLayoutGroup约束 必须使用 FixedRowCount",this);
                 }
             }
         }
@@ -61,71 +61,71 @@ namespace UnityEngine.UI
             bool changed = false;
 
             // special case: handling move several page in one frame
-            if ((viewBounds.size.x < contentBounds.min.x - viewBounds.max.x) && itemTypeEnd > itemTypeStart)
+            if ((viewBounds.Size.X < contentBounds.Min.X - viewBounds.Max.X) && itemTypeEnd > itemTypeStart)
             {
-                float currentSize = contentBounds.size.x;
+                float currentSize = contentBounds.Size.X;
                 float elementSize = (currentSize - contentSpacing * (CurrentLines - 1)) / CurrentLines;
                 ReturnToTempPool(false, itemTypeEnd - itemTypeStart);
                 itemTypeEnd = itemTypeStart;
 
-                int offsetCount = Mathf.FloorToInt((contentBounds.min.x - viewBounds.max.x) / (elementSize + contentSpacing));
+                int offsetCount = Maths.FloorToInt((contentBounds.Min.X - viewBounds.Max.X) / (elementSize + contentSpacing));
                 if (totalCount >= 0 && itemTypeStart - offsetCount * contentConstraintCount < 0)
                 {
-                    offsetCount = Mathf.FloorToInt((float)(itemTypeStart) / contentConstraintCount);
+                    offsetCount = Maths.FloorToInt((float)(itemTypeStart) / contentConstraintCount);
                 }
                 itemTypeStart -= offsetCount * contentConstraintCount;
                 if (totalCount >= 0)
                 {
-                    itemTypeStart = Mathf.Max(itemTypeStart, 0);
+                    itemTypeStart = Maths.Max(itemTypeStart, 0);
                 }
                 itemTypeEnd = itemTypeStart;
 
                 float offset = offsetCount * (elementSize + contentSpacing);
-                m_Content.anchoredPosition -= new Vector2(offset + (reverseDirection ? currentSize : 0), 0);
-                contentBounds.center -= new Vector3(offset + currentSize / 2, 0, 0);
-                contentBounds.size = Vector3.zero;
+                m_Content.AnchoredPosition -= new Vector2(offset + (reverseDirection ? currentSize : 0), 0);
+                contentBounds.Center -= new Vector3(offset + currentSize / 2, 0, 0);
+                contentBounds.Size = Float3.Zero;
 
                 changed = true;
             }
 
-            if ((viewBounds.min.x - contentBounds.max.x > viewBounds.size.x)  && itemTypeEnd > itemTypeStart)
+            if ((viewBounds.Min.X - contentBounds.Max.X > viewBounds.Size.X)  && itemTypeEnd > itemTypeStart)
             {
                 int maxItemTypeStart = -1;
                 if (totalCount >= 0)
                 {
-                    maxItemTypeStart = Mathf.Max(0, totalCount - (itemTypeEnd - itemTypeStart));
+                    maxItemTypeStart = Maths.Max(0, totalCount - (itemTypeEnd - itemTypeStart));
                     maxItemTypeStart = (maxItemTypeStart / contentConstraintCount) * contentConstraintCount;
                 }
-                float currentSize = contentBounds.size.x;
+                float currentSize = contentBounds.Size.X;
                 float elementSize = (currentSize - contentSpacing * (CurrentLines - 1)) / CurrentLines;
                 ReturnToTempPool(true, itemTypeEnd - itemTypeStart);
                 // TODO: fix with contentConstraint?
                 itemTypeStart = itemTypeEnd;
             
-                int offsetCount = Mathf.FloorToInt((viewBounds.min.x - contentBounds.max.x) / (elementSize + contentSpacing));
+                int offsetCount = Maths.FloorToInt((viewBounds.Min.X - contentBounds.Max.X) / (elementSize + contentSpacing));
                 if (maxItemTypeStart >= 0 && itemTypeStart + offsetCount * contentConstraintCount > maxItemTypeStart)
                 {
-                    offsetCount = Mathf.FloorToInt((float)(maxItemTypeStart - itemTypeStart) / contentConstraintCount);
+                    offsetCount = Maths.FloorToInt((float)(maxItemTypeStart - itemTypeStart) / contentConstraintCount);
                 }
                 itemTypeStart += offsetCount * contentConstraintCount;
                 if (totalCount >= 0)
                 {
-                    itemTypeStart = Mathf.Max(itemTypeStart, 0);
+                    itemTypeStart = Maths.Max(itemTypeStart, 0);
                 }
                 itemTypeEnd = itemTypeStart;
 
                 float offset = offsetCount * (elementSize + contentSpacing);
-                m_Content.anchoredPosition += new Vector2(offset + (reverseDirection ? 0 : currentSize), 0);
-                contentBounds.center += new Vector3(offset + currentSize / 2, 0, 0);
-                contentBounds.size = Vector3.zero;
+                m_Content.AnchoredPosition += new Vector2(offset + (reverseDirection ? 0 : currentSize), 0);
+                contentBounds.Center += new Vector3(offset + currentSize / 2, 0, 0);
+                contentBounds.Size = Float3.Zero;
 
                 changed = true;
             }
 
-            if (viewBounds.max.x > contentBounds.max.x - m_ContentRightPadding)
+            if (viewBounds.Max.X > contentBounds.Max.X - m_ContentRightPadding)
             {
                 float size = await NewItemAtEnd(), totalSize = size;
-                while (size > 0 && viewBounds.max.x > contentBounds.max.x - m_ContentRightPadding + totalSize)
+                while (size > 0 && viewBounds.Max.X > contentBounds.Max.X - m_ContentRightPadding + totalSize)
                 {
                     size = await NewItemAtEnd();
                     totalSize += size;
@@ -134,10 +134,10 @@ namespace UnityEngine.UI
                     changed = true;
             }
 
-            if (viewBounds.min.x < contentBounds.min.x + m_ContentLeftPadding)
+            if (viewBounds.Min.X < contentBounds.Min.X + m_ContentLeftPadding)
             {
                 float size = await NewItemAtStart(), totalSize = size;
-                while (size > 0 && viewBounds.min.x < contentBounds.min.x + m_ContentLeftPadding - totalSize)
+                while (size > 0 && viewBounds.Min.X < contentBounds.Min.X + m_ContentLeftPadding - totalSize)
                 {
                     size = await NewItemAtStart();
                     totalSize += size;
@@ -146,10 +146,10 @@ namespace UnityEngine.UI
                     changed = true;
             }
 
-            if (viewBounds.max.x < contentBounds.max.x - threshold - m_ContentRightPadding)
+            if (viewBounds.Max.X < contentBounds.Max.X - threshold - m_ContentRightPadding)
             {
                 float size = DeleteItemAtEnd(), totalSize = size;
-                while (size > 0 && viewBounds.max.x < contentBounds.max.x - threshold - m_ContentRightPadding - totalSize)
+                while (size > 0 && viewBounds.Max.X < contentBounds.Max.X - threshold - m_ContentRightPadding - totalSize)
                 {
                     size = DeleteItemAtEnd();
                     totalSize += size;
@@ -158,10 +158,10 @@ namespace UnityEngine.UI
                     changed = true;
             }
 
-            if (viewBounds.min.x > contentBounds.min.x + threshold + m_ContentLeftPadding)
+            if (viewBounds.Min.X > contentBounds.Min.X + threshold + m_ContentLeftPadding)
             {
                 float size = DeleteItemAtStart(), totalSize = size;
-                while (size > 0 && viewBounds.min.x > contentBounds.min.x + threshold + m_ContentLeftPadding + totalSize)
+                while (size > 0 && viewBounds.Min.X > contentBounds.Min.X + threshold + m_ContentLeftPadding + totalSize)
                 {
                     size = DeleteItemAtStart();
                     totalSize += size;

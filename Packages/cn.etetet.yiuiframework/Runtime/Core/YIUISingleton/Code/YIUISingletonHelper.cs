@@ -27,8 +27,8 @@ namespace YIUIFramework
 
         static YIUISingletonHelper()
         {
-            Application.quitting -= OnQuitting;
-            Application.quitting += OnQuitting;
+            AppDomain.CurrentDomain.ProcessExit -= (_, _) => OnQuitting();
+            AppDomain.CurrentDomain.ProcessExit += (_, _) => OnQuitting();
         }
 
         private static void OnQuitting()

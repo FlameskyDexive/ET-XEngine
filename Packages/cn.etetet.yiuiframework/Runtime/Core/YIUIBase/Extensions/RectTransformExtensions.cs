@@ -21,7 +21,7 @@ namespace YIUIFramework
         public static float GetWorldCenterX(this RectTransform transform)
         {
             transform.GetWorldCorners(corners);
-            return (corners[0].x + corners[2].x) / 2;
+            return (corners[0].X + corners[2].X) / 2;
         }
 
         /// <summary>
@@ -30,7 +30,7 @@ namespace YIUIFramework
         public static float GetWorldCenterY(this RectTransform transform)
         {
             transform.GetWorldCorners(corners);
-            return (corners[0].y + corners[2].y) / 2;
+            return (corners[0].Y + corners[2].Y) / 2;
         }
 
         /// <summary>
@@ -39,7 +39,7 @@ namespace YIUIFramework
         public static float GetWorldCenterZ(this RectTransform transform)
         {
             transform.GetWorldCorners(corners);
-            return (corners[0].z + corners[2].z) / 2;
+            return (corners[0].Z + corners[2].Z) / 2;
         }
     }
 }

@@ -66,7 +66,7 @@ namespace YIUIFramework
             inputStream.Dispose();
             return System.Text.Encoding.ASCII.GetString(bytes, 0, length);
             #else
-            var path = Path.Combine(Application.streamingAssetsPath, filePath);
+            var path = Path.Combine(System.IO.Path.Combine(System.AppContext.BaseDirectory, "StreamingAssets"), filePath);
             if (File.Exists(path))
             {
                 return File.ReadAllText(path);
@@ -88,7 +88,7 @@ namespace YIUIFramework
             var fileTable = GetFilesInDir(fileDir);
             return fileTable.Contains(fileName);
             #else
-            var path = Path.Combine(Application.streamingAssetsPath, filePath);
+            var path = Path.Combine(System.IO.Path.Combine(System.AppContext.BaseDirectory, "StreamingAssets"), filePath);
             return File.Exists(path);
             #endif
         }

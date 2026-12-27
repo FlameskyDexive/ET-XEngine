@@ -16,7 +16,7 @@ namespace YIUIFramework
     {
         public static bool IsPlaying()
         {
-            if (Application.isPlaying)
+            if (Application.IsPlaying)
             {
                 //编辑时点结束的一瞬间 还是在运行中的 所以要判断是否正在退出
                 //如果正在退出 算非运行

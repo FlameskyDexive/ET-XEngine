@@ -1,5 +1,5 @@
-﻿using System;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
 
 namespace ET.Client
 {
@@ -97,7 +97,7 @@ namespace ET.Client
 
         private static int GetValidIndex(this YIUILoopScrollChild self, int index)
         {
-            return Mathf.Clamp(index, 0, self.TotalCount - 1);
+            return Maths.Clamp(index, 0, self.TotalCount - 1);
         }
 
         public static async ETTask ScrollToCell(this YIUILoopScrollChild self, int index, float speed)

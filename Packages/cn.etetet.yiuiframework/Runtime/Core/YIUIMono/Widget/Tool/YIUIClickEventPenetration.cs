@@ -1,18 +1,14 @@
-using ET;
-using XEngine.Runtime;
+using System.Collections.Generic;
 using XEngine.Runtime;
 using XEngine.Runtime.UI;
-using EventSystem = XEngine.Runtime.UI.EventSystem;
 
 namespace YIUIFramework
 {
     /// <summary>
-    /// 点击穿透
-    /// 只支持穿透一层
-    /// 可嵌套使用 达到无限穿透效果
+    /// 点击穿透组件（适配 XEngine.Runtime.UI.EventSystem）。
     /// </summary>
     [AddComponentMenu("YIUIFramework/Widget/点击穿透 【YIUIClickEventPenetration】")]
-    public class YIUIClickEventPenetration: MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerClickHandler
+    public class YIUIClickEventPenetration : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerClickHandler
     {
         [LabelText("穿透 按下")]
         public bool Down = true;
@@ -25,64 +21,58 @@ namespace YIUIFramework
 
         public void OnPointerDown(PointerEventData eventData)
         {
-            if (!Down) return;
-            PassEvent(eventData, ExecuteEvents.pointerDownHandler);
+            if (!this.Down) return;
+            this.PassToNext(eventData, static (go, ed) =>
+            {
+                foreach (var c in go.GetComponents<MonoBehaviour>())
+                    if (c is IPointerDownHandler h) { h.OnPointerDown(ed); return; }
+            });
         }
 
         public void OnPointerUp(PointerEventData eventData)
         {
-            if (!Up) return;
-            PassEvent(eventData, ExecuteEvents.pointerUpHandler);
+            if (!this.Up) return;
+            this.PassToNext(eventData, static (go, ed) =>
+            {
+                foreach (var c in go.GetComponents<MonoBehaviour>())
+                    if (c is IPointerUpHandler h) { h.OnPointerUp(ed); return; }
+            });
         }
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            if (!Click) return;
-            PassEvent(eventData, ExecuteEvents.pointerClickHandler);
+            if (!this.Click) return;
+            this.PassToNext(eventData, static (go, ed) =>
+            {
+                foreach (var c in go.GetComponents<MonoBehaviour>())
+                    if (c is IPointerClickHandler h) { h.OnPointerClick(ed); return; }
+            });
         }
 
-        private void PassEvent<T>(PointerEventData pointerEventData, ExecuteEvents.EventFunction<T> eventFunction) where T : IEventSystemHandler
+        private void PassToNext(PointerEventData eventData, System.Action<GameObject, PointerEventData> dispatch)
         {
-            using var raycastResults = ListComponent<RaycastResult>.Create();
-
-            EventSystem.current.RaycastAll(pointerEventData, raycastResults);
-            GameObject nextGameObject = null;
-
-            for (int i = 0; i < raycastResults.Count; i++)
+            GameObject selfGo = this.GameObject;
+            if (selfGo == null)
             {
-                if (raycastResults[i].gameObject == gameObject)
-                {
-                    if (i + 1 < raycastResults.Count)
-                    {
-                        nextGameObject = raycastResults[i + 1].gameObject;
-                    }
-
-                    break;
-                }
+                return;
             }
 
-            if (nextGameObject != null && nextGameObject != gameObject)
+            List<GameObject> candidates = selfGo.Parent != null
+                ? new List<GameObject>(selfGo.Parent.Children)
+                : new List<GameObject>();
+
+            int selfIdx = candidates.IndexOf(selfGo);
+            for (int i = selfIdx - 1; i >= 0; --i)
             {
-                ExecuteEvents.ExecuteHierarchy(nextGameObject, pointerEventData, eventFunction);
+                GameObject other = candidates[i];
+                if (other == null || !other.EnabledInHierarchy)
+                {
+                    continue;
+                }
+
+                dispatch(other, eventData);
+                break;
             }
         }
     }
-
-    /*
-
-    1.下层Button没响应问题
-
-    如果只传递一层的情况 Button的Text文本 或者Button下面有遮挡物 并且Raycast Target是true的情况
-    它会传递给Text或者 其他遮挡物 而Button 不会收到点击消息 所以如果想要下层百分百生效 最好的情况是
-    把Button 下面的遮挡物 Raycast Target设置为false 因为如果一直往下传递的话
-    当前点击的位置无论叠加多少层Button 他都会响应 所以一直往下传递是不可控的情况
-
-    2.下层Toggle没响应问题
-
-    再有一种情况是Toggle 我在UI上的Toggle 自身没有Image 组件 Toggle的Target Graphic
-    设置的是Background 然后事件传递到Backgeround 之后 Toggle并没有响应 所以如果想让Toggle也响应该事件
-    需要将Toggle的Target Graphic设置为自身 给Toggle添加一个Image 并且Raycast Target 设置为true 并且没有遮挡物即可
-
-    总结注意下一层是什么 有可能是你不知道的东西阻挡了 所以没有达到你的效果
-     */
 }

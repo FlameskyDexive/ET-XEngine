@@ -1,5 +1,5 @@
-﻿using System;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
 using YIUIFramework;
 using System.Collections.Generic;
 
@@ -18,7 +18,7 @@ namespace ET.Client
 
         public EntityRef<YIUIChild> u_UIBase;
         public YIUIChild UIBase => u_UIBase;
-        public UnityEngine.UI.LoopHorizontalScrollRect u_ComParamLoop;
+        public XEngine.Runtime.UI.LoopHorizontalScrollRect u_ComParamLoop;
         public YIUIFramework.UIDataValueString u_DataName;
         public YIUIFramework.UIDataValueBool u_DataShowParamLoop;
         public YIUIFramework.UIDataValueString u_DataDesc;

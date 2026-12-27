@@ -31,12 +31,12 @@ namespace YIUIFramework
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            if (m_Selectable != null && !m_Selectable.interactable)
+            if (m_Selectable != null && !m_Selectable.Interactable)
             {
                 return;
             }
 
-            if (m_SkipWhenDrag && eventData.dragging)
+            if (m_SkipWhenDrag && eventData.IsDragging)
             {
                 return;
             }

@@ -22,7 +22,7 @@ namespace YIUIFramework
 
             m_Disposed = true;
             OnDispose();
-            gameObject.SafeDestroySelf();
+            GameObject.SafeDestroySelf();
             return true;
         }
 
@@ -39,7 +39,7 @@ namespace YIUIFramework
                     {
                         //进入到这里说明不是被dispose 调用后摧毁的
                         //而是直接被摧毁的 这种行为是不允许的
-                        Debug.LogError($"{this.name} 请调用 Dispose/DisposeInst 来移除Mono单例 而非直接删除GameObject对象");
+                        Debug.LogError($"{this.Name} 请调用 Dispose/DisposeInst 来移除Mono单例 而非直接删除GameObject对象");
                     }
                 }
             }
@@ -95,14 +95,14 @@ namespace YIUIFramework
         {
             if (m_InitedSucceed)
             {
-                Debug.LogError($"{gameObject.name}已成功初始化过 请勿重复初始化");
+                Debug.LogError($"{GameObject.Name}已成功初始化过 请勿重复初始化");
                 return true;
             }
 
             var result = await MgrAsyncInit();
             if (!result)
             {
-                Debug.LogError($"{gameObject.name} 初始化失败");
+                Debug.LogError($"{GameObject.Name} 初始化失败");
             }
             else
             {

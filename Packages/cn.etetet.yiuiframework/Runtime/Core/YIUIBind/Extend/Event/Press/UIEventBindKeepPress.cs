@@ -2,30 +2,29 @@ using System;
 using System.Collections.Generic;
 using ET;
 using XEngine.Runtime;
-using XEngine.Runtime;
 using XEngine.Runtime.UI;
-using XEngine.Runtime.UI;
+using XEngine.Vector;
 
 namespace YIUIFramework
 {
     /// <summary>
-    /// 长按
+    /// 持续长按事件绑定（适配 XEngine.Runtime.UI）。
     /// </summary>
     [LabelText("长按<obj>")]
     [AddComponentMenu("YIUIBind/Event/持续长按 【Press】 UIEventBindKeepPress")]
-    public class UIEventBindKeepPress : UIEventBind, IPointerDownHandler, IPointerMoveHandler, IPointerUpHandler, IPointerExitHandler
+    public class UIEventBindKeepPress : UIEventBind, IPointerDownHandler, IPointerUpHandler, IPointerExitHandler
     {
         [SerializeField]
         [LabelText("长按回调间隔时间")]
-        private float m_PressTime = 0.5f; //长按后每X时间回调一次 直到抬起会一直回调
+        private float m_PressTime = 0.5f;
 
         [SerializeField]
         [LabelText("按钮范围内长按才有效")]
-        private bool m_SkipExit = true; //默认超过按钮范围后无效 与下面的有效范围不一样
+        private bool m_SkipExit = true;
 
         [SerializeField]
         [LabelText("有效范围")]
-        private Vector2 m_EffectiveRange = new(50, 50); //按下时记录一个位置,触发时判断位置与按下位置范围 (进一步判断范围)
+        private Float2 m_EffectiveRange = new(50, 50);
 
         [SerializeField]
         [LabelText("可选组件")]
@@ -36,97 +35,104 @@ namespace YIUIFramework
         [NonSerialized]
         private readonly List<EUIEventParamType> m_FilterParamType = new() { EUIEventParamType.Object };
 
-        protected override List<EUIEventParamType> GetFilterParamType => m_FilterParamType;
+        protected override List<EUIEventParamType> GetFilterParamType => this.m_FilterParamType;
 
-        private void Awake()
+        private bool m_PointerDown;
+        private Float2 m_LastPos;
+        private PointerEventData m_PointerEventData;
+
+        public override void Start()
         {
-            m_Selectable ??= GetComponent<Selectable>();
+            base.Start();
+            this.m_Selectable ??= this.GetComponent<Selectable>();
         }
 
-        private new void OnDestroy()
+        public override void OnDisable()
         {
-            RemoveCountDown();
+            this.RemoveCountDown();
+            base.OnDisable();
         }
 
-        private void OnDisable()
+        public override void OnDispose()
         {
-            RemoveCountDown();
+            this.RemoveCountDown();
+            base.OnDispose();
         }
 
         protected virtual void OnUIEvent()
         {
-            m_UIEvent?.Invoke(m_PointerEventData as object);
+            this.m_UIEvent?.Invoke(this.m_PointerEventData as object);
         }
-
-        private bool m_PointerDown;
-        private Vector2 m_LastPos;
-        private PointerEventData m_PointerEventData;
 
         public void OnPointerDown(PointerEventData eventData)
         {
-            m_PointerDown = true;
-            m_LastPos = Input.mousePosition;
-            m_PointerEventData = eventData;
+            this.m_PointerDown = true;
+            this.m_LastPos = eventData.Position;
+            this.m_PointerEventData = eventData;
 
-            if (m_PressTime <= 0)
+            if (this.m_PressTime <= 0f)
             {
-                m_PointerDown = false;
-                PressEnd(0, 0, 0);
+                this.m_PointerDown = false;
+                this.PressEnd(0, 0, 0);
                 return;
             }
 
-            ET.EventSystem.Instance?.YIUIInvokeEntitySyncSafety(YIUISingletonHelper.YIUIMgr, new YIUIInvokeEntity_CountDownAdd { TimerCallback = PressEnd, TotalTime = 0, Interval = m_PressTime });
-        }
-
-        public void OnPointerMove(PointerEventData eventData)
-        {
-            if (!m_PointerDown) return;
-            m_PointerEventData = eventData;
+            ET.EventSystem.Instance?.YIUIInvokeEntitySyncSafety(
+                YIUISingletonHelper.YIUIMgr,
+                new YIUIInvokeEntity_CountDownAdd { TimerCallback = this.PressEnd, TotalTime = 0, Interval = this.m_PressTime });
         }
 
         public void OnPointerUp(PointerEventData eventData)
         {
-            RemoveCountDown();
+            this.RemoveCountDown();
+        }
+
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            if (this.m_SkipExit)
+            {
+                this.RemoveCountDown();
+            }
         }
 
         private void RemoveCountDown()
         {
-            if (m_PointerDown)
+            if (this.m_PointerDown)
             {
-                ET.EventSystem.Instance?.YIUIInvokeEntitySyncSafety(YIUISingletonHelper.YIUIMgr, new YIUIInvokeEntity_CountDownRemove { TimerCallback = PressEnd });
+                ET.EventSystem.Instance?.YIUIInvokeEntitySyncSafety(
+                    YIUISingletonHelper.YIUIMgr,
+                    new YIUIInvokeEntity_CountDownRemove { TimerCallback = this.PressEnd });
             }
 
-            m_PointerEventData = null;
-            m_PointerDown = false;
+            this.m_PointerEventData = null;
+            this.m_PointerDown = false;
         }
 
         private void PressEnd(double residuetime, double elapsetime, double totaltime)
         {
-            if (m_Selectable != null && !m_Selectable.interactable) return;
-
-            var inputX = Input.mousePosition.x;
-            var inputY = Input.mousePosition.y;
-            if (Mathf.Abs(m_LastPos.x - inputX) > m_EffectiveRange.x || Mathf.Abs(m_LastPos.y - inputY) > m_EffectiveRange.y)
+            if (this.m_Selectable != null && !this.m_Selectable.Interactable)
             {
                 return;
             }
 
+            if (this.m_PointerEventData != null)
+            {
+                Float2 cur = this.m_PointerEventData.Position;
+                if (Maths.Abs(this.m_LastPos.X - cur.X) > this.m_EffectiveRange.X ||
+                    Maths.Abs(this.m_LastPos.Y - cur.Y) > this.m_EffectiveRange.Y)
+                {
+                    return;
+                }
+            }
+
             try
             {
-                OnUIEvent();
+                this.OnUIEvent();
             }
             catch (Exception e)
             {
                 Logger.LogError(e);
                 throw;
-            }
-        }
-
-        public void OnPointerExit(PointerEventData eventData)
-        {
-            if (m_SkipExit)
-            {
-                RemoveCountDown();
             }
         }
     }

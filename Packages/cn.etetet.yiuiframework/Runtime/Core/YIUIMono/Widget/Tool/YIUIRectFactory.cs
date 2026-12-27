@@ -21,22 +21,22 @@ namespace YIUIFramework
         //重置为全屏自适应UI
         public static void ResetToFullScreen(this RectTransform self)
         {
-            self.anchorMin          = Vector2.zero;
-            self.anchorMax          = Vector2.one;
-            self.anchoredPosition3D = Vector3.zero;
-            self.pivot              = new Vector2(0.5f, 0.5f);
-            self.offsetMax          = Vector2.zero;
-            self.offsetMin          = Vector2.zero;
-            self.sizeDelta          = Vector2.zero;
-            self.localEulerAngles   = Vector3.zero;
-            self.localScale         = Vector3.one;
+            self.AnchorMin          = Float2.Zero;
+            self.AnchorMax          = Float2.One;
+            self.AnchoredPosition3D = Float3.Zero;
+            self.Pivot              = new Vector2(0.5f, 0.5f);
+            self.OffsetMax          = Float2.Zero;
+            self.OffsetMin          = Float2.Zero;
+            self.SizeDelta          = Float2.Zero;
+            self.LocalEulerAngles   = Float3.Zero;
+            self.LocalScale         = Float3.One;
         }
 
         //重置位置与旋转
         public static void ResetLocalPosAndRot(this RectTransform self)
         {
-            self.localPosition = Vector3.zero;
-            self.localRotation = Quaternion.identity;
+            self.LocalPosition = Float3.Zero;
+            self.LocalRotation = Quaternion.Identity;
         }
 
         /// <summary>
@@ -46,13 +46,13 @@ namespace YIUIFramework
         /// </summary>
         public static void AutoReset(this RectTransform self)
         {
-            if (self.anchorMax == Vector2.one && self.anchorMin == Vector2.zero)
+            if (self.AnchorMax == Float2.One && self.AnchorMin == Float2.Zero)
             {
                 self.ResetToFullScreen();
             }
             else
             {
-                self.localScale = Vector3.one;
+                self.LocalScale = Float3.One;
             }
 
             self.ResetLocalPosAndRot();

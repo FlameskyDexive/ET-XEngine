@@ -44,11 +44,11 @@ namespace YIUIFramework
 
             if (m_LocalPosition)
             {
-                m_RectTransform.localPosition = dataValue;
+                m_RectTransform.LocalPosition = new Float3(dataValue.X, dataValue.Y, m_RectTransform.LocalPosition.Z);
             }
             else
             {
-                m_RectTransform.position = dataValue;
+                m_RectTransform.Transform.Position = new Float3(dataValue.X, dataValue.Y, m_RectTransform.Transform.Position.Z);
             }
         }
     }

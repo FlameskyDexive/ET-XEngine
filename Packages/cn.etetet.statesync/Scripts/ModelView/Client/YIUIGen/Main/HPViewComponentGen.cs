@@ -1,5 +1,5 @@
-﻿using System;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
 using YIUIFramework;
 using System.Collections.Generic;
 
@@ -22,7 +22,7 @@ namespace ET.Client
         public YIUIWindowComponent UIWindow => u_UIWindow;
         public EntityRef<YIUIViewComponent> u_UIView;
         public YIUIViewComponent UIView => u_UIView;
-        public UnityEngine.RectTransform u_ComHPContent;
+        public XEngine.Vector.RectTransform u_ComHPContent;
         public YIUIFramework.UIDataValueFloat u_DataHPRatio;
 
     }

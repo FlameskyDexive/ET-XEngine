@@ -1,4 +1,4 @@
-﻿//------------------------------------------------------------
+//------------------------------------------------------------
 // Author: 亦亦
 // Mail: 379338943@qq.com
 // Data: 2023年2月12日
@@ -8,8 +8,8 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using YIUIFramework;
-using UnityEngine;
-using UnityEngine.UI;
+using XEngine.Runtime;
+using XEngine.Runtime.UI;
 
 namespace ET.Client
 {

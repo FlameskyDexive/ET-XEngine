@@ -25,7 +25,7 @@ namespace YIUIFramework
         {
             try
             {
-                m_UIEvent?.Invoke(gameObject, true);
+                m_UIEvent?.Invoke(GameObject, true);
             }
             catch (Exception e)
             {
@@ -38,7 +38,7 @@ namespace YIUIFramework
         {
             try
             {
-                m_UIEvent?.Invoke(gameObject, false);
+                m_UIEvent?.Invoke(GameObject, false);
             }
             catch (Exception e)
             {

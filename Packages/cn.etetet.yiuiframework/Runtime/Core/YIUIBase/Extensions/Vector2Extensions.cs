@@ -29,14 +29,14 @@ namespace YIUIFramework
                 text[0] != '(' ||
                 text[text.Length - 1] != ')')
             {
-                v = Vector2.zero;
+                v = Float2.Zero;
                 return false;
             }
 
             var elements = text.Substring(1, text.Length - 2).Split(',');
             if (elements.Length != 2)
             {
-                v = Vector2.zero;
+                v = Float2.Zero;
                 return false;
             }
 

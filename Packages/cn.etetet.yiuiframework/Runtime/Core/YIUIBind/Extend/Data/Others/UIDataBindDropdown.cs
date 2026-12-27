@@ -33,8 +33,8 @@ namespace YIUIFramework
             m_Dropdown ??= GetComponent<Dropdown>();
             if (m_Dropdown != null)
             {
-                m_Dropdown.onValueChanged.RemoveListener(OnDropdownValueChanged);
-                m_Dropdown.onValueChanged.AddListener(OnDropdownValueChanged);
+                m_Dropdown.OnValueChanged -= OnDropdownValueChanged;
+                m_Dropdown.OnValueChanged += OnDropdownValueChanged;
             }
         }
 
@@ -49,9 +49,9 @@ namespace YIUIFramework
 
             var dataValue = GetFirstValue<int>();
 
-            if (m_Dropdown.value != dataValue)
+            if (m_Dropdown.Value != dataValue)
             {
-                m_Dropdown.value = dataValue;
+                m_Dropdown.Value = dataValue;
             }
         }
     }

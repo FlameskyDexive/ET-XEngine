@@ -92,25 +92,21 @@ namespace YIUIFramework
 
         private void InitEventTable()
         {
-            InitializeBinds(transform);
+            InitializeBinds(Transform);
         }
 
         private void InitializeBinds(Transform transform)
         {
             #if YIUIMACRO_BIND_INITIALIZE
-            Logger.LogErrorContext(transform,$"{transform.name} 初始化调用所有子类 UIEventBind 绑定");
+            Logger.LogErrorContext(transform,$"{transform.GameObject.Name} 初始化调用所有子类 UIEventBind 绑定");
             #endif
 
-            var binds = ListPool<UIEventBind>.Get();
-            transform.GetComponents(binds);
-            foreach (var bind in binds)
+            foreach (var bind in transform.GameObject.GetComponents<UIEventBind>())
             {
                 bind.Initialize(true);
             }
 
-            ListPool<UIEventBind>.Put(binds);
-
-            foreach (Transform child in transform)
+            foreach (Transform child in transform.GetChildren())
             {
                 InitializeBindsDeep(child);
             }
@@ -118,21 +114,17 @@ namespace YIUIFramework
 
         private void InitializeBindsDeep(Transform transform)
         {
-            if (transform.HasComponent<UIBindEventTable>())
+            if (transform.GameObject.HasComponent<UIBindEventTable>())
             {
                 return;
             }
 
-            var binds = ListPool<UIEventBind>.Get();
-            transform.GetComponents(binds);
-            foreach (var bind in binds)
+            foreach (var bind in transform.GameObject.GetComponents<UIEventBind>())
             {
                 bind.Initialize(true);
             }
 
-            ListPool<UIEventBind>.Put(binds);
-
-            foreach (Transform child in transform)
+            foreach (Transform child in transform.GetChildren())
             {
                 InitializeBindsDeep(child);
             }

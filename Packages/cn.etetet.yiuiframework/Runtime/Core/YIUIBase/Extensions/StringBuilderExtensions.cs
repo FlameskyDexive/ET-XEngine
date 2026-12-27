@@ -30,8 +30,8 @@ namespace YIUIFramework
                                            char               padChar,
                                            uint               baseVal)
         {
-            Assert.IsTrue(padAmount >= 0);
-            Assert.IsTrue(baseVal > 0 && baseVal <= 16);
+            Debug.Assert(padAmount >= 0);
+            Debug.Assert(baseVal > 0 && baseVal <= 16);
 
             // Calculate length of integer when written out
             uint length     = 0;
@@ -45,7 +45,7 @@ namespace YIUIFramework
             while (lengthCalc > 0);
 
             // Pad out space for writing.
-            builder.Append(padChar, (int)Mathf.Max(padAmount, length));
+            builder.Append(padChar, (int)Maths.Max(padAmount, length));
 
             int strpos = builder.Length;
 
@@ -107,8 +107,8 @@ namespace YIUIFramework
                                            char               padChar,
                                            uint               baseVal)
         {
-            Assert.IsTrue(padAmount >= 0);
-            Assert.IsTrue(baseVal > 0 && baseVal <= 16);
+            Debug.Assert(padAmount >= 0);
+            Debug.Assert(baseVal > 0 && baseVal <= 16);
 
             // Deal with negative numbers
             if (intVal < 0)
@@ -170,7 +170,7 @@ namespace YIUIFramework
                                            uint               padAmount,
                                            char               padChar)
         {
-            Assert.IsTrue(padAmount >= 0);
+            Debug.Assert(padAmount >= 0);
 
             if (decimalPlaces == 0)
             {
@@ -203,7 +203,7 @@ namespace YIUIFramework
                 builder.Append('.');
 
                 // Work out remainder we need to print after the d.p.
-                float remainder = Mathf.Abs(floatVal - intPart);
+                float remainder = Maths.Abs(floatVal - intPart);
 
                 // Multiply up to become an int that we can print
                 do

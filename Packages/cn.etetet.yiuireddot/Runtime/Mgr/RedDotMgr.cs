@@ -1,4 +1,4 @@
-﻿//------------------------------------------------------------
+//------------------------------------------------------------
 // Author: 亦亦
 // Mail: 379338943@qq.com
 // Data: 2023年2月12日
@@ -7,8 +7,8 @@
 using ET;
 using System;
 using System.Collections.Generic;
-using UnityEngine;
-using UnityObject = UnityEngine.Object;
+using XEngine.Runtime;
+using UnityObject = XEngine.Runtime.EngineObject;
 
 namespace YIUIFramework
 {
@@ -39,7 +39,7 @@ namespace YIUIFramework
         {
             var resultConfig = await LoadConfigAsset();
             if (!resultConfig) return false;
-            #if UNITY_EDITOR || YIUIMACRO_REDDOT_STACK
+            #if XENGINE_EDITOR || YIUIMACRO_REDDOT_STACK
             var resultKey = await LoadKeyAsset();
             if (!resultKey) return false;
             #endif

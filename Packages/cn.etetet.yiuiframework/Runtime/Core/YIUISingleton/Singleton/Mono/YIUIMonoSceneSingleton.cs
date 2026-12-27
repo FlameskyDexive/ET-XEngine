@@ -58,21 +58,20 @@ namespace YIUIFramework
             if (g_Inst != null)
             {
                 Debug.LogError(typeof(T).Name + "是单例组件，不能在场景中存在多个");
-                gameObject.SafeDestroySelf();
+                GameObject.SafeDestroySelf();
                 return;
             }
 
             g_Inst = (T)this;
             g_Inst.EntityRef = YIUISingletonHelper.YIUIMgr;
-            gameObject.name = g_Inst.GetCreateName();
+            GameObject.Name = g_Inst.GetCreateName();
             if (g_Inst.GetDontDestroyOnLoad())
             {
-                DontDestroyOnLoad(g_Inst);
+                XEngine.Runtime.Resources.Scene.DontDestroyOnLoad(g_Inst.GameObject);
             }
 
             if (g_Inst.GetHideAndDontSave())
             {
-                gameObject.hideFlags = HideFlags.HideAndDontSave;
             }
 
             YIUISingletonHelper.Add(g_Inst);

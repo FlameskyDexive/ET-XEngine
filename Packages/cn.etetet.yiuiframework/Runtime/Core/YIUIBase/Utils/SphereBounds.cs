@@ -28,7 +28,7 @@ namespace YIUIFramework
         /// </summary>
         public bool Intersects(SphereBounds bounds)
         {
-            var sqrDistance = (this.Center - bounds.Center).sqrMagnitude;
+            var sqrDistance = Float3.LengthSquared(this.Center - bounds.Center);
             var minDistance = this.Radius + bounds.Radius;
             return sqrDistance <= minDistance * minDistance;
         }
@@ -45,41 +45,41 @@ namespace YIUIFramework
             }
 
             // 检查球体和AABB是否相交。
-            var boundsMin = bounds.min;
-            var boundsMax = bounds.max;
+            var boundsMin = bounds.Min;
+            var boundsMax = bounds.Max;
 
             float s = 0.0f;
             float d = 0.0f;
-            if (this.Center.x < boundsMin.x)
+            if (this.Center.X < boundsMin.X)
             {
-                s =  this.Center.x - boundsMin.x;
+                s =  this.Center.X - boundsMin.X;
                 d += s * s;
             }
-            else if (this.Center.x > boundsMax.x)
+            else if (this.Center.X > boundsMax.X)
             {
-                s =  this.Center.x - boundsMax.x;
-                d += s * s;
-            }
-
-            if (this.Center.y < boundsMin.y)
-            {
-                s =  this.Center.y - boundsMin.y;
-                d += s * s;
-            }
-            else if (this.Center.y > boundsMax.y)
-            {
-                s =  this.Center.y - boundsMax.y;
+                s =  this.Center.X - boundsMax.X;
                 d += s * s;
             }
 
-            if (this.Center.z < boundsMin.z)
+            if (this.Center.Y < boundsMin.Y)
             {
-                s =  this.Center.z - boundsMin.z;
+                s =  this.Center.Y - boundsMin.Y;
                 d += s * s;
             }
-            else if (this.Center.z > boundsMax.z)
+            else if (this.Center.Y > boundsMax.Y)
             {
-                s =  this.Center.z - boundsMax.z;
+                s =  this.Center.Y - boundsMax.Y;
+                d += s * s;
+            }
+
+            if (this.Center.Z < boundsMin.Z)
+            {
+                s =  this.Center.Z - boundsMin.Z;
+                d += s * s;
+            }
+            else if (this.Center.Z > boundsMax.Z)
+            {
+                s =  this.Center.Z - boundsMax.Z;
                 d += s * s;
             }
 

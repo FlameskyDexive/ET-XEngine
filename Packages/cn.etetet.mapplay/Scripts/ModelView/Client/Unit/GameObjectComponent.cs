@@ -1,4 +1,4 @@
-using UnityEngine;
+using XEngine.Runtime;
 
 namespace ET.Client
 {
@@ -11,12 +11,12 @@ namespace ET.Client
         {
             get
             {
-                return this.gameObject;
+                return this.GameObject;
             }
             set
             {
-                this.gameObject = value;
-                this.Transform = value.transform;
+                this.GameObject = value;
+                this.Transform = value.Transform;
             }
         }
 

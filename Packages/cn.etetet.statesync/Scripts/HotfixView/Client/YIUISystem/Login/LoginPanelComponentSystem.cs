@@ -1,5 +1,5 @@
 using System;
-using UnityEngine;
+using XEngine.Runtime;
 using YIUIFramework;
 using System.Collections.Generic;
 
@@ -31,7 +31,7 @@ namespace ET.Client
         {
             Log.Info($"登录");
             GlobalComponent globalComponent = self.Root().GetComponent<GlobalComponent>();
-            await LoginHelper.Login(self.Root(), globalComponent.GlobalConfig.Address, self.u_ComAccount.text, self.u_ComPassword.text);
+            await LoginHelper.Login(self.Root(), globalComponent.GlobalConfig.Address, self.u_ComAccount.Text, self.u_ComPassword.Text);
         }
 
         #endregion YIUIEvent结束

@@ -1,10 +1,10 @@
-﻿//------------------------------------------------------------
+//------------------------------------------------------------
 // Author: 亦亦
 // Mail: 379338943@qq.com
 // Data: 2023年2月12日
 //------------------------------------------------------------
 
-using UnityEngine;
+using XEngine.Runtime;
 using YIUIFramework;
 
 namespace ET.Client
@@ -23,11 +23,11 @@ namespace ET.Client
             var cdeTable = obj.GetComponent<UIBindCDETable>();
             if (cdeTable == null)
             {
-                Debug.LogError($"{obj.name} 没有 UIBindCDETable 组件 无法创建 请检查");
+                Debug.LogError($"{obj.Name} 没有 UIBindCDETable 组件 无法创建 请检查");
                 return null;
             }
 
-            var lastActive = obj.activeSelf;
+            var lastActive = obj.Enabled;
             if (!lastActive)
             {
                 //加载时必须保证处于激活状态 否则一些Mono相关未初始化导致不可预知的错误
@@ -62,16 +62,16 @@ namespace ET.Client
             {
                 if (childCde == null)
                 {
-                    Debug.LogError($"{cdeTable.name} 存在null对象的childCde 检查是否因为删除或丢失或未重新生成");
+                    Debug.LogError($"{cdeTable.Name} 存在null对象的childCde 检查是否因为删除或丢失或未重新生成");
                     continue;
                 }
 
-                var childGameObject = childCde.gameObject;
-                var lastActive = childGameObject.activeSelf;
+                var childGameObject = childCde.GameObject;
+                var lastActive = childGameObject.Enabled;
                 if (!lastActive)
                 {
                     //加载时必须保证处于激活状态 否则一些Mono相关未初始化导致不可预知的错误
-                    childCde.gameObject.SetActive(true);
+                    childCde.GameObject.SetActive(true);
                 }
 
                 var data = parentEntity.YIUIBind().GetBindVoByPath(childCde.PkgName, childCde.ResName);
@@ -80,7 +80,7 @@ namespace ET.Client
 
                 var uiBase = parentEntity.AddChild<YIUIChild, YIUIBindVo, GameObject>(vo, childGameObject);
                 var component = uiBase.AddComponent(vo.ComponentType);
-                cdeTable.AddUIOwner(childGameObject.name, component);
+                cdeTable.AddUIOwner(childGameObject.Name, component);
                 childCde.CreateComponent(component);
                 uiBase.InitOwnerUIEntity(component); //这里就是要晚于其他内部组件这样才能访问时别人已经初始化好了
 

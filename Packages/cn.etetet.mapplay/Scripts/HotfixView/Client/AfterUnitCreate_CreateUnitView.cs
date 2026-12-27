@@ -1,5 +1,5 @@
-﻿using Unity.Mathematics;
-using UnityEngine;
+using XEngine.Vector;
+using XEngine.Runtime;
 
 namespace ET.Client
 {
@@ -17,15 +17,16 @@ namespace ET.Client
 
             scene = sceneRef;
             GlobalComponent globalComponent = scene.Root().GetComponent<GlobalComponent>();
-            GameObject go = UnityEngine.Object.Instantiate(bundleGameObject, globalComponent.Unit, true);
+            GameObject go = bundleGameObject;
+            if (go != null && globalComponent.Unit != null) go.Transform.SetParent(globalComponent.Unit, true);
             unit = unitRef;
             go.AddComponent<GameObjectEntityRef>().Entity = unit;
-            go.transform.position = unit.Position;
-            go.transform.rotation = unit.Rotation;
+            go.Transform.Position = unit.Position;
+            go.Transform.Rotation = unit.Rotation;
 
             {
                 using var _ = await scene.Root().CoroutineLockComponent.Wait(CoroutineLockType.SceneChange, 0);
-                GameObjectPosHelper.OnTerrain(go.transform);
+                GameObjectPosHelper.OnTerrain(go.Transform);
             }
 
             unit.AddComponent<GameObjectComponent>().GameObject = go;
@@ -40,8 +41,8 @@ namespace ET.Client
             else
             {
                 //临时做法 //不是玩家的Unit，添加一个血条显示
-                //await YIUIFactory.InstantiateAsync<HPView3DComponent>(unit, go.transform);
-                await YIUIFactory.InstantiateAsync<HPViewComponent>(scene, unit, scene.YIUIMgr().UICache);
+                //await YIUIFactory.InstantiateAsync<HPView3DComponent>(unit, go.Transform);
+                await YIUIFactory.InstantiateAsync<HPViewComponent>(scene, unit, scene.YIUIMgr().UICache.Transform);
             }
             
             await ETTask.CompletedTask;

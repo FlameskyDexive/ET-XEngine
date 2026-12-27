@@ -1,7 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
+using XEngine.Runtime;
+using XEngine.Runtime.UI;
 using YIUIFramework;
 
 namespace ET.Client
@@ -21,19 +21,19 @@ namespace ET.Client
             if (self.UI3DDisplay.m_ShowImage != null)
             {
                 if (self.UI3DDisplay.m_ShowObject == null)
-                    self.UI3DDisplay.m_ShowImage.enabled = false;
+                    self.UI3DDisplay.m_ShowImage.Enabled = false;
             }
 
             if (self.UI3DDisplay.m_ShowCamera != null)
             {
                 if (self.UI3DDisplay.m_ShowObject == null)
-                    self.UI3DDisplay.m_ShowCamera.enabled = false;
+                    self.UI3DDisplay.m_ShowCamera.Enabled = false;
                 self.m_ShowCameraCtrl   = self.UI3DDisplay.m_ShowCamera.GetOrAddComponent<UI3DDisplayCamera>();
-                self.m_ShowCameraDefPos = self.UI3DDisplay.m_ShowCamera.transform.localPosition;
+                self.m_ShowCameraDefPos = self.UI3DDisplay.m_ShowCamera.Transform.LocalPosition;
             }
             else
             {
-                Debug.LogError($"{self.UI3DDisplay.gameObject.name} ShowCamera == null 这是不允许的 请检查 建议直接使用默认预制 不要自己修改");
+                Debug.LogError($"{self.UI3DDisplay.GameObject.Name} ShowCamera == null 这是不允许的 请检查 建议直接使用默认预制 不要自己修改");
             }
 
             YIUI3DDisplayChild.g_DisPlayUIIndex++;
@@ -59,9 +59,9 @@ namespace ET.Client
             {
                 RenderTexture.ReleaseTemporary(self.m_ShowTexture);
                 self.m_ShowTexture                          = null;
-                self.UI3DDisplay.m_ShowImage.texture        = null;
+                self.UI3DDisplay.m_ShowImage.Texture        = null;
                 self.UI3DDisplay.m_ShowCamera.targetTexture = null;
-                self.UI3DDisplay.m_ShowCamera.enabled       = false;
+                self.UI3DDisplay.m_ShowCamera.Enabled       = false;
             }
 
             self.DisableMeshRectShadow();
@@ -81,8 +81,8 @@ namespace ET.Client
             //自动同步摄像机位置旋转 ShowCamera的位置 = LookCamera的位置
             if (self.UI3DDisplay.m_AutoSyncLookCamera && self.UI3DDisplay.m_LookCamera)
             {
-                var tsf = self.UI3DDisplay.m_LookCamera.transform;
-                self.UI3DDisplay.m_ShowCamera.transform.SetPositionAndRotation(tsf.position, tsf.rotation);
+                var tsf = self.UI3DDisplay.m_LookCamera.Transform;
+                self.UI3DDisplay.m_ShowCamera.Transform.SetPositionAndRotation(tsf.Position, tsf.Rotation);
             }
         }
 
@@ -95,14 +95,14 @@ namespace ET.Client
 
             if (self.UI3DDisplay.m_ShowImage != null)
             {
-                self.UI3DDisplay.m_ShowImage.texture = self.m_ShowTexture;
-                self.UI3DDisplay.m_ShowImage.enabled = true;
+                self.UI3DDisplay.m_ShowImage.Texture = self.m_ShowTexture;
+                self.UI3DDisplay.m_ShowImage.Enabled = true;
             }
 
             if (self.UI3DDisplay.m_ShowCamera != null)
             {
                 self.UI3DDisplay.m_ShowCamera.targetTexture = self.m_ShowTexture;
-                self.UI3DDisplay.m_ShowCamera.enabled       = true;
+                self.UI3DDisplay.m_ShowCamera.Enabled       = true;
             }
         }
 
@@ -116,14 +116,14 @@ namespace ET.Client
 
             if (self.UI3DDisplay.m_ShowImage != null)
             {
-                self.UI3DDisplay.m_ShowImage.texture = null;
-                self.UI3DDisplay.m_ShowImage.enabled = false;
+                self.UI3DDisplay.m_ShowImage.Texture = null;
+                self.UI3DDisplay.m_ShowImage.Enabled = false;
             }
 
             if (self.UI3DDisplay.m_ShowCamera != null)
             {
                 self.UI3DDisplay.m_ShowCamera.targetTexture = null;
-                self.UI3DDisplay.m_ShowCamera.enabled       = false;
+                self.UI3DDisplay.m_ShowCamera.Enabled       = false;
             }
         }
     }

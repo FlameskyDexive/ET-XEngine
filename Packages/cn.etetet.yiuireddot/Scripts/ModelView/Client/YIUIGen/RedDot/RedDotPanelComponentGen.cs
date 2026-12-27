@@ -1,5 +1,5 @@
-﻿using System;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
 using YIUIFramework;
 using System.Collections.Generic;
 
@@ -22,10 +22,10 @@ namespace ET.Client
         public YIUIWindowComponent UIWindow => u_UIWindow;
         public EntityRef<YIUIPanelComponent> u_UIPanel;
         public YIUIPanelComponent UIPanel => u_UIPanel;
-        public UnityEngine.UI.LoopVerticalScrollRect u_ComSearchScroll;
-        public UnityEngine.UI.Dropdown u_ComDropdownSearch;
-        public UnityEngine.UI.LoopVerticalScrollRect u_ComStackScroll;
-        public UnityEngine.UI.InputField u_ComInputChangeCount;
+        public XEngine.Runtime.UI.LoopVerticalScrollRect u_ComSearchScroll;
+        public XEngine.Runtime.UI.Dropdown u_ComDropdownSearch;
+        public XEngine.Runtime.UI.LoopVerticalScrollRect u_ComStackScroll;
+        public XEngine.Runtime.UI.InputField u_ComInputChangeCount;
         public YIUIFramework.UIDataValueBool u_DataDropdownSearch;
         public YIUIFramework.UIDataValueString u_DataInfoName;
         public YIUIFramework.UIDataValueBool u_DataToggleUnityEngine;

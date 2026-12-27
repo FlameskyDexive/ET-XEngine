@@ -1,7 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEngine;
+using XEngine.Runtime;
 using YIUIFramework;
 
 namespace ET.Client
@@ -27,7 +27,7 @@ namespace ET.Client
                 return;
             }
 
-            self.m_MaxClickCount = Mathf.Max(1, self.m_Owner.u_MaxClickCount);
+            self.m_MaxClickCount = Maths.Max(1, self.m_Owner.u_MaxClickCount);
             self.m_ItemClickEventName = itemClickEventName;
             self.m_RepetitionCancel = self.m_Owner.u_RepetitionCancel;
             self.m_OnClickInit = true;
@@ -63,7 +63,7 @@ namespace ET.Client
         public static void ChangeMaxClickCount(this YIUILoopScrollChild self, int count, bool reset = true)
         {
             self.ClearSelect(reset);
-            self.m_MaxClickCount = Mathf.Max(1, count);
+            self.m_MaxClickCount = Maths.Max(1, count);
         }
 
         //点击前判断

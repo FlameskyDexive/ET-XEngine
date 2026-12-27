@@ -1,4 +1,4 @@
-﻿using YIUIFramework;
+using YIUIFramework;
 
 namespace ET.Client
 {
@@ -89,11 +89,11 @@ namespace ET.Client
         }
 
         //预加载的预制体 如果预加载的是Entity 这里则无
-        private UnityEngine.GameObject m_PreLoadGameObject;
+        private XEngine.Runtime.GameObject m_PreLoadGameObject;
 
-        public UnityEngine.GameObject PreLoadGameObject => m_PreLoadGameObject;
+        public XEngine.Runtime.GameObject PreLoadGameObject => m_PreLoadGameObject;
 
-        public void ResetPreLoadGameObject(UnityEngine.GameObject go)
+        public void ResetPreLoadGameObject(XEngine.Runtime.GameObject go)
         {
             m_PreLoadGameObject = go;
         }

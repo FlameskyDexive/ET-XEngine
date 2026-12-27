@@ -85,7 +85,7 @@ namespace YIUIFramework
             XEngine.Runtime.Resources.Scene.OnSceneLoaded += OnSceneLoadedHandler;
         }
 
-        private static void OnSceneLoadedHandler(XEngine.Runtime.Resources.Scene arg0)
+        private static void OnSceneLoadedHandler()
         {
             var autoListPoolGo = new GameObject("AutoListPool");
             autoListPoolGo.AddComponent<AutoListPool>();

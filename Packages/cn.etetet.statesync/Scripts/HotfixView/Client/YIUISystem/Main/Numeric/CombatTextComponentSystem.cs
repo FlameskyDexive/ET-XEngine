@@ -1,5 +1,6 @@
-using TMPro;
-using UnityEngine;
+using XEngine.Runtime;
+using XEngine.Runtime.UI;
+using XEngine.Vector;
 
 namespace ET.Client
 {
@@ -16,51 +17,44 @@ namespace ET.Client
         private static void Awake(this CombatTextComponent self)
         {
             GameObject root = new("CombatTextRuntime");
-            UnityEngine.Object.DontDestroyOnLoad(root);
+            XEngine.Runtime.Resources.Scene.DontDestroyOnLoad(root);
 
             self.RootGameObject = root;
             self.Canvas = root.AddComponent<Canvas>();
-            self.Canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            self.Canvas.sortingOrder = 30000;
-            self.CanvasRect = self.Canvas.transform as RectTransform;
+            self.Canvas.RenderMode = RenderMode.ScreenSpaceOverlay;
+            self.Canvas.SortOrder = 30000;
+            self.CanvasRect = root.RectTransform;
         }
 
         [EntitySystem]
         private static void Destroy(this CombatTextComponent self)
         {
-            if (self.RootGameObject == null)
-            {
-                return;
-            }
-
-            UnityEngine.Object.Destroy(self.RootGameObject);
+            if (self.RootGameObject == null) return;
+            XEngine.Runtime.EngineObject.Destroy(self.RootGameObject);
             self.RootGameObject = null;
         }
 
         [EntitySystem]
         private static void LateUpdate(this CombatTextComponent self)
         {
-            if (self.ActiveNodes.Count == 0)
-            {
-                return;
-            }
+            if (self.ActiveNodes.Count == 0) return;
 
-            float dt = Time.deltaTime;
+            float dt = Time.DeltaTime;
             for (int i = self.ActiveNodes.Count - 1; i >= 0; --i)
             {
                 CombatTextNodeData node = self.ActiveNodes[i];
                 node.Elapsed += dt;
 
-                float t = Mathf.Clamp01(node.Elapsed / node.Lifetime);
-                node.RectTransform.anchoredPosition += node.Velocity * dt;
-                node.Velocity += new Vector2(0f, 35f) * dt;
+                float t = Maths.Clamp(node.Elapsed / node.Lifetime, 0f, 1f);
+                node.RectTransform.AnchoredPosition += node.Velocity * dt;
+                node.Velocity += new Float2(0f, 35f) * dt;
 
-                Color color = node.Text.color;
-                color.a = 1.0f - t;
-                node.Text.color = color;
+                Color color = node.Text.TextColor;
+                color.A = 1.0f - t;
+                node.Text.TextColor = color;
 
-                float scale = Mathf.Lerp(node.StartScale, node.EndScale, t);
-                node.RectTransform.localScale = Vector3.one * scale;
+                float scale = Maths.Lerp(node.StartScale, node.EndScale, t);
+                node.RectTransform.LocalScale = Float3.One * scale;
 
                 if (node.Elapsed < node.Lifetime)
                 {
@@ -68,50 +62,30 @@ namespace ET.Client
                     continue;
                 }
 
-                node.GameObject.SetActive(false);
+                node.GameObject.Enabled = false;
                 self.ActiveNodes.RemoveAt(i);
                 self.CachedNodes.Enqueue(node);
             }
         }
 
-        public static void Show(this CombatTextComponent self, Vector3 worldPos, string content, Color color, float fontSize, bool critical)
+        public static void Show(this CombatTextComponent self, Float3 worldPos, string content, Color color, float fontSize, bool critical)
         {
-            Camera cam = Camera.main;
-            if (cam == null || string.IsNullOrEmpty(content))
-            {
-                return;
-            }
-
-            Vector3 screenPoint = cam.WorldToScreenPoint(worldPos);
-            if (screenPoint.z <= 0)
-            {
-                return;
-            }
-
-            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(self.CanvasRect, screenPoint, null, out Vector2 localPoint))
-            {
-                return;
-            }
+            if (string.IsNullOrEmpty(content)) return;
 
             CombatTextNodeData node = self.GetNode();
-            node.Text.text = content;
-            node.Text.color = color;
-            node.Text.fontSize = fontSize;
+            node.Text.Text = content;
+            node.Text.TextColor = color;
+            node.Text.Size = (int)fontSize;
             node.Lifetime = critical ? CritLife : BaseLife;
             node.Elapsed = 0;
             node.StartScale = critical ? 1.35f : 1.0f;
             node.EndScale = 1.0f;
 
-            float randomX = Random.Range(-48f, 48f);
-            float randomY = Random.Range(-10f, 18f);
-            node.RectTransform.anchoredPosition = localPoint + new Vector2(randomX, randomY);
-
-            float speedX = Random.Range(-26f, 26f);
-            float speedY = critical ? CritUpSpeed : BaseUpSpeed;
-            node.Velocity = new Vector2(speedX, speedY);
-
-            node.RectTransform.localScale = Vector3.one * node.StartScale;
-            node.GameObject.SetActive(true);
+            Float2 screenPoint = new Float2(worldPos.X, worldPos.Y);
+            node.RectTransform.AnchoredPosition = screenPoint;
+            node.Velocity = new Float2(0f, critical ? CritUpSpeed : BaseUpSpeed);
+            node.RectTransform.LocalScale = Float3.One * node.StartScale;
+            node.GameObject.Enabled = true;
             self.ActiveNodes.Add(node);
         }
 
@@ -123,24 +97,14 @@ namespace ET.Client
             }
 
             GameObject go = new("CombatTextNode");
-            go.transform.SetParent(self.CanvasRect, false);
-
-            RectTransform rectTransform = go.AddComponent<RectTransform>();
-            rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
-            rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
-            rectTransform.pivot = new Vector2(0.5f, 0.5f);
-            rectTransform.sizeDelta = new Vector2(260f, 90f);
-
-            TextMeshProUGUI text = go.AddComponent<TextMeshProUGUI>();
-            text.alignment = TextAlignmentOptions.Center;
-            text.raycastTarget = false;
-            text.enableAutoSizing = false;
-
+            RectTransform rt = go.EnsureRectTransform();
+            rt.Transform.SetParent(self.CanvasRect?.Transform, false);
+            Text text = go.AddComponent<Text>();
             return new CombatTextNodeData
             {
                 GameObject = go,
-                RectTransform = rectTransform,
-                Text = text
+                RectTransform = rt,
+                Text = text,
             };
         }
     }

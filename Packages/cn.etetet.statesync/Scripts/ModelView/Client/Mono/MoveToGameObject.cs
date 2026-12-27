@@ -1,5 +1,5 @@
-﻿using System;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
 
 namespace ET.Client
 {
@@ -9,10 +9,14 @@ namespace ET.Client
         public Transform Target;
         public float Speed;
         
-        public void Update()
+        public override void Update()
         {
-            this.transform.position = Vector3.MoveTowards(transform.position, Target.position, Speed * Time.deltaTime);
-            this.transform.forward = this.Target.position - this.transform.position;
+            if (Target == null) return;
+            Float3 dir = Target.Position - Transform.Position;
+            float dist = Float3.Length(dir);
+            float step = Speed * Time.DeltaTime;
+            Transform.Position = dist <= step || dist < 1e-5f ? Target.Position : Transform.Position + (dir / dist) * step;
+            if (dist > 1e-5f) Transform.Rotation = Quaternion.LookRotationSafe(dir / dist, Maths.Up());
         }
     }
 }

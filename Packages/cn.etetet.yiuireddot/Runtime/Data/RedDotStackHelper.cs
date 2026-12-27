@@ -1,6 +1,6 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Diagnostics;
-using Debug = UnityEngine.Debug;
+using Debug = XEngine.Runtime.Debug;
 
 namespace YIUIFramework
 {

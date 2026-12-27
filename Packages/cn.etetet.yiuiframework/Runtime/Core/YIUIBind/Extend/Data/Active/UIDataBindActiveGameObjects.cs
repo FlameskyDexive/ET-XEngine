@@ -1,11 +1,12 @@
-using System.Collections;
-using XEngine.Runtime;
+using System;
+using System.Threading;
+using XEngine.Async;
 using XEngine.Runtime;
 
 namespace YIUIFramework
 {
     [LabelText("任意集合的GameObject的显隐")]
-    [AddComponentMenu("YIUIBind/Data/显隐 【ActiveGameObjects】 UIDataBindActiveGameObjects y")]
+    [AddComponentMenu("YIUIBind/Data/显隐 【ActiveGameObjects】 UIDataBindActiveGameObjects")]
     public sealed class UIDataBindActiveGameObjects : UIDataBindBool
     {
         [SerializeField]
@@ -22,47 +23,74 @@ namespace YIUIFramework
         [ShowIf("m_TransitionMode", UITransitionModeEnum.Fade)]
         private float m_TransitionTime = 0.1f;
 
+        private CancellationTokenSource m_Cts;
+
         protected override void OnValueChanged()
         {
-            if (m_Targets == null) return;
-
-            var result = GetResult();
-
-            if (m_TransitionMode == UITransitionModeEnum.Instant)
+            if (this.m_Targets == null)
             {
-                SetActive(result);
+                return;
+            }
+
+            bool result = this.GetResult();
+            this.CancelDelay();
+
+            if (this.m_TransitionMode == UITransitionModeEnum.Instant || this.m_TransitionTime <= 0f)
+            {
+                this.SetActive(result);
             }
             else
             {
-                m_WaitForSeconds ??= new WaitForSeconds(m_TransitionTime);
-                m_Coroutine      =   StartCoroutine(WaitTime(result));
+                this.m_Cts = new CancellationTokenSource();
+                this.DelayApplyAsync(result, this.m_Cts.Token).Forget();
             }
         }
 
-        private WaitForSeconds m_WaitForSeconds;
-        private Coroutine      m_Coroutine;
-
-        private IEnumerator WaitTime(bool result)
+        private async XTaskVoid DelayApplyAsync(bool result, CancellationToken ct)
         {
-            yield return m_WaitForSeconds;
-            SetActive(result);
-            m_Coroutine = null;
+            try
+            {
+                await XTask.Delay(TimeSpan.FromSeconds(this.m_TransitionTime), DelayType.DeltaTime, FrameTiming.Update, ct);
+                if (!ct.IsCancellationRequested)
+                {
+                    this.SetActive(result);
+                }
+            }
+            catch (OperationCanceledException)
+            {
+            }
         }
 
         private void SetActive(bool set)
         {
-            foreach (var value in m_Targets)
+            if (this.m_Targets == null)
             {
-                value.SetActive(set);
+                return;
+            }
+
+            for (int i = 0; i < this.m_Targets.Length; ++i)
+            {
+                if (this.m_Targets[i] != null)
+                {
+                    this.m_Targets[i].SetActive(set);
+                }
             }
         }
 
-        private new void OnDestroy()
+        private void CancelDelay()
         {
-            if (m_Coroutine != null)
+            if (this.m_Cts != null)
             {
-                StopCoroutine(m_Coroutine);
+                this.m_Cts.Cancel();
+                this.m_Cts.Dispose();
+                this.m_Cts = null;
             }
+        }
+
+        public override void OnDispose()
+        {
+            this.CancelDelay();
+            base.OnDispose();
         }
     }
 }

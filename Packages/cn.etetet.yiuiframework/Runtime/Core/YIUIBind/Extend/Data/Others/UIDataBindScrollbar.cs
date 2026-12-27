@@ -49,7 +49,7 @@ namespace YIUIFramework
 
             var dataValue = GetFirstValue<float>();
             m_TargetValue     = dataValue;
-            m_Scrollbar.value = dataValue;
+            m_Scrollbar.Value = dataValue;
             m_PlayingTween    = false;
         }
 
@@ -58,7 +58,7 @@ namespace YIUIFramework
             if (m_Scrollbar == null) return;
 
             var dataValue = GetFirstValue<float>();
-            if (m_TweenSpeed > 0.0f && Application.isPlaying)
+            if (m_TweenSpeed > 0.0f && Application.IsPlaying)
             {
                 m_TargetValue  = dataValue;
                 m_PlayingTween = true;
@@ -66,7 +66,7 @@ namespace YIUIFramework
             else
             {
                 m_TargetValue     = dataValue;
-                m_Scrollbar.value = dataValue;
+                m_Scrollbar.Value = dataValue;
                 m_PlayingTween    = false;
             }
         }
@@ -79,9 +79,9 @@ namespace YIUIFramework
             //这里还是处理
             if (m_TweenSpeed <= 0)
             {
-                if (!Mathf.Approximately(m_Scrollbar.value, m_TargetValue))
+                if (!(Maths.Abs(m_Scrollbar.Value - m_TargetValue) < 1e-5f))
                 {
-                    m_Scrollbar.value = m_TargetValue;
+                    m_Scrollbar.Value = m_TargetValue;
                 }
             }
         }
@@ -91,7 +91,7 @@ namespace YIUIFramework
         {
             if (m_PlayingTween &&
                 m_TweenSpeed > 0.0f &&
-                !Mathf.Approximately(m_Scrollbar.value, m_TargetValue))
+                !(Maths.Abs(m_Scrollbar.Value - m_TargetValue) < 1e-5f))
             {
                 switch (m_TweenType)
                 {
@@ -110,62 +110,62 @@ namespace YIUIFramework
 
         private void UpdateIncreaseOnly()
         {
-            if (m_TargetValue > m_Scrollbar.value)
+            if (m_TargetValue > m_Scrollbar.Value)
             {
                 UpdateDoubleWay();
                 return;
             }
 
-            var movement = m_TweenSpeed * Time.deltaTime;
-            var newValue = m_Scrollbar.value + movement;
+            var movement = m_TweenSpeed * Time.DeltaTime;
+            var newValue = m_Scrollbar.Value + movement;
             if (newValue >= 1)
             {
-                m_Scrollbar.value = 0;
+                m_Scrollbar.Value = 0;
             }
             else
             {
-                m_Scrollbar.value = newValue;
+                m_Scrollbar.Value = newValue;
             }
         }
 
         private void UpdateDecreaseOnly()
         {
-            if (m_TargetValue < m_Scrollbar.value)
+            if (m_TargetValue < m_Scrollbar.Value)
             {
                 UpdateDoubleWay();
                 return;
             }
 
-            var movement = m_TweenSpeed * Time.deltaTime;
-            var newValue = m_Scrollbar.value - movement;
+            var movement = m_TweenSpeed * Time.DeltaTime;
+            var newValue = m_Scrollbar.Value - movement;
             if (newValue <= 0)
             {
-                m_Scrollbar.value = 1;
+                m_Scrollbar.Value = 1;
             }
             else
             {
-                m_Scrollbar.value = newValue;
+                m_Scrollbar.Value = newValue;
             }
         }
 
         private void UpdateDoubleWay()
         {
-            var offset   = m_TargetValue - m_Scrollbar.value;
-            var movement = m_TweenSpeed * Time.deltaTime;
-            if (movement > Mathf.Abs(offset))
+            var offset   = m_TargetValue - m_Scrollbar.Value;
+            var movement = m_TweenSpeed * Time.DeltaTime;
+            if (movement > Maths.Abs(offset))
             {
-                m_Scrollbar.value = m_TargetValue;
+                m_Scrollbar.Value = m_TargetValue;
                 m_PlayingTween    = false;
             }
             else
             {
                 if (offset > 0.0f)
                 {
-                    m_Scrollbar.value += movement;
+                    m_Scrollbar.Value += movement;
                 }
                 else
                 {
-                    m_Scrollbar.value -= movement;
+                    m_Scrollbar.Value -= movement;
                 }
             }
         }

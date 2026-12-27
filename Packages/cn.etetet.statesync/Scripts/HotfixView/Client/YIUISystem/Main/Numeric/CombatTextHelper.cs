@@ -1,4 +1,4 @@
-using UnityEngine;
+using XEngine.Runtime;
 
 namespace ET.Client
 {
@@ -27,7 +27,7 @@ namespace ET.Client
             }
 
             var unitPos = unit.Position;
-            Vector3 worldPos = new Vector3(unitPos.x, unitPos.y + 2.0f, unitPos.z);
+            Vector3 worldPos = new Vector3(unitPos.X, unitPos.Y + 2.0f, unitPos.Z);
 
             if (delta < 0)
             {

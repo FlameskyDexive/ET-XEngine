@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using XEngine.Runtime;
 using YIUIFramework;
 
 namespace ET.Client
@@ -160,7 +160,7 @@ namespace ET.Client
                                               PanelLayer      = panelInfo.PanelLayer
                                           });
 
-            UnityEngine.Object.Destroy(uiObj);
+            XEngine.Runtime.EngineObject.Destroy(uiObj);
             panelInfo.ResetUI(null);
             panelInfo.ResetEntity(null);
         }

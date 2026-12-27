@@ -1,4 +1,4 @@
-using UnityEngine;
+using XEngine.Runtime;
 
 namespace ET.Client
 {
@@ -14,8 +14,8 @@ namespace ET.Client
                 return;
             }
 
-            Transform transform = gameObjectComponent.GameObject.transform;
-            transform.rotation = unit.Rotation;
+            Transform transform = gameObjectComponent.GameObject.Transform;
+            transform.Rotation = unit.Rotation;
             await ETTask.CompletedTask;
         }
     }

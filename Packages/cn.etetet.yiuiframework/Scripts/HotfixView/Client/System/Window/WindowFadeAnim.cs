@@ -1,62 +1,50 @@
-﻿using DG.Tweening;
-using UnityEngine;
+using XEngine.Runtime;
+using XEngine.Runtime.UI;
+using XEngine.Vector;
 using YIUIFramework;
 
 namespace ET.Client
 {
     /// <summary>
-    /// 简单的窗口动画
-    /// 只是一个案例 不需要可以删除
-    /// 这里用到dotween动画 ettask 简单的扩展
-    /// 目前已知BUG 同时有多个人调用动画 其他异步还没有完成时 被其他的删除了就会错误
-    /// 导致其他异步全部中断
+    /// 窗口缩放淡入淡出动画（原生 XEngine UITween 实现，零 DOTween 依赖）。
     /// </summary>
     public static class WindowFadeAnim
     {
-        //对dotween的异步扩展
-        //临时方案 还不够完善
-        //目前这个只是在UI动画上使用 其他地方请自行实现
-        private static async ETTask GetAwaiter(this Tweener tweener)
-        {
-            var task = ETTask.Create(true);
-            tweener.onComplete += () =>
-            {
-                task.SetResult();
-            };
-            await task;
-        }
-
-        //淡入
         public static async ETTask In(GameObject gameObject, float time = 0.25f)
         {
             if (YIUIConstHelper.Const.BanDotweenAnim) return;
-
             if (gameObject == null) return;
 
             gameObject.SetActive(true);
+            RectTransform rt = gameObject.RectTransform;
+            if (rt != null)
+            {
+                Float3 s = YIUIConstHelper.Const.DotweenAnimScale;
+                rt.LocalScale = s;
+                UITween.ScaleTo(rt, Float2.One, time, UIEase.OutQuad).Forget();
+            }
 
-            gameObject.transform.localScale = YIUIConstHelper.Const.DotweenAnimScale;
-
-            await gameObject.transform.DOScale(Vector3.one, time);
+            await ETTask.CompletedTask;
         }
 
-        //淡出
         public static async ETTask Out(GameObject gameObject, float time = 0.25f)
         {
             if (YIUIConstHelper.Const.BanDotweenAnim) return;
-
             if (gameObject == null) return;
 
-            gameObject.transform.localScale = Vector3.one;
+            RectTransform rt = gameObject.RectTransform;
+            if (rt != null)
+            {
+                Float3 s = YIUIConstHelper.Const.DotweenAnimScale;
+                rt.LocalScale = Float3.One;
+                UITween.ScaleTo(rt, new Float2(s.X, s.Y), time, UIEase.OutQuad).Forget();
+            }
 
-            await gameObject.transform.DOScale(YIUIConstHelper.Const.DotweenAnimScale, time);
-
+            await ETTask.CompletedTask;
             if (gameObject == null) return;
 
             gameObject.SetActive(false);
-
-            // ReSharper disable once Unity.InefficientPropertyAccess
-            gameObject.transform.localScale = Vector3.one;
+            if (rt != null) rt.LocalScale = Float3.One;
         }
     }
 }

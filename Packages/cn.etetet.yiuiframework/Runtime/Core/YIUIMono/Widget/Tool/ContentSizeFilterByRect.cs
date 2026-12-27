@@ -1,128 +1,52 @@
 using XEngine.Runtime;
-using XEngine.Runtime;
-using XEngine.Runtime.UI;
 using XEngine.Runtime.UI;
 
 namespace YIUIFramework
 {
+    /// <summary>
+    /// 按自身 Rect 暴露布局尺寸的组件（适配 XEngine.Runtime.UI ILayoutElementHost）。
+    /// </summary>
     [AddComponentMenu("YIUIFramework/Widget/自适应大小 【ContentSizeFilterByRect】")]
-    public class ContentSizeFilterByRect : UIBehaviour, ILayoutElement
+    public class ContentSizeFilterByRect : UIBehaviour, ILayoutElementHost
     {
-        [LabelText("自适应模式")]
         public enum FitMode
         {
-            [LabelText("Width_宽")]
             Width,
-
-            [LabelText("Height_高")]
             Height,
-
-            [LabelText("Both_宽高")]
-            Both
+            Both,
         }
 
         [SerializeField]
         protected FitMode m_Fit = FitMode.Both;
 
-        public FitMode fit
-        {
-            get { return m_Fit; }
-            set { m_Fit = value; }
-        }
+        public FitMode fit { get => this.m_Fit; set => this.m_Fit = value; }
 
-        [System.NonSerialized]
-        private RectTransform m_Rect;
-
-        private RectTransform rectTransform
+        public bool IgnoreLayout { get; set; }
+        public float MinWidth => this.PreferredWidth;
+        public float PreferredWidth
         {
             get
             {
-                if (m_Rect == null)
-                {
-                    m_Rect = GetComponent<RectTransform>();
-                }
-                return m_Rect;
+                if (this.m_Fit != FitMode.Both && this.m_Fit != FitMode.Width) return -1f;
+                RectTransform rt = this.GetComponent<RectTransform>();
+                return rt != null ? rt.LocalRect.Size.X : -1f;
             }
         }
-
-        float ILayoutElement.minWidth
-        {
-            get { return ((ILayoutElement)this).preferredWidth; }
-        }
-
-        float ILayoutElement.preferredWidth
+        public float FlexibleWidth => -1f;
+        public float MinHeight => this.PreferredHeight;
+        public float PreferredHeight
         {
             get
             {
-                if (m_Fit == FitMode.Both || m_Fit == FitMode.Width)
-                {
-                    return rectTransform.rect.width;
-                }
-                else
-                {
-                    return -1;
-                }
+                if (this.m_Fit != FitMode.Both && this.m_Fit != FitMode.Height) return -1f;
+                RectTransform rt = this.GetComponent<RectTransform>();
+                return rt != null ? rt.LocalRect.Size.Y : -1f;
             }
         }
+        public float FlexibleHeight => -1f;
 
-        float ILayoutElement.flexibleWidth
+        public override void GenerateMesh(UIMeshBuilder meshBuilder, in UIContext context)
         {
-            get { return -1; }
-        }
-
-        float ILayoutElement.minHeight
-        {
-            get { return ((ILayoutElement)this).preferredHeight; }
-        }
-
-        float ILayoutElement.preferredHeight
-        {
-            get
-            {
-                if (m_Fit == FitMode.Both || m_Fit == FitMode.Height)
-                {
-                    return rectTransform.rect.height;
-                }
-                else
-                {
-                    return -1;
-                }
-            }
-        }
-
-        float ILayoutElement.flexibleHeight
-        {
-            get { return -1; }
-        }
-
-        int ILayoutElement.layoutPriority
-        {
-            get { return 1; }
-        }
-
-        void ILayoutElement.CalculateLayoutInputHorizontal()
-        {
-        }
-
-        void ILayoutElement.CalculateLayoutInputVertical()
-        {
-        }
-
-        protected override void OnEnable()
-        {
-            base.OnEnable();
-            ForceRebuild();
-        }
-
-        protected override void OnDisable()
-        {
-            base.OnDisable();
-            ForceRebuild();
-        }
-
-        public void ForceRebuild()
-        {
-            LayoutRebuilder.MarkLayoutForRebuild(rectTransform);
         }
     }
 }

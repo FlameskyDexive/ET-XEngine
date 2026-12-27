@@ -188,11 +188,11 @@ namespace YIUIFramework
                     {
                         try
                         {
-                            PrefabUtility.RevertPrefabInstance(cdeTable.gameObject, InteractionMode.AutomatedAction);
+                            PrefabUtility.RevertPrefabInstance(cdeTable.GameObject, InteractionMode.AutomatedAction);
                         }
                         catch (Exception e)
                         {
-                            Debug.LogError($"这个CDETable 不是预制体 请检查 {cdeTable.name}\n{e.Message}", cdeTable.gameObject);
+                            Debug.LogError($"这个CDETable 不是预制体 请检查 {cdeTable.name}\n{e.Message}", cdeTable.GameObject);
                         }
                     }
                 });
@@ -204,11 +204,11 @@ namespace YIUIFramework
         [ShowIf("ShowSaveSelectSelf")]
         private void SaveSelectSelf()
         {
-            var stage = PrefabStageUtility.GetPrefabStage(gameObject);
+            var stage = PrefabStageUtility.GetPrefabStage(GameObject);
 
             if (stage == null)
             {
-                Debug.LogError($"未知错误 没有找到预制 {gameObject.name}");
+                Debug.LogError($"未知错误 没有找到预制 {GameObject.Name}");
                 return;
             }
 
@@ -237,7 +237,7 @@ namespace YIUIFramework
 
         private bool ShowSaveSelectSelf()
         {
-            var parentName = gameObject.transform.parent?.name ?? "";
+            var parentName = GameObject.Transform.parent?.name ?? "";
             if (!parentName.Contains("Canvas"))
             {
                 return false;
@@ -259,7 +259,7 @@ namespace YIUIFramework
             OnValueChangedEPanelLayer();
             if (UICodeType == EUICodeType.Panel)
             {
-                PanelSplitData.Panel = gameObject;
+                PanelSplitData.Panel = GameObject;
                 if (!PanelSplitData.AutoCheck()) return false;
             }
 
@@ -278,7 +278,7 @@ namespace YIUIFramework
         private bool ShowCreateBtn()
         {
             if (IsSplitData) return false;
-            if (gameObject.transform.parent != null) return false;
+            if (GameObject.Transform.parent != null) return false;
             if (UIOperationHelper.CheckUIIsPackages(this, false)) return false;
             return UIOperationHelper.CheckUIOperationAll(this, false);
         }
@@ -286,7 +286,7 @@ namespace YIUIFramework
         private bool ShowPackagesCreateBtn()
         {
             if (IsSplitData) return false;
-            if (gameObject.transform.parent != null) return false;
+            if (GameObject.Transform.parent != null) return false;
             var result = UIOperationHelper.CheckUIIsPackages(this, false);
             if (result && string.IsNullOrEmpty(m_PackagesName))
             {
@@ -423,11 +423,11 @@ namespace YIUIFramework
         private void YIUICDEHideInInspector()
         {
             if (ComponentTable != null)
-                ComponentTable.hideFlags = YIUIConstHelper.Const.DisplayOldCDEInspector ? HideFlags.None : HideFlags.HideInInspector;
+                ComponentTable
             if (DataTable != null)
-                DataTable.hideFlags = YIUIConstHelper.Const.DisplayOldCDEInspector ? HideFlags.None : HideFlags.HideInInspector;
+                DataTable
             if (EventTable != null)
-                EventTable.hideFlags = YIUIConstHelper.Const.DisplayOldCDEInspector ? HideFlags.None : HideFlags.HideInInspector;
+                EventTable
         }
 
         [Button("添加组件表", 25, Icon = SdfIconType.Boxes, IconAlignment = IconAlignment.LeftOfText)]
@@ -438,8 +438,8 @@ namespace YIUIFramework
         private void AddComponentTable()
         {
             if (!UIOperationHelper.CheckUIOperation()) return;
-            ComponentTable = gameObject.GetOrAddComponent<UIBindComponentTable>();
-            ComponentTable.hideFlags = YIUIConstHelper.Const.DisplayOldCDEInspector ? HideFlags.None : HideFlags.HideInInspector;
+            ComponentTable = GameObject.GetOrAddComponent<UIBindComponentTable>();
+            ComponentTable
             OnValueChangedCDEInspector();
         }
 
@@ -458,8 +458,8 @@ namespace YIUIFramework
         private void AddDataTable()
         {
             if (!UIOperationHelper.CheckUIOperation()) return;
-            DataTable = gameObject.GetOrAddComponent<UIBindDataTable>();
-            DataTable.hideFlags = YIUIConstHelper.Const.DisplayOldCDEInspector ? HideFlags.None : HideFlags.HideInInspector;
+            DataTable = GameObject.GetOrAddComponent<UIBindDataTable>();
+            DataTable
 
             OnValueChangedCDEInspector();
         }
@@ -479,8 +479,8 @@ namespace YIUIFramework
         private void AddEventTable()
         {
             if (!UIOperationHelper.CheckUIOperation()) return;
-            EventTable = gameObject.GetOrAddComponent<UIBindEventTable>();
-            EventTable.hideFlags = YIUIConstHelper.Const.DisplayOldCDEInspector ? HideFlags.None : HideFlags.HideInInspector;
+            EventTable = GameObject.GetOrAddComponent<UIBindEventTable>();
+            EventTable
 
             OnValueChangedCDEInspector();
         }

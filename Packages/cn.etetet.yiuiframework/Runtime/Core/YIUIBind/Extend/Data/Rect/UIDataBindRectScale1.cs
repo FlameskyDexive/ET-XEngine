@@ -29,7 +29,7 @@ namespace YIUIFramework
         [SerializeField]
         [InfoBox("那个轴有值就是控制那个轴 单位1, 多的就是倍数 默认使用 Z轴旋转1")]
         [LabelText("目标轴")]
-        private Vector3 m_Target = Vector3.right;
+        private Vector3 m_Target = new Float3(1f, 0f, 0f);
 
         protected override void OnRefreshData()
         {
@@ -43,7 +43,7 @@ namespace YIUIFramework
 
             var dataValue = GetFirstValue<float>();
 
-            m_RectTransform.localScale = m_Target * dataValue;
+            m_RectTransform.LocalScale = m_Target * dataValue;
         }
     }
 }

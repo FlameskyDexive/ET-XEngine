@@ -1,5 +1,5 @@
-﻿using System;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
 using YIUIFramework;
 using System.Collections.Generic;
 
@@ -22,8 +22,8 @@ namespace ET.Client
         public YIUIWindowComponent UIWindow => u_UIWindow;
         public EntityRef<YIUIViewComponent> u_UIView;
         public YIUIViewComponent UIView => u_UIView;
-        public UnityEngine.UI.LoopVerticalScrollRect u_ComGMTypeLoop;
-        public UnityEngine.UI.LoopVerticalScrollRect u_ComGMCommandLoop;
+        public XEngine.Runtime.UI.LoopVerticalScrollRect u_ComGMTypeLoop;
+        public XEngine.Runtime.UI.LoopVerticalScrollRect u_ComGMCommandLoop;
         public EntityRef<ET.Client.YIUICloseCommonComponent> u_UIYIUIClose_White;
         public ET.Client.YIUICloseCommonComponent UIYIUIClose_White => u_UIYIUIClose_White;
 

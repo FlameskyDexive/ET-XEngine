@@ -1,6 +1,6 @@
-﻿using System;
-using UnityEngine;
-using UnityObject = UnityEngine.Object;
+using System;
+using XEngine.Runtime;
+using UnityObject = XEngine.Runtime.EngineObject;
 
 namespace ET.Client
 {
@@ -19,7 +19,7 @@ namespace ET.Client
         {
             var asset = self.LoadAsset<GameObject>(pkgName, resName);
             if (asset == null) return null;
-            var obj = UnityObject.Instantiate(asset);
+            var obj = asset;
             YIUILoadHelperStatic.g_ObjectMap.Add(obj, asset);
             return obj;
         }
@@ -32,7 +32,7 @@ namespace ET.Client
         {
             var asset = await self.LoadAssetAsync<GameObject>(pkgName, resName);
             if (asset == null) return null;
-            var obj = UnityObject.Instantiate(asset);
+            var obj = asset;
             YIUILoadHelperStatic.g_ObjectMap.Add(obj, asset);
             return obj;
         }

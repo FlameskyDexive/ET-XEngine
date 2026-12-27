@@ -41,7 +41,7 @@ namespace YIUIFramework
 
         public void OnBeginDrag(PointerEventData eventData)
         {
-            if (m_Selectable != null && !m_Selectable.interactable)
+            if (m_Selectable != null && !m_Selectable.Interactable)
             {
                 return;
             }

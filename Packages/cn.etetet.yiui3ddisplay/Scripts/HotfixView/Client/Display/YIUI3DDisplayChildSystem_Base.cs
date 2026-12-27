@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
+using XEngine.Runtime;
+using XEngine.Runtime.UI;
 using YIUIFramework;
-using UnityEngine.Assertions;
+using XEngine.Runtime.Assertions;
 
 namespace ET.Client
 {
@@ -74,7 +74,7 @@ namespace ET.Client
             obj.GetComponentsInChildren(true, renderers);
             foreach (var renderer in renderers)
             {
-                renderer.gameObject.layer = self.m_ShowLayer;
+                renderer.GameObject.layer = self.m_ShowLayer;
             }
 
             YIUIFramework.ListPool<Collider>.Put(renderers);
@@ -118,15 +118,15 @@ namespace ET.Client
 
             self.m_DragTarge = self.MultipleTargetMode ? null : self.UI3DDisplay.m_ShowObject;
 
-            var showTransform = self.UI3DDisplay.m_ShowObject.transform;
+            var showTransform = self.UI3DDisplay.m_ShowObject.Transform;
             if (self.UI3DDisplay.m_FitScaleRoot != null)
             {
-                self.UI3DDisplay.m_FitScaleRoot.localScale = Vector3.one;
+                self.UI3DDisplay.m_FitScaleRoot.LocalScale = Float3.One;
                 showTransform.SetParent(self.UI3DDisplay.m_FitScaleRoot, true);
             }
             else
             {
-                showTransform.SetParent(self.UI3DDisplay.transform, true);
+                showTransform.SetParent(self.UI3DDisplay.Transform, true);
             }
 
             self.m_ShowCameraCtrl ??= self.UI3DDisplay.m_ShowCamera.GetOrAddComponent<UI3DDisplayCamera>();
@@ -141,38 +141,38 @@ namespace ET.Client
             self.m_ShowCameraCtrl.ShowObject = self.UI3DDisplay.m_ShowObject;
 
             //动画屏幕外也可动
-            self.SetAllAnimatorCullingMode(self.UI3DDisplay.m_ShowObject.transform);
+            self.SetAllAnimatorCullingMode(self.UI3DDisplay.m_ShowObject.Transform);
 
             //位置大小旋转
-            var showRotation = Quaternion.Euler(self.UI3DDisplay.m_ShowRotation);
+            var showRotation = Quaternion.FromEuler(self.UI3DDisplay.m_ShowRotation);
             var showUp       = showRotation * Vector3.up;
             showRotation                *= Quaternion.AngleAxis(self.m_DragRotation, showUp);
-            showTransform.localRotation =  showRotation;
-            showTransform.localScale    =  self.UI3DDisplay.m_ShowScale;
-            showTransform.localPosition =  self.m_ModelGlobalOffset + self.UI3DDisplay.m_ShowOffset;
-            self.m_ShowPosition         =  showTransform.localPosition;
+            showTransform.LocalRotation =  showRotation;
+            showTransform.LocalScale    =  self.UI3DDisplay.m_ShowScale;
+            showTransform.LocalPosition =  self.m_ModelGlobalOffset + self.UI3DDisplay.m_ShowOffset;
+            self.m_ShowPosition         =  showTransform.LocalPosition;
 
             //镜面反射
             if (self.UI3DDisplay.m_ReflectionPlane != null)
             {
-                self.UI3DDisplay.m_ReflectionPlane.position = showTransform.position;
-                self.UI3DDisplay.m_ReflectionPlane.rotation = showTransform.rotation;
+                self.UI3DDisplay.m_ReflectionPlane.Position = showTransform.Position;
+                self.UI3DDisplay.m_ReflectionPlane.Rotation = showTransform.Rotation;
             }
 
             //阴影
             self.DisableMeshRectShadow();
             if (self.UI3DDisplay.m_ShadowPlane != null)
             {
-                self.EnableMeshRectShadow(self.UI3DDisplay.m_ShowObject.transform);
-                self.UI3DDisplay.m_ShadowPlane.position = showTransform.position;
-                self.UI3DDisplay.m_ShadowPlane.rotation = showTransform.rotation;
+                self.EnableMeshRectShadow(self.UI3DDisplay.m_ShowObject.Transform);
+                self.UI3DDisplay.m_ShadowPlane.Position = showTransform.Position;
+                self.UI3DDisplay.m_ShadowPlane.Rotation = showTransform.Rotation;
             }
 
             if (self.UI3DDisplay.m_FitScaleRoot != null)
             {
                 var lossyScale = self.UI3DDisplay.m_FitScaleRoot.lossyScale;
-                var localScale = self.UI3DDisplay.transform.localScale;
-                self.UI3DDisplay.m_FitScaleRoot.localScale = new Vector3(1f / lossyScale.x * localScale.x, 1f / lossyScale.y * localScale.y, 1f / lossyScale.z * localScale.z);
+                var localScale = self.UI3DDisplay.Transform.LocalScale;
+                self.UI3DDisplay.m_FitScaleRoot.LocalScale = new Vector3(1f / lossyScale.X * localScale.X, 1f / lossyScale.Y * localScale.Y, 1f / lossyScale.Z * localScale.Z);
             }
         }
 
@@ -181,7 +181,7 @@ namespace ET.Client
         {
             Assert.IsNotNull(self.UI3DDisplay.m_ShowCamera);
 
-            lookCamera.gameObject.SetActive(false);
+            lookCamera.GameObject.SetActive(false);
             self.UI3DDisplay.m_ShowCamera.orthographic     = lookCamera.orthographic;
             self.UI3DDisplay.m_ShowCamera.orthographicSize = lookCamera.orthographicSize;
             self.UI3DDisplay.m_ShowCamera.fieldOfView      = lookCamera.fieldOfView;
@@ -201,17 +201,17 @@ namespace ET.Client
                 self.UI3DDisplay.m_ShowLight.cullingMask = self.UI3DDisplay.m_ShowCamera.cullingMask;
             }
 
-            var lookCameraTsf = lookCamera.transform;
+            var lookCameraTsf = lookCamera.Transform;
             if (lookCamera == self.UI3DDisplay.m_ShowCamera)
             {
                 //当使用默认相机作为显示相机时 需要处理每个显示物体的额外偏移
-                lookCamera.transform.localPosition = self.m_ShowCameraDefPos + self.m_ModelGlobalOffset;
+                lookCamera.Transform.LocalPosition = self.m_ShowCameraDefPos + self.m_ModelGlobalOffset;
             }
 
-            self.UI3DDisplay.m_ShowCamera.transform.SetPositionAndRotation(lookCameraTsf.position, lookCameraTsf.rotation);
+            self.UI3DDisplay.m_ShowCamera.Transform.SetPositionAndRotation(lookCameraTsf.Position, lookCameraTsf.Rotation);
 
-            self.UI3DDisplay.m_ShowCamera.enabled = true;
-            self.UI3DDisplay.m_ShowCamera.gameObject.SetActive(true);
+            self.UI3DDisplay.m_ShowCamera.Enabled = true;
+            self.UI3DDisplay.m_ShowCamera.GameObject.SetActive(true);
         }
 
         //RawImage 用的RenderTexture就是这样动态创建的
@@ -225,9 +225,9 @@ namespace ET.Client
             }
 
             self.m_ShowTexture                          = RenderTexture.GetTemporary(self.UI3DDisplay.m_ResolutionX, self.UI3DDisplay.m_ResolutionY, self.UI3DDisplay.m_RenderTextureDepthBuffer);
-            self.UI3DDisplay.m_ShowImage.texture        = self.m_ShowTexture;
+            self.UI3DDisplay.m_ShowImage.Texture        = self.m_ShowTexture;
             self.UI3DDisplay.m_ShowCamera.targetTexture = self.m_ShowTexture;
-            self.UI3DDisplay.m_ShowImage.enabled        = true;
+            self.UI3DDisplay.m_ShowImage.Enabled        = true;
         }
 
         //阴影采集
@@ -236,14 +236,14 @@ namespace ET.Client
             var render = goNode.GetComponent<SkinnedMeshRenderer>();
             if (render != null)
             {
-                if (render.shadowCastingMode == UnityEngine.Rendering.ShadowCastingMode.Off)
+                if (render.shadowCastingMode == XEngine.Runtime.Rendering.ShadowCastingMode.Off)
                 {
-                    render.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
+                    render.shadowCastingMode = XEngine.Runtime.Rendering.ShadowCastingMode.On;
                     self.m_RenderList.Add(render);
                 }
             }
 
-            for (var i = 0; i < goNode.childCount; ++i)
+            for (var i = 0; i < goNode.ChildCount; ++i)
             {
                 self.EnableMeshRectShadow(goNode.GetChild(i));
             }
@@ -254,7 +254,7 @@ namespace ET.Client
         {
             foreach (var render in self.m_RenderList)
             {
-                render.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                render.shadowCastingMode = XEngine.Runtime.Rendering.ShadowCastingMode.Off;
             }
 
             self.m_RenderList.Clear();
@@ -266,12 +266,12 @@ namespace ET.Client
             self.UI3DDisplay.m_ShowImage = img;
             if (null != self.m_ShowTexture)
             {
-                self.UI3DDisplay.m_ShowImage.texture = self.m_ShowTexture;
+                self.UI3DDisplay.m_ShowImage.Texture = self.m_ShowTexture;
             }
             else
             {
                 self.m_ShowTexture                          = RenderTexture.GetTemporary(self.UI3DDisplay.m_ResolutionX, self.UI3DDisplay.m_ResolutionY, self.UI3DDisplay.m_RenderTextureDepthBuffer);
-                self.UI3DDisplay.m_ShowImage.texture        = self.m_ShowTexture;
+                self.UI3DDisplay.m_ShowImage.Texture        = self.m_ShowTexture;
                 self.UI3DDisplay.m_ShowCamera.targetTexture = self.m_ShowTexture;
             }
         }

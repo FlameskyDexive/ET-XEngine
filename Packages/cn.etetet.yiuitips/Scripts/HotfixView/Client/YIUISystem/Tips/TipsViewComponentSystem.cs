@@ -1,7 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using YIUIFramework;
-using UnityEngine;
+using XEngine.Runtime;
 
 namespace ET.Client
 {
@@ -33,7 +33,7 @@ namespace ET.Client
             }
             else
             {
-                Log.Info($"View {self.GetParent<YIUIWindowComponent>()?.UIBase?.OwnerGameObject.name} 被关闭，但其父级未关闭 所以不触发回收Tips 请注意");
+                Log.Info($"View {self.GetParent<YIUIWindowComponent>()?.UIBase?.OwnerGameObject.Name} 被关闭，但其父级未关闭 所以不触发回收Tips 请注意");
             }
 
             await ETTask.CompletedTask;

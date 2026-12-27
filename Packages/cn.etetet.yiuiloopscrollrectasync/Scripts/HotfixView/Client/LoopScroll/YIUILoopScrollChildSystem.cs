@@ -1,7 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
+using XEngine.Runtime;
+using XEngine.Runtime.UI;
 using YIUIFramework;
 
 namespace ET.Client
@@ -73,7 +73,7 @@ namespace ET.Client
             {
                 BindVo = self.m_BindVo,
                 ParentEntity = self,
-                ParentTransform = self.CacheRect,
+                ParentTransform = self.CacheRect.Transform,
             };
         }
 
@@ -81,14 +81,14 @@ namespace ET.Client
         {
             if (self.m_Owner.u_CacheRect != null)
             {
-                self.m_Owner.u_CacheRect.gameObject.SetActive(false);
+                self.m_Owner.u_CacheRect.GameObject.SetActive(false);
             }
             else
             {
                 var cacheObj = new GameObject("Cache");
                 var cacheRect = cacheObj.GetOrAddComponent<RectTransform>();
                 self.m_Owner.u_CacheRect = cacheRect;
-                cacheRect.SetParent(self.m_Owner.transform, false);
+                cacheRect.SetParent(self.m_Owner.Transform, false);
                 cacheObj.SetActive(false);
             }
         }
@@ -96,11 +96,11 @@ namespace ET.Client
         //不应该初始化时有内容 所有不管是什么全部摧毁
         private static void InitClearContent(this YIUILoopScrollChild self)
         {
-            var count = self.Content.childCount;
+            var count = self.Content.Transform.ChildCount;
             for (var i = 0; i < count; i++)
             {
                 var child = self.Content.GetChild(0);
-                child.gameObject.SafeDestroySelf();
+                child.GameObject.SafeDestroySelf();
             }
         }
 
@@ -111,7 +111,7 @@ namespace ET.Client
                 return value;
             }
 
-            Debug.LogError($"{tsf.name} 没找到这个关联对象 请检查错误");
+            Debug.LogError($"{tsf.GameObject.Name} 没找到这个关联对象 请检查错误");
             return null;
         }
 
@@ -156,7 +156,7 @@ namespace ET.Client
                     var layoutGroup = ownerRectTransform.GetComponent<ILayoutGroup>();
                     if (layoutGroup == null)
                     {
-                        Debug.LogError($"{ownerRectTransform.name} 没有LayoutElement组件 请检查错误");
+                        Debug.LogError($"{ownerRectTransform.Name} 没有LayoutElement组件 请检查错误");
                     }
                 }
 
@@ -164,7 +164,7 @@ namespace ET.Client
             }
             #endif
 
-            self.AddItemRendererByDic(ownerRectTransform, item);
+            self.AddItemRendererByDic(ownerRectTransform.Transform, item);
             self.AddOnClickEvent(item);
             return item;
         }
@@ -181,7 +181,7 @@ namespace ET.Client
             if (item == null) return;
             self.m_ItemPool.Put(item);
             self.ResetItemIndex(transform, -1);
-            transform.SetParent(self.m_Owner.u_CacheRect, false);
+            transform.SetParent(self.m_Owner.u_CacheRect.Transform, false);
         }
 
         //初始化后预加载指定数量的实例
@@ -210,7 +210,7 @@ namespace ET.Client
                 if (transform != null)
                 {
                     self = selfRef;
-                    transform.SetParent(self.m_Owner.u_CacheRect, false);
+                    transform.SetParent(self.m_Owner.u_CacheRect.Transform, false);
                     listTemp.Add(item);
                 }
             }
@@ -230,7 +230,7 @@ namespace ET.Client
             var select = self.m_OnClickItemHashSet.Contains(index);
             if (self.Data == null)
             {
-                Debug.LogError($"{self.Parent.GetType().Name} {self.m_Owner.name}当前没有设定数据 m_Data == null");
+                Debug.LogError($"{self.Parent.GetType().Name} {self.m_Owner.Name}当前没有设定数据 m_Data == null");
                 return;
             }
 
@@ -251,7 +251,7 @@ namespace ET.Client
             var select = self.m_OnClickItemHashSet.Contains(index);
             if (self.Data == null)
             {
-                Debug.LogError($"{self.Parent.GetType().Name} {self.m_Owner.name}当前没有设定数据 m_Data == null");
+                Debug.LogError($"{self.Parent.GetType().Name} {self.m_Owner.Name}当前没有设定数据 m_Data == null");
                 return;
             }
 

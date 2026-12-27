@@ -1,7 +1,5 @@
-using Unity.Mathematics;
-using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.Controls;
+using XEngine.Runtime;
+using XEngine.Vector;
 
 namespace ET.Client
 {
@@ -13,7 +11,7 @@ namespace ET.Client
         {
             self.InputSystem?.Dispose();
         }
-        
+
         [EntitySystem]
         private static void Awake(this InputSystemComponent self)
         {
@@ -33,102 +31,95 @@ namespace ET.Client
         [EntitySystem]
         private static void Update(this InputSystemComponent self)
         {
+            if (self.InputSystem == null || !self.InputSystem.Player.Enabled)
+            {
+                return;
+            }
+
+            float moveX = 0f;
+            float moveY = 0f;
+            if (Input.GetKey(KeyCode.D)) moveX += 1f;
+            if (Input.GetKey(KeyCode.A)) moveX -= 1f;
+            if (Input.GetKey(KeyCode.W)) moveY += 1f;
+            if (Input.GetKey(KeyCode.S)) moveY -= 1f;
+            Float2 moveVec = new Float2(moveX, moveY);
+            self.InputSystem.Player.Move.UpdateVector2(moveVec);
+
             if (self.InputSystem.Player.Move.IsPressed())
             {
                 if (self.GetSingleton<TimeInfo>().ClientNow() - self.PressTime > 100)
                 {
                     self.PressTime = self.GetSingleton<TimeInfo>().ClientNow();
-                    Vector2 v = self.InputSystem.Player.Move.ReadValue<Vector2>();
-                    self.Move(v);
+                    self.Move(moveVec);
                 }
             }
+
+            if (Input.GetKeyDown(KeyCode.Number1)) self.TriggerSpellSlot(0);
+            if (Input.GetKeyDown(KeyCode.Number2)) self.TriggerSpellSlot(1);
+            if (Input.GetKeyDown(KeyCode.Number3)) self.TriggerSpellSlot(2);
+            if (Input.GetKeyDown(KeyCode.Number4)) self.TriggerSpellSlot(3);
+            if (Input.GetKeyDown(KeyCode.Tab)) self.ChangeTarget(default);
         }
 
-        private static void Look(this InputSystemComponent self, InputAction.CallbackContext context)
+        private static void Look(this InputSystemComponent self, InputSystem.InputActionState.CallbackContext context)
         {
-            if (!Mouse.current.rightButton.isPressed)
-            {
-                return;
-            }
-
-            Vector2 v = context.ReadValue<Vector2>();
+            Float2 v = context.ReadValue<Float2>();
             CinemachineComponent cinemachineComponent = self.CinemachineComponent;
-            cinemachineComponent.RotationFollow(v);
+            cinemachineComponent?.RotationFollow(v);
         }
 
-        private static void Move(this InputSystemComponent self, Vector2 v)
+        private static void Move(this InputSystemComponent self, Float2 v)
         {
             if (self.IsJumping)
             {
                 return;
             }
 
-            if (v.magnitude < 0.001f)
+            if (Float2.LengthSquared(v) < 0.000001f)
             {
                 return;
             }
 
             Unit unit = self.GetParent<Unit>();
-            v = v.normalized * 2;
+            Float2 dir = Float2.Normalize(v) * 2f;
 
             CinemachineComponent cinemachineComponent = self.CinemachineComponent;
-            Vector3 eulerAngles = cinemachineComponent.Follow.rotation.eulerAngles;
-            eulerAngles.x = 0;
-            eulerAngles.z = 0;
+            Float3 eulerAngles = cinemachineComponent?.Follow != null
+                ? cinemachineComponent.Follow.LocalEulerAngles
+                : Float3.Zero;
+            eulerAngles.X = 0f;
+            eulerAngles.Z = 0f;
 
-            Vector3 rotV = Quaternion.Euler(eulerAngles) * new float3(v.x, 0, v.y);
-            float3 targetPos = new float3(rotV) + unit.Position;
+            Float3 rotV = Quaternion.FromEuler(eulerAngles) * new Float3(dir.X, 0f, dir.Y);
+            Float3 targetPos = rotV + unit.Position;
 
             unit.MoveToAsync(targetPos).Coroutine();
         }
 
-        private static void SelectTarget(this InputSystemComponent self, InputAction.CallbackContext context)
-        {
-            Vector2 mousePosition = Mouse.current.position.ReadValue();
-            Ray ray = Camera.main.ScreenPointToRay(mousePosition);
-            const float maxDistance = 1000.0f;
-            RaycastHit hit;
-            if (!Physics.Raycast(ray, out hit, maxDistance, LayerMask.GetMask("Unit")))
-            {
-                return;
-            }
-            GameObject clickedObject = hit.collider.gameObject;
-
-            GameObjectEntityRef gameObjectEntityRef = clickedObject.GetComponent<GameObjectEntityRef>();
-            if (gameObjectEntityRef is null)
-            {
-                return;
-            }
-
-            if (gameObjectEntityRef.Entity is not Unit targetUnit)
-            {
-                return;
-            }
-            
-            UnitClickHelper.Click(self.Root(), targetUnit.Id).Coroutine();
-        }
-
-        private static void ChangeTarget(this InputSystemComponent self, InputAction.CallbackContext context)
+        private static void SelectTarget(this InputSystemComponent self, InputSystem.InputActionState.CallbackContext context)
         {
         }
 
-        private static void Jump(this InputSystemComponent self, InputAction.CallbackContext context)
+        private static void ChangeTarget(this InputSystemComponent self, InputSystem.InputActionState.CallbackContext context)
         {
         }
 
-        private static void PetAttack(this InputSystemComponent self, InputAction.CallbackContext context)
+        private static void Jump(this InputSystemComponent self, InputSystem.InputActionState.CallbackContext context)
+        {
+        }
+
+        private static void PetAttack(this InputSystemComponent self, InputSystem.InputActionState.CallbackContext context)
         {
             EventSystem.Instance.Publish(self.Scene(), new OnPetAttackTrigger() { Unit = self.GetParent<Unit>() });
         }
 
-        private static void CastSpell(this InputSystemComponent self, InputAction.CallbackContext context)
+        private static void CastSpell(this InputSystemComponent self, InputSystem.InputActionState.CallbackContext context)
         {
-            if (context.control is not KeyControl keyControl)
-            {
-                return;
-            }
+        }
 
-            int spellConfigId = (keyControl.keyCode - Key.Digit1) * 10 + 100000;
+        private static void TriggerSpellSlot(this InputSystemComponent self, int slotIndex)
+        {
+            int spellConfigId = slotIndex * 10 + 100000;
             EventSystem.Instance.Publish(self.Scene(), new OnSpellTrigger() { Unit = self.GetParent<Unit>(), SpellConfigId = spellConfigId });
         }
     }

@@ -1,6 +1,6 @@
 using System.Collections.Generic;
-using TMPro;
-using UnityEngine;
+using XEngine.Runtime.UI;
+using XEngine.Runtime;
 
 namespace ET.Client
 {
@@ -19,7 +19,7 @@ namespace ET.Client
     {
         public GameObject GameObject;
         public RectTransform RectTransform;
-        public TextMeshProUGUI Text;
+        public Text Text;
         public Vector2 Velocity;
         public float Lifetime;
         public float Elapsed;

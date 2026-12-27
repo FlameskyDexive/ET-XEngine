@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using UnityEngine;
+using XEngine.Runtime;
 using YIUIFramework;
 
 namespace ET.Client
@@ -22,7 +22,7 @@ namespace ET.Client
         {
             foreach (var parent in listParent)
             {
-                var viewName = parent.name.Replace(YIUIConstHelper.Const.UIParentName, "");
+                var viewName = parent.Name.Replace(YIUIConstHelper.Const.UIParentName, "");
                 self.m_ViewParent.Add(viewName, parent);
             }
         }
@@ -31,10 +31,10 @@ namespace ET.Client
         {
             foreach (var commonParentView in self.m_PanelSplitData.AllCommonView)
             {
-                var viewName = commonParentView.name.Replace(YIUIConstHelper.Const.UIParentName, "");
+                var viewName = commonParentView.Name.Replace(YIUIConstHelper.Const.UIParentName, "");
 
                 //通用view的名称是不允许修改的 如果修改了 那么就创建一个新的
-                var viewTsf = commonParentView.FindChildByName(viewName);
+                var viewTsf = commonParentView.Transform.FindChildByName(viewName);
                 if (viewTsf == null)
                 {
                     Debug.LogError($"{viewName} 当前通用View 不存在于父级下 所以无法自动创建 将会动态创建");
@@ -51,11 +51,11 @@ namespace ET.Client
                 }
 
                 //通用创建 这个时候通用UI一定是没有创建的 否则就有问题
-                var view = YIUIFactory.CreateByObjVo(vo, viewTsf.gameObject, self.UIBase.OwnerUIEntity);
+                var view = YIUIFactory.CreateByObjVo(vo, viewTsf.GameObject, self.UIBase.OwnerUIEntity);
 
                 if (view != null)
                 {
-                    viewTsf.gameObject.SetActive(false);
+                    viewTsf.GameObject.SetActive(false);
                     self.m_ExistView.Add(viewName, view);
                 }
             }
@@ -110,7 +110,7 @@ namespace ET.Client
                 return baseView;
             }
 
-            var view = await YIUIFactory.InstantiateAsync(self.Scene(), vo, self.UIBase.OwnerUIEntity, viewParent);
+            var view = await YIUIFactory.InstantiateAsync(self.Scene(), vo, self.UIBase.OwnerUIEntity, viewParent.Transform);
 
             self = selfRef;
             self.m_ExistView.Add(resName, view);
@@ -162,7 +162,7 @@ namespace ET.Client
                 return baseView;
             }
 
-            var view = await YIUIFactory.InstantiateAsync(self.Scene(), vo, self.UIBase.OwnerUIEntity, viewParent);
+            var view = await YIUIFactory.InstantiateAsync(self.Scene(), vo, self.UIBase.OwnerUIEntity, viewParent.Transform);
 
             self = selfRef;
             self.m_ExistView.Add(viewName, view);

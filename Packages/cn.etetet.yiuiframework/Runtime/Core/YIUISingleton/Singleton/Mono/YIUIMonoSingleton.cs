@@ -12,7 +12,7 @@ namespace YIUIFramework
     /// 它默认会给go一个合适的名字，如果有其它需求，请覆写CreateName。
     /// </summary>
     /// <typeparam name="T"></typeparam>
-    public abstract class YIUIMonoSingleton<T> : YIUIDisposerMonoSingleton where T : YIUIMonoSingleton<T>
+    public abstract class YIUIMonoSingleton<T> : YIUIDisposerMonoSingleton where T : YIUIMonoSingleton<T>, new()
     {
         private EntityRef<Entity> EntityRef;
         protected Entity Entity => EntityRef;
@@ -48,15 +48,14 @@ namespace YIUIFramework
                     var go = new GameObject();
                     g_Inst = go.AddComponent<T>();
                     g_Inst.EntityRef = YIUISingletonHelper.YIUIMgr;
-                    go.name = g_Inst.GetCreateName();
+                    go.Name = g_Inst.GetCreateName();
                     if (g_Inst.GetDontDestroyOnLoad())
                     {
-                        DontDestroyOnLoad(go);
+                        XEngine.Runtime.Resources.Scene.DontDestroyOnLoad(go);
                     }
 
                     if (g_Inst.GetHideAndDontSave())
                     {
-                        go.hideFlags = HideFlags.HideAndDontSave;
                     }
 
                     YIUISingletonHelper.Add(g_Inst);

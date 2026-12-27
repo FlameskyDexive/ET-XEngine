@@ -28,9 +28,9 @@ namespace YIUIFramework
         {
             if (m_Toggle == null) return;
             var result = GetResult();
-            if (m_Toggle.isOn != result)
+            if (m_Toggle.IsOn != result)
             {
-                m_Toggle.isOn = result;
+                m_Toggle.IsOn = result;
             }
         }
     }

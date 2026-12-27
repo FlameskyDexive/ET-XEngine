@@ -6,17 +6,17 @@ namespace YIUIFramework
     {
         public static void SetPosition(this Transform transform, float x, float y, float z)
         {
-            transform.position = new Vector3(x, y, z);
+            transform.Position = new Vector3(x, y, z);
         }
 
         public static void SetLocalPosition(this Transform transform, float x, float y, float z)
         {
-            transform.localPosition = new Vector3(x, y, z);
+            transform.LocalPosition = new Vector3(x, y, z);
         }
 
         public static void SetLocalScale(this Transform transform, float x, float y, float z)
         {
-            transform.localScale = new Vector3(x, y, z);
+            transform.LocalScale = new Vector3(x, y, z);
         }
 
         public static Transform FindHard(this Transform trans, string path)
@@ -32,9 +32,9 @@ namespace YIUIFramework
             foreach (var name in names)
             {
                 bool find = false;
-                foreach (Transform child in target)
+                foreach (Transform child in target.GetChildren())
                 {
-                    if (child.name == name)
+                    if (child.GameObject.Name == name)
                     {
                         target = child;
                         find   = true;
@@ -54,12 +54,12 @@ namespace YIUIFramework
 
         public static Transform FindByName(this Transform trans, string name1, string name2)
         {
-            if (trans.name.Equals(name1) || trans.name.Equals(name2))
+            if (trans.GameObject.Name.Equals(name1) || trans.GameObject.Name.Equals(name2))
             {
                 return trans;
             }
 
-            for (int i = 0; i < trans.childCount; ++i)
+            for (int i = 0; i < trans.ChildCount; ++i)
             {
                 var child  = trans.GetChild(i);
                 var result = FindByName(child, name1, name2);
@@ -77,14 +77,14 @@ namespace YIUIFramework
                                            string         name2,
                                            string         name3)
         {
-            if (trans.name.Equals(name1) ||
-                trans.name.Equals(name2) ||
-                trans.name.Equals(name3))
+            if (trans.GameObject.Name.Equals(name1) ||
+                trans.GameObject.Name.Equals(name2) ||
+                trans.GameObject.Name.Equals(name3))
             {
                 return trans;
             }
 
-            for (int i = 0; i < trans.childCount; ++i)
+            for (int i = 0; i < trans.ChildCount; ++i)
             {
                 var child  = trans.GetChild(i);
                 var result = FindByName(child, name1, name2, name3);
@@ -99,12 +99,12 @@ namespace YIUIFramework
 
         public static Transform FindByName(this Transform trans, string name)
         {
-            if (trans.name == name)
+            if (trans.GameObject.Name == name)
             {
                 return trans;
             }
 
-            for (int i = 0; i < trans.childCount; ++i)
+            for (int i = 0; i < trans.ChildCount; ++i)
             {
                 var child  = trans.GetChild(i);
                 var result = FindByName(child, name);
@@ -122,7 +122,7 @@ namespace YIUIFramework
             var childT = trans.Find(childName);
             if (childT != null) return childT;
 
-            for (int i = 0; i < trans.childCount; i++)
+            for (int i = 0; i < trans.ChildCount; i++)
             {
                 childT = FindChildByName(trans.GetChild(i), childName);
                 if (childT != null) return childT;

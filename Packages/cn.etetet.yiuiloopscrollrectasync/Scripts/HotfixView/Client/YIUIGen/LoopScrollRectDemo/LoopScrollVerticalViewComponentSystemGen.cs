@@ -1,5 +1,5 @@
-﻿using System;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
 using YIUIFramework;
 using System.Collections.Generic;
 
@@ -34,7 +34,7 @@ namespace ET.Client
             self.UIView.ViewWindowType = EViewWindowType.View;
             self.UIView.StackOption = EViewStackOption.VisibleTween;
 
-            self.u_ComLoopScrollVertical = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.LoopVerticalScrollRect>("u_ComLoopScrollVertical");
+            self.u_ComLoopScrollVertical = self.UIBase.ComponentTable.FindComponent<XEngine.Runtime.UI.LoopVerticalScrollRect>("u_ComLoopScrollVertical");
 
         }
     }

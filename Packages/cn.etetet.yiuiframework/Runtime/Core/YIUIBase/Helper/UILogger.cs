@@ -18,7 +18,7 @@ namespace YIUIFramework
 
         public static void Log(string format, params object[] args)
         {
-            Debug.LogFormat(format, args);
+            Debug.Log(string.Format(format, args));
         }
 
         public static void LogWarning(object message)
@@ -28,7 +28,7 @@ namespace YIUIFramework
 
         public static void LogWarning(string format, params object[] args)
         {
-            Debug.LogWarningFormat(format, args);
+            Debug.LogWarning(string.Format(format, args));
         }
 
         public static void LogError(object message)
@@ -38,22 +38,22 @@ namespace YIUIFramework
 
         public static void LogError(string format, params object[] args)
         {
-            Debug.LogErrorFormat(format, args);
+            Debug.LogError(string.Format(format, args));
         }
 
         public static void LogErrorContext(Object context, object message)
         {
-            Debug.LogError(message, context);
+            Debug.LogError(message);
         }
 
         public static void LogWarningContext(Object context, object message)
         {
-            Debug.LogWarning(message, context);
+            Debug.LogWarning(message);
         }
 
         public static void LogErrorContextFormat(Object context, string format, params object[] args)
         {
-            Debug.LogErrorFormat(context, format, args);
+            Debug.LogError(string.Format(format, args));
         }
 
         public static void LogError(Object obj, object message)

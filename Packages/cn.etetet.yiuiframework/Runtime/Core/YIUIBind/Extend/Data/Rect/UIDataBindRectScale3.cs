@@ -38,7 +38,7 @@ namespace YIUIFramework
 
             var dataValue = GetFirstValue<Vector3>();
 
-            m_RectTransform.localScale = dataValue;
+            m_RectTransform.LocalScale = dataValue;
         }
     }
 }

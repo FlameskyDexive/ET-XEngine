@@ -19,7 +19,7 @@ namespace YIUIFramework
         private void OnDestroy()
         {
             if (YIUISingletonHelper.IsQuitting) return;
-            EventSystem.Instance?.YIUIInvokeEntitySyncSafety(m_EntityRef, new YIUIInvokeEntity_ReleaseInstantiate { obj = gameObject });
+            ET.EventSystem.Instance?.YIUIInvokeEntitySyncSafety(m_EntityRef, new YIUIInvokeEntity_ReleaseInstantiate { obj = GameObject });
         }
     }
 }

@@ -13,7 +13,7 @@ namespace YIUIFramework
             var component = obj.GetComponent(type);
             if (component == null)
             {
-                component = obj.gameObject.AddComponent(type);
+                component = obj.AddComponent(type);
             }
 
             return component;
@@ -22,12 +22,12 @@ namespace YIUIFramework
         /// <summary>
         /// 从目标组件中获取一个组件，如果是组件类型不存在，则添加
         /// </summary>
-        public static T GetOrAddComponent<T>(this GameObject obj) where T : Component
+        public static T GetOrAddComponent<T>(this GameObject obj) where T : Component, new()
         {
             var component = obj.GetComponent<T>();
             if (component == null)
             {
-                component = obj.gameObject.AddComponent<T>();
+                component = obj.AddComponent<T>();
             }
 
             return component;
@@ -52,12 +52,12 @@ namespace YIUIFramework
         /// <summary>
         /// 为GameObject及其所有子对象设置图层。
         /// </summary>
-        public static void SetLayerRecursively(this GameObject obj, int layer)
+        public static void SetLayerRecursively(this GameObject obj, string layer)
         {
-            obj.layer = layer;
-            foreach (Transform t in obj.transform)
+            obj.Layer = layer;
+            foreach (Transform t in obj.Transform.GetChildren())
             {
-                t.gameObject.SetLayerRecursively(layer);
+                t.GameObject.SetLayerRecursively(layer);
             }
         }
 
@@ -66,8 +66,7 @@ namespace YIUIFramework
         /// </summary>
         public static T GetComponentInParentHard<T>(this GameObject obj) where T : Component
         {
-            Assert.IsNotNull(obj);
-            var transform = obj.transform;
+            var transform = obj.Transform;
             while (transform != null)
             {
                 var component = transform.GetComponent<T>();
@@ -76,7 +75,7 @@ namespace YIUIFramework
                     return component;
                 }
 
-                transform = transform.parent;
+                transform = transform.Parent;
             }
 
             return null;

@@ -49,7 +49,7 @@ namespace YIUIFramework
 
         private async ETTask OnTaskEvent(bool value)
         {
-            await m_UIEvent?.InvokeAsync(gameObject, value);
+            await m_UIEvent?.InvokeAsync(GameObject, value);
         }
     }
 }

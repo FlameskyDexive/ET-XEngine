@@ -1,5 +1,5 @@
-﻿using System;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
 using YIUIFramework;
 using System.Collections.Generic;
 
@@ -34,8 +34,8 @@ namespace ET.Client
             self.UIView.ViewWindowType = EViewWindowType.Popup;
             self.UIView.StackOption = EViewStackOption.VisibleTween;
 
-            self.u_ComContent = self.UIBase.ComponentTable.FindComponent<UnityEngine.RectTransform>("u_ComContent");
-            self.u_ComAnimation = self.UIBase.ComponentTable.FindComponent<UnityEngine.Animation>("u_ComAnimation");
+            self.u_ComContent = self.UIBase.ComponentTable.FindComponent<XEngine.Vector.RectTransform>("u_ComContent");
+            self.u_ComAnimation = self.UIBase.ComponentTable.FindComponent<XEngine.Runtime.Animator>("u_ComAnimation");
             self.u_DataMessageContent = self.UIBase.DataTable.FindDataValue<YIUIFramework.UIDataValueString>("u_DataMessageContent");
 
         }

@@ -12,7 +12,7 @@ namespace YIUIFramework
         public override string ToString()
         {
             var value = GetValue();
-            return $"X:{value.x} Y:{value.y} Z:{value.z}";
+            return $"X:{value.X} Y:{value.Y} Z:{value.Z}";
         }
 
         public override EUIBindDataType UIBindDataType => EUIBindDataType.Vector3;

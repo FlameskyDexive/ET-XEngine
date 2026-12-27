@@ -68,7 +68,7 @@ namespace YIUIFramework
         public void OnPointerDown(PointerEventData eventData)
         {
             m_PointerDown = true;
-            m_LastPos = Input.mousePosition;
+            m_LastPos = new Float2(Input.MousePosition.X, Input.MousePosition.Y);
             m_PointerEventData = eventData;
 
             if (m_PressTime <= 0)
@@ -99,11 +99,11 @@ namespace YIUIFramework
 
         private void PressEnd(double residuetime, double elapsetime, double totaltime)
         {
-            if (m_Selectable != null && !m_Selectable.interactable) return;
+            if (m_Selectable != null && !m_Selectable.Interactable) return;
 
-            var inputX = Input.mousePosition.x;
-            var inputY = Input.mousePosition.y;
-            if (Mathf.Abs(m_LastPos.x - inputX) > m_EffectiveRange.x || Mathf.Abs(m_LastPos.y - inputY) > m_EffectiveRange.y)
+            var inputX = new Float2(Input.MousePosition.X, Input.MousePosition.Y).X;
+            var inputY = new Float2(Input.MousePosition.X, Input.MousePosition.Y).Y;
+            if (Maths.Abs(m_LastPos.X - inputX) > m_EffectiveRange.X || Maths.Abs(m_LastPos.Y - inputY) > m_EffectiveRange.Y)
             {
                 return;
             }

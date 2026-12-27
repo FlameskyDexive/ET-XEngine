@@ -1,4 +1,4 @@
-﻿//------------------------------------------------------------
+//------------------------------------------------------------
 // Author: 亦亦
 // Mail: 379338943@qq.com
 // Data: 2023年2月12日
@@ -7,11 +7,11 @@
 using System;
 using ET;
 using ET.Client;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
-using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.UI;
+using XEngine.Runtime;
+
+using XEngine.Runtime;
+using XEngine.Runtime.UI;
+using XEngine.Runtime.UI;
 
 namespace ET.Client
 {
@@ -29,7 +29,7 @@ namespace YIUIFramework
     /// 这个类用于在UI中显示3D对象。
     /// 文档: https://lib9kmxvq7k.feishu.cn/wiki/FhGGwVZSyiCqHCkTVQYcKHQCnKf
     /// </summary>
-    public partial class UI3DDisplay : SerializedMonoBehaviour, IDragHandler, IPointerDownHandler, IPointerUpHandler
+    public partial class UI3DDisplay : MonoBehaviour, IDragHandler, IPointerDownHandler, IPointerUpHandler
     {
         [NonSerialized]
         [OdinSerialize]
@@ -88,14 +88,14 @@ namespace YIUIFramework
         [OdinSerialize]
         [ShowInInspector]
         [LabelText("图像宽")]
-        [MinValue(0)]
+        [Min(0)]
         public int m_ResolutionX = 512;
 
         [NonSerialized]
         [OdinSerialize]
         [ShowInInspector]
         [LabelText("图像高")]
-        [MinValue(0)]
+        [Min(0)]
         public int m_ResolutionY = 512;
 
         [NonSerialized]
@@ -121,19 +121,19 @@ namespace YIUIFramework
         [OdinSerialize]
         [ShowInInspector]
         [LabelText("显示对象的位置偏移值")]
-        public Vector3 m_ShowOffset = Vector3.zero;
+        public Vector3 m_ShowOffset = Float3.Zero;
 
         [NonSerialized]
         [OdinSerialize]
         [ShowInInspector]
         [LabelText("显示对象的旋转偏移值")]
-        public Vector3 m_ShowRotation = Vector3.zero;
+        public Vector3 m_ShowRotation = Float3.Zero;
 
         [NonSerialized]
         [OdinSerialize]
         [ShowInInspector]
         [LabelText("显示对象的比例")]
-        public Vector3 m_ShowScale = Vector3.one;
+        public Vector3 m_ShowScale = Float3.One;
 
         [NonSerialized]
         [OdinSerialize]
@@ -165,7 +165,7 @@ namespace YIUIFramework
         [LabelText("多目标模式")]
         public bool m_MultipleTargetMode;
 
-        [MinValue(0)]
+        [Min(0)]
         [LabelText("点击时允许偏移值")]
         [NonSerialized]
         [OdinSerialize]
@@ -206,14 +206,14 @@ namespace YIUIFramework
             YIUIInvokeSystem.Instance?.Invoke(YIUI3DDisplayChild, YIUI3DDisplayInvoke.OnPointerUpInvoke, eventData);
         }
 
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         private void OnValidate()
         {
             if (m_AutoChangeSize)
             {
                 var rect = transform.GetComponent<RectTransform>();
-                if (Math.Abs(rect.sizeDelta.x - m_ResolutionX) > 0.01f || Math.Abs(rect.sizeDelta.y - m_ResolutionY) > 0.01f)
-                    rect.sizeDelta = new Vector2(m_ResolutionX, m_ResolutionY);
+                if (Math.Abs(rect.SizeDelta.X - m_ResolutionX) > 0.01f || Math.Abs(rect.SizeDelta.Y - m_ResolutionY) > 0.01f)
+                    rect.SizeDelta = new Vector2(m_ResolutionX, m_ResolutionY);
             }
         }
         #endif

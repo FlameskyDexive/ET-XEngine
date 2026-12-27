@@ -1,5 +1,4 @@
-﻿using System;
-using UnityEngine;
+using XEngine.Vector;
 using YIUIFramework;
 
 namespace ET.Client
@@ -8,19 +7,12 @@ namespace ET.Client
     {
         internal static void InitSafeArea(this YIUIMgrComponent self)
         {
-            var safeAreaX = Math.Max(Screen.safeArea.x, Screen.width - Screen.safeArea.xMax);
-            var safeAreaY = Math.Max(Screen.safeArea.y, Screen.height - Screen.safeArea.yMax);
+            float safeAreaX = YIUIConstHelper.Const.SafeAreaX;
+            float safeAreaY = YIUIConstHelper.Const.SafeAreaY;
+            float width = YIUIConstHelper.Const.DesignScreenWidth_F - self.GetSafeValue(safeAreaX);
+            float height = YIUIConstHelper.Const.DesignScreenHeight_F - self.GetSafeValue(safeAreaY);
 
-            #if UNITY_EDITOR //调试用 有其他需求自行修改
-            safeAreaX = YIUIConstHelper.Const.SafeAreaX;
-            safeAreaY = YIUIConstHelper.Const.SafeAreaY;
-            #endif
-
-            YIUIMgrComponent.g_SafeArea = new Rect(safeAreaX,
-                                                   safeAreaY,
-                                                   YIUIConstHelper.Const.DesignScreenWidth_F - self.GetSafeValue(safeAreaX),
-                                                   YIUIConstHelper.Const.DesignScreenHeight_F - self.GetSafeValue(safeAreaY));
-
+            YIUIMgrComponent.g_SafeArea = new Rect(safeAreaX, safeAreaY, safeAreaX + width, safeAreaY + height);
             self.InitUISafeArea();
         }
 
@@ -31,17 +23,19 @@ namespace ET.Client
 
         private static void InitUISafeArea(this YIUIMgrComponent self)
         {
-            self.UILayerRoot.anchoredPosition = new Vector2(YIUIMgrComponent.g_SafeArea.x, -YIUIMgrComponent.g_SafeArea.y);
+            if (self.UILayerRoot == null) return;
+            float minX = YIUIMgrComponent.g_SafeArea.Min.X;
+            float minY = YIUIMgrComponent.g_SafeArea.Min.Y;
+            self.UILayerRoot.AnchoredPosition = new Float2(minX, -minY);
             if (YIUIConstHelper.Const.DoubleSafe)
             {
-                self.UILayerRoot.offsetMax = new Vector2(-YIUIMgrComponent.g_SafeArea.x, self.UILayerRoot.offsetMax.y);
-                self.UILayerRoot.offsetMin = new Vector2(self.UILayerRoot.offsetMin.x, YIUIMgrComponent.g_SafeArea.y);
+                self.UILayerRoot.OffsetMax = new Float2(-minX, self.UILayerRoot.OffsetMax.Y);
+                self.UILayerRoot.OffsetMin = new Float2(self.UILayerRoot.OffsetMin.X, minY);
             }
             else
             {
-                //TODO 单边时需要考虑手机是左还是右
-                self.UILayerRoot.offsetMax = new Vector2(0, self.UILayerRoot.offsetMax.y);
-                self.UILayerRoot.offsetMin = new Vector2(self.UILayerRoot.offsetMin.x, 0);
+                self.UILayerRoot.OffsetMax = new Float2(0f, self.UILayerRoot.OffsetMax.Y);
+                self.UILayerRoot.OffsetMin = new Float2(self.UILayerRoot.OffsetMin.X, 0f);
             }
         }
     }

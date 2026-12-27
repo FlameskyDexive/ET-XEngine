@@ -1,110 +1,49 @@
 using XEngine.Runtime;
 using XEngine.Runtime.UI;
+using XEngine.Vector;
 
 namespace YIUIFramework
 {
     /// <summary>
-    /// 图像与多边形块
+    /// 多边形 UI 射线阻挡组件（纯 C# 点在多边形内判定，无 2D 物理依赖）。
     /// </summary>
     [AddComponentMenu("YIUIFramework/Widget/阻挡UI多边形 【UIBlockPolygon】")]
-    [RequireComponent(typeof(PolygonCollider2D))]
-    public sealed class UIBlockPolygon : Graphic, ICanvasRaycastFilter
+    public sealed class UIBlockPolygon : Graphic
     {
-        public override bool raycastTarget
+        [SerializeField]
+        public Float2[] Points = System.Array.Empty<Float2>();
+
+        public UIBlockPolygon()
         {
-            get { return true; }
-            set { }
+            this.RaycastTarget = true;
         }
 
-        private PolygonCollider2D polygon = null;
-
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("StyleCop.CSharp.NamingRules",
-                                                         "SA1300:ElementMustBeginWithUpperCaseLetter",
-                                                         Justification = "Reviewed. Suppression is OK here.")]
-        public override Texture mainTexture
+        public override void GenerateMesh(UIMeshBuilder meshBuilder, in UIContext context)
         {
-            get { return null; }
+            // 不生成任何几何顶点，仅参与射线拦截。
         }
 
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("StyleCop.CSharp.NamingRules",
-                                                         "SA1300:ElementMustBeginWithUpperCaseLetter",
-                                                         Justification = "Reviewed. Suppression is OK here.")]
-        public override Material materialForRendering
+        public bool ContainsPoint(Float2 localPoint)
         {
-            get { return null; }
-        }
-
-        private PolygonCollider2D Polygon
-        {
-            get
+            Float2[] pts = this.Points;
+            if (pts == null || pts.Length < 3)
             {
-                if (this.polygon == null)
+                return true;
+            }
+
+            bool inside = false;
+            int j = pts.Length - 1;
+            for (int i = 0; i < pts.Length; j = i++)
+            {
+                bool intersects = ((pts[i].Y > localPoint.Y) != (pts[j].Y > localPoint.Y)) &&
+                    (localPoint.X < (pts[j].X - pts[i].X) * (localPoint.Y - pts[i].Y) / ((pts[j].Y - pts[i].Y) + 1e-6f) + pts[i].X);
+                if (intersects)
                 {
-                    this.polygon = this.GetComponent<PolygonCollider2D>();
-                    Physics2D.Simulate(0);
+                    inside = !inside;
                 }
-
-                return this.polygon;
             }
-        }
 
-        public bool IsRaycastLocationValid(Vector2 screenPoint, Camera eventCamera)
-        {
-            if (eventCamera != null)
-            {
-                Vector3 worldPoint;
-                if (RectTransformUtility.ScreenPointToWorldPointInRectangle(this.rectTransform,
-                                                                            screenPoint,
-                                                                            eventCamera,
-                                                                            out worldPoint))
-                {
-                    return this.Polygon.OverlapPoint(worldPoint);
-                }
-
-                return false;
-            }
-            else
-            {
-                return this.Polygon.OverlapPoint(screenPoint);
-            }
+            return inside;
         }
-
-        protected override void OnPopulateMesh(VertexHelper vh)
-        {
-            vh.Clear();
-        }
-
-        public override void SetAllDirty()
-        {
-        }
-
-        public override void SetLayoutDirty()
-        {
-        }
-
-        public override void SetVerticesDirty()
-        {
-        }
-
-        public override void SetMaterialDirty()
-        {
-        }
-
-        #if XENGINE_EDITOR
-        protected override void Reset()
-        {
-            base.Reset();
-            this.transform.localPosition = Vector3.zero;
-            float w = (this.rectTransform.sizeDelta.x * 0.5f) + 0.1f;
-            float h = (this.rectTransform.sizeDelta.y * 0.5f) + 0.1f;
-            this.Polygon.points = new Vector2[]
-                                  {
-                                      new Vector2(-w, -h),
-                                      new Vector2(w, -h),
-                                      new Vector2(w, h),
-                                      new Vector2(-w, h)
-                                  };
-        }
-        #endif
     }
 }

@@ -39,7 +39,7 @@ namespace YIUIFramework
 
             if (m_Graphic != null)
             {
-                m_Graphic.color = dataValue;
+                m_Graphic.Color = dataValue;
             }
         }
     }

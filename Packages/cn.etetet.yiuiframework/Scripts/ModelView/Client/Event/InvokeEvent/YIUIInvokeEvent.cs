@@ -1,7 +1,7 @@
-﻿using System;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
 using YIUIFramework;
-using UnityObject = UnityEngine.Object;
+using UnityObject = XEngine.Runtime.EngineObject;
 
 //文档 https://lib9kmxvq7k.feishu.cn/wiki/GQb8wtMiYibrxaklR9ic6RHUnUe
 namespace ET.Client

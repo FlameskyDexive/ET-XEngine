@@ -1,12 +1,12 @@
-﻿using System.Collections.Generic;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
+using System.Collections.Generic;
+using XEngine.Runtime;
+
 
 namespace YIUIFramework
 {
     //[CreateAssetMenu(fileName = "RedDotKeyAsset", menuName = "YIUI/RedDot/RedDotKeyAsset", order = 1)]
     [LabelText("红点枚举配置资源")]
-    public class RedDotKeyAsset : SerializedScriptableObject
+    public class RedDotKeyAsset : ScriptableObject
     {
         [OdinSerialize]
         [ReadOnly]

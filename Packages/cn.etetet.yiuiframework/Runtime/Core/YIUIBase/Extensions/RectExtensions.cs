@@ -30,35 +30,35 @@ namespace YIUIFramework
             var match = parseRegex.Match(text);
             if (!match.Success || match.Groups.Count != 5)
             {
-                rect = Rect.zero;
+                rect = new Rect();
                 return false;
             }
 
             float x;
             if (!float.TryParse(match.Groups[1].Value, out x))
             {
-                rect = Rect.zero;
+                rect = new Rect();
                 return false;
             }
 
             float y;
             if (!float.TryParse(match.Groups[2].Value, out y))
             {
-                rect = Rect.zero;
+                rect = new Rect();
                 return false;
             }
 
             float width;
             if (!float.TryParse(match.Groups[3].Value, out width))
             {
-                rect = Rect.zero;
+                rect = new Rect();
                 return false;
             }
 
             float height;
             if (!float.TryParse(match.Groups[4].Value, out height))
             {
-                rect = Rect.zero;
+                rect = new Rect();
                 return false;
             }
 

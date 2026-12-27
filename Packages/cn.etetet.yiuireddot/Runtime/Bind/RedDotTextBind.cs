@@ -1,6 +1,6 @@
-﻿using UnityEngine;
-using UnityEngine.UI;
-using Sirenix.OdinInspector;
+using XEngine.Runtime;
+using XEngine.Runtime.UI;
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {
@@ -17,7 +17,7 @@ namespace YIUIFramework
         {
             if (m_Text != null)
             {
-                m_Text.text = Count.ToString();
+                m_Text.Text = Count.ToString();
             }
         }
     }

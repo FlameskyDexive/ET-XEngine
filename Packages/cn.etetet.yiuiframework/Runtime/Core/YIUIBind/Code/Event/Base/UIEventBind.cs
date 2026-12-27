@@ -43,20 +43,20 @@ namespace YIUIFramework
         {
             if (string.IsNullOrEmpty(eventName))
             {
-                //Logger.LogErrorContext(this,$"{name} 尝试获取一个空名称的事件 请检查");
+                //Logger.LogErrorContext(this,$"{GameObject.Name} 尝试获取一个空名称的事件 请检查");
                 return null;
             }
 
             if (m_EventTable == null)
             {
-                Logger.LogErrorContext(this, $"{name} 事件表==ull 请检查");
+                Logger.LogErrorContext(this, $"{GameObject.Name} 事件表==ull 请检查");
                 return null;
             }
 
             var uiEvent = m_EventTable.FindEvent(eventName);
             if (uiEvent == null)
             {
-                Logger.LogErrorContext(this, $"{name}没找到这个事件 {eventName} 请检查配置");
+                Logger.LogErrorContext(this, $"{GameObject.Name}没找到这个事件 {eventName} 请检查配置");
             }
 
             return uiEvent;

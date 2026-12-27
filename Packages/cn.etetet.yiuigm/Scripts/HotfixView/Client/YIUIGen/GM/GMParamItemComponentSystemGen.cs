@@ -1,5 +1,5 @@
-﻿using System;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
 using YIUIFramework;
 using System.Collections.Generic;
 
@@ -27,9 +27,9 @@ namespace ET.Client
         {
             self.u_UIBase = self.GetParent<YIUIChild>();
 
-            self.u_ComInputField = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.InputField>("u_ComInputField");
-            self.u_ComToggle = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Toggle>("u_ComToggle");
-            self.u_ComDropdown = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.Dropdown>("u_ComDropdown");
+            self.u_ComInputField = self.UIBase.ComponentTable.FindComponent<XEngine.Runtime.UI.InputField>("u_ComInputField");
+            self.u_ComToggle = self.UIBase.ComponentTable.FindComponent<XEngine.Runtime.UI.Toggle>("u_ComToggle");
+            self.u_ComDropdown = self.UIBase.ComponentTable.FindComponent<XEngine.Runtime.UI.Dropdown>("u_ComDropdown");
             self.u_DataParamDesc = self.UIBase.DataTable.FindDataValue<YIUIFramework.UIDataValueString>("u_DataParamDesc");
             self.u_DataTypeValue = self.UIBase.DataTable.FindDataValue<YIUIFramework.UIDataValueInt>("u_DataTypeValue");
             self.u_EventInput = self.UIBase.EventTable.FindEvent<UIEventP1<string>>("u_EventInput");

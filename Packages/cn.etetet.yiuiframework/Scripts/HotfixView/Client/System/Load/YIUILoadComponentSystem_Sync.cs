@@ -1,5 +1,5 @@
-﻿#if !YIUIMACRO_SYNCLOAD_CLOSE
-using UnityObject = UnityEngine.Object;
+#if !YIUIMACRO_SYNCLOAD_CLOSE
+using UnityObject = XEngine.Runtime.EngineObject;
 
 namespace ET.Client
 {

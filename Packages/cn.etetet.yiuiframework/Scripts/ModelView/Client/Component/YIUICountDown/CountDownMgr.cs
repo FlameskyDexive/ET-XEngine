@@ -1,4 +1,4 @@
-﻿//------------------------------------------------------------
+//------------------------------------------------------------
 // Author: 亦亦
 // Mail: 379338943@qq.com
 // Data: 2023年2月12日
@@ -6,7 +6,7 @@
 
 using System.Collections.Generic;
 using YIUIFramework;
-using UnityEngine;
+using XEngine.Runtime;
 
 namespace ET.Client
 {
@@ -69,7 +69,7 @@ namespace ET.Client
             get
             {
                 //这是一个倒计时时间不受暂停影响的
-                return Time.realtimeSinceStartup;
+                return Time.UnscaledTotalTime;
             }
         }
     }

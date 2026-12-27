@@ -1,8 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
-using UnityEngine;
+using XEngine.Runtime;
+using XEngine.Runtime;
 using YIUIFramework;
 
 namespace ET.Client
@@ -22,7 +21,7 @@ namespace ET.Client
             set => UI3DDisplay.m_CanDrag = value;
         }
 
-        public Vector2           m_OnClickDownPos = Vector2.zero;
+        public Vector2           m_OnClickDownPos = Float2.Zero;
         public RaycastHit        m_ClickRaycastHit;
         public RaycastHit        m_DragRaycastHit;
         public EntityRef<Entity> m_OnClickedEntity; //被点击的触发实体

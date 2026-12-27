@@ -1,8 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using YIUIFramework;
-using UnityEngine;
-using UnityTime = UnityEngine.Time;
+using XEngine.Runtime;
+using UnityTime = XEngine.Runtime.Time;
 
 namespace ET.Client
 {
@@ -162,8 +162,8 @@ namespace ET.Client
             }
 
             var tipsRoot = self.UIBase.OwnerRectTransform;
-            var viewRoot = uiComponent.OwnerRectTransform.parent;
-            if (viewRoot != tipsRoot)
+            var viewRoot = uiComponent.OwnerRectTransform.Transform.Parent;
+            if (viewRoot != tipsRoot.Transform)
             {
                 uiComponent.OwnerRectTransform.SetParent(tipsRoot, false);
             }
@@ -186,7 +186,7 @@ namespace ET.Client
 
             async ETTask<EntityRef<Entity>> Create()
             {
-                return await YIUIFactory.InstantiateAsync(self.Scene(), uiType, self.YIUIRoot(), self.UIBase.OwnerRectTransform);
+                return await YIUIFactory.InstantiateAsync(self.Scene(), uiType, self.YIUIRoot(), self.UIBase.OwnerRectTransform.Transform);
             }
 
             bool CheckParent()
@@ -251,7 +251,7 @@ namespace ET.Client
                     return;
                 }
 
-                self._AllPoolLastTime[uiType] = UnityTime.time;
+                self._AllPoolLastTime[uiType] = UnityTime.TimeSinceStartup;
                 var pool = self._AllPool[uiType];
                 pool.Put(view);
 
@@ -259,8 +259,8 @@ namespace ET.Client
                 if (uiComponent != null)
                 {
                     var tipsRoot = self.UIBase.OwnerRectTransform;
-                    var viewRoot = uiComponent.OwnerRectTransform.parent;
-                    if (viewRoot != tipsRoot)
+                    var viewRoot = uiComponent.OwnerRectTransform.Transform.Parent;
+                    if (viewRoot != tipsRoot.Transform)
                     {
                         uiComponent.OwnerRectTransform.SetParent(tipsRoot, false);
                     }
@@ -290,7 +290,7 @@ namespace ET.Client
         //优化方式 将会给每个类型增加一个倒计时 如果超过一定时间没有打开 那么就回收相关的所有
         private static void CheckAllPoolTips(this TipsPanelComponent self)
         {
-            var time = UnityTime.time;
+            var time = UnityTime.TimeSinceStartup;
             foreach (var uiType in self._AllPoolLastTime.Keys)
             {
                 if (time - self._AllPoolLastTime[uiType] > self._AutoDestroyTime)

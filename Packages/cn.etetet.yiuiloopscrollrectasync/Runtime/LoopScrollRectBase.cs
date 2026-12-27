@@ -1,10 +1,10 @@
-﻿using UnityEngine.Events;
-using UnityEngine.EventSystems;
+
+using XEngine.Runtime.UI;
 using System;
 using ET;
 using YIUIFramework;
 
-namespace UnityEngine.UI
+namespace XEngine.Runtime.UI
 {
     [AddComponentMenu("")]
     [DisallowMultipleComponent]
@@ -17,15 +17,22 @@ namespace UnityEngine.UI
     /// LoopScrollRect will not do any clipping on its own. Combined with a Mask component, it can be turned into a loop scroll view.
     /// </remarks>
     public abstract class LoopScrollRectBase : UIBehaviour,
-            IInitializePotentialDragHandler,
             IBeginDragHandler,
             IEndDragHandler,
             IDragHandler,
             IScrollHandler,
-            ICanvasElement,
-            ILayoutElement,
-            ILayoutGroup
+            ILayoutElementHost,
+            ILayoutGroupHost
     {
+        public override void GenerateMesh(UIMeshBuilder builder, in UIContext context) { }
+        public virtual bool IgnoreLayout => false;
+        public virtual float MinWidth => -1f;
+        public virtual float PreferredWidth => -1f;
+        public virtual float FlexibleWidth => -1f;
+        public virtual float MinHeight => -1f;
+        public virtual float PreferredHeight => -1f;
+        public virtual float FlexibleHeight => -1f;
+        public virtual void Arrange(XEngine.Vector.Rect rect) { }
         //==========LoopScrollRect==========
         /// <summary>
         /// The scroll data source to fill items.
@@ -108,21 +115,21 @@ namespace UnityEngine.UI
                     HorizontalOrVerticalLayoutGroup layout1 = m_Content.GetComponent<HorizontalOrVerticalLayoutGroup>();
                     if (layout1 != null)
                     {
-                        m_ContentSpacing = layout1.spacing;
-                        m_ContentLeftPadding = layout1.padding.left;
-                        m_ContentRightPadding = layout1.padding.right;
-                        m_ContentTopPadding = layout1.padding.top;
-                        m_ContentBottomPadding = layout1.padding.bottom;
+                        m_ContentSpacing = layout1.Spacing;
+                        m_ContentLeftPadding = layout1.PaddingLeft;
+                        m_ContentRightPadding = layout1.PaddingRight;
+                        m_ContentTopPadding = layout1.PaddingTop;
+                        m_ContentBottomPadding = layout1.PaddingBottom;
                     }
 
                     m_GridLayout = m_Content.GetComponent<GridLayoutGroup>();
                     if (m_GridLayout != null)
                     {
-                        m_ContentSpacing = GetAbsDimension(m_GridLayout.spacing);
-                        m_ContentLeftPadding = m_GridLayout.padding.left;
-                        m_ContentRightPadding = m_GridLayout.padding.right;
-                        m_ContentTopPadding = m_GridLayout.padding.top;
-                        m_ContentBottomPadding = m_GridLayout.padding.bottom;
+                        m_ContentSpacing = GetAbsDimension(m_GridLayout.Spacing);
+                        m_ContentLeftPadding = m_GridLayout.PaddingLeft;
+                        m_ContentRightPadding = m_GridLayout.PaddingRight;
+                        m_ContentTopPadding = m_GridLayout.PaddingTop;
+                        m_ContentBottomPadding = m_GridLayout.PaddingBottom;
                     }
                 }
 
@@ -149,12 +156,12 @@ namespace UnityEngine.UI
                     GridLayoutGroup layout2 = m_Content.GetComponent<GridLayoutGroup>();
                     if (layout2 != null)
                     {
-                        if (layout2.constraint == GridLayoutGroup.Constraint.Flexible)
+                        if (layout2.GridConstraint == GridLayoutGroup.Constraint.Flexible)
                         {
                             Debug.LogWarning("[LoopScrollRect] Flexible not supported yet");
                         }
 
-                        m_ContentConstraintCount = layout2.constraintCount;
+                        m_ContentConstraintCount = layout2.ConstraintCount;
                     }
                 }
 
@@ -169,7 +176,7 @@ namespace UnityEngine.UI
         {
             get
             {
-                return Mathf.CeilToInt((float)(itemTypeStart) / contentConstraintCount);
+                return Maths.CeilToInt((float)(itemTypeStart) / contentConstraintCount);
             }
         }
 
@@ -180,7 +187,7 @@ namespace UnityEngine.UI
         {
             get
             {
-                return Mathf.CeilToInt((float)(itemTypeEnd - itemTypeStart) / contentConstraintCount);
+                return Maths.CeilToInt((float)(itemTypeEnd - itemTypeStart) / contentConstraintCount);
             }
         }
 
@@ -191,7 +198,7 @@ namespace UnityEngine.UI
         {
             get
             {
-                return Mathf.CeilToInt((float)(totalCount) / contentConstraintCount);
+                return Maths.CeilToInt((float)(totalCount) / contentConstraintCount);
             }
         }
 
@@ -208,9 +215,9 @@ namespace UnityEngine.UI
         /// </summary>
         /// <example>
         /// <code>
-        /// using UnityEngine;
+        /// using XEngine.Runtime;
         /// using System.Collections;
-        /// using UnityEngine.UI;  // Required when Using UI elements.
+        /// using XEngine.Runtime.UI;  // Required when Using UI elements.
         ///
         /// public class ExampleClass : MonoBehaviour
         /// {
@@ -295,9 +302,9 @@ namespace UnityEngine.UI
         /// </summary>
         /// <example>
         /// <code>
-        /// using UnityEngine;
+        /// using XEngine.Runtime;
         /// using System.Collections;
-        /// using UnityEngine.UI; // Required when Using UI elements.
+        /// using XEngine.Runtime.UI; // Required when Using UI elements.
         ///
         /// public class ExampleClass : MonoBehaviour
         /// {
@@ -323,9 +330,9 @@ namespace UnityEngine.UI
         /// </summary>
         /// <example>
         /// <code>
-        /// using UnityEngine;
+        /// using XEngine.Runtime;
         /// using System.Collections;
-        /// using UnityEngine.UI; // Required when Using UI elements.
+        /// using XEngine.Runtime.UI; // Required when Using UI elements.
         ///
         /// public class ExampleClass : MonoBehaviour
         /// {
@@ -352,9 +359,9 @@ namespace UnityEngine.UI
         /// </summary>
         /// <example>
         /// <code>
-        /// using UnityEngine;
+        /// using XEngine.Runtime;
         /// using System.Collections;
-        /// using UnityEngine.UI;  // Required when Using UI elements.
+        /// using XEngine.Runtime.UI;  // Required when Using UI elements.
         ///
         /// public class ExampleClass : MonoBehaviour
         /// {
@@ -389,9 +396,9 @@ namespace UnityEngine.UI
         /// </summary>
         /// <example>
         /// <code>
-        /// using UnityEngine;
+        /// using XEngine.Runtime;
         /// using System.Collections;
-        /// using UnityEngine.UI;
+        /// using XEngine.Runtime.UI;
         ///
         /// public class ExampleClass : MonoBehaviour
         /// {
@@ -430,9 +437,9 @@ namespace UnityEngine.UI
         /// </remarks>
         /// <example>
         /// <code>
-        /// using UnityEngine;
+        /// using XEngine.Runtime;
         /// using System.Collections;
-        /// using UnityEngine.UI; // Required when Using UI elements.
+        /// using XEngine.Runtime.UI; // Required when Using UI elements.
         ///
         /// public class ExampleClass : MonoBehaviour
         /// {
@@ -484,9 +491,9 @@ namespace UnityEngine.UI
         /// </summary>
         /// <example>
         /// <code>
-        /// using UnityEngine;
+        /// using XEngine.Runtime;
         /// using System.Collections;
-        /// using UnityEngine.UI;  // Required when Using UI elements.
+        /// using XEngine.Runtime.UI;  // Required when Using UI elements.
         ///
         /// public class ExampleClass : MonoBehaviour
         /// {
@@ -509,11 +516,11 @@ namespace UnityEngine.UI
             }
             set
             {
-                if (m_HorizontalScrollbar)
-                    m_HorizontalScrollbar.onValueChanged.RemoveListener(SetHorizontalNormalizedPosition);
+                if (m_HorizontalScrollbar != null)
+                    m_HorizontalScrollbar.OnValueChanged -= SetHorizontalNormalizedPosition;
                 m_HorizontalScrollbar = value;
-                if (m_HorizontalScrollbar)
-                    m_HorizontalScrollbar.onValueChanged.AddListener(SetHorizontalNormalizedPosition);
+                if (m_HorizontalScrollbar != null)
+                    m_HorizontalScrollbar.OnValueChanged += SetHorizontalNormalizedPosition;
                 SetDirtyCaching();
             }
         }
@@ -526,9 +533,9 @@ namespace UnityEngine.UI
         /// </summary>
         /// <example>
         /// <code>
-        /// using UnityEngine;
+        /// using XEngine.Runtime;
         /// using System.Collections;
-        /// using UnityEngine.UI;  // Required when Using UI elements.
+        /// using XEngine.Runtime.UI;  // Required when Using UI elements.
         ///
         /// public class ExampleClass : MonoBehaviour
         /// {
@@ -551,11 +558,11 @@ namespace UnityEngine.UI
             }
             set
             {
-                if (m_VerticalScrollbar)
-                    m_VerticalScrollbar.onValueChanged.RemoveListener(SetVerticalNormalizedPosition);
+                if (m_VerticalScrollbar != null)
+                    m_VerticalScrollbar.OnValueChanged -= SetVerticalNormalizedPosition;
                 m_VerticalScrollbar = value;
-                if (m_VerticalScrollbar)
-                    m_VerticalScrollbar.onValueChanged.AddListener(SetVerticalNormalizedPosition);
+                if (m_VerticalScrollbar != null)
+                    m_VerticalScrollbar.OnValueChanged += SetVerticalNormalizedPosition;
                 SetDirtyCaching();
             }
         }
@@ -645,8 +652,8 @@ namespace UnityEngine.UI
         /// </remarks>
         /// <example>
         /// <code>
-        /// using UnityEngine;
-        /// using UnityEngine.UI;
+        /// using XEngine.Runtime;
+        /// using XEngine.Runtime.UI;
         ///
         /// public class ExampleScript : MonoBehaviour
         /// {
@@ -655,7 +662,7 @@ namespace UnityEngine.UI
         ///     void Start()
         ///     {
         ///         scrollRect = GetComponent<ScrollRect>();
-        ///         scrollRect.onValueChanged.AddListener(ListenerMethod);
+        ///         scrollRect.OnValueChanged += ListenerMethod;
         ///     }
         ///
         ///     public void ListenerMethod(Vector2 value)
@@ -668,8 +675,8 @@ namespace UnityEngine.UI
         public ScrollRectEvent onValueChanged { get { return m_OnValueChanged; } set { m_OnValueChanged = value; } }
 
         // The offset from handle position to mouse down position
-        private Vector2 m_PointerStartLocalCursor = Vector2.zero;
-        protected Vector2 m_ContentStartPosition = Vector2.zero;
+        private Vector2 m_PointerStartLocalCursor = Float2.Zero;
+        protected Vector2 m_ContentStartPosition = Float2.Zero;
 
         private RectTransform m_ViewRect;
 
@@ -680,7 +687,7 @@ namespace UnityEngine.UI
                 if (m_ViewRect == null)
                     m_ViewRect = m_Viewport;
                 if (m_ViewRect == null)
-                    m_ViewRect = (RectTransform)transform;
+                    m_ViewRect = RectTransform;
                 return m_ViewRect;
             }
         }
@@ -701,7 +708,7 @@ namespace UnityEngine.UI
         private bool m_Dragging;
         private bool m_Scrolling;
 
-        private Vector2 m_PrevPosition = Vector2.zero;
+        private Vector2 m_PrevPosition = Float2.Zero;
         private Bounds m_PrevContentBounds;
         private Bounds m_PrevViewBounds;
 
@@ -736,18 +743,18 @@ namespace UnityEngine.UI
         }
 
         //==========LoopScrollRect==========
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         protected override void Awake()
         {
             base.Awake();
-            if (Application.isPlaying)
+            if (Application.IsPlaying)
             {
                 float value = (reverseDirection ^ (direction == LoopScrollRectDirection.Horizontal)) ? 0 : 1;
                 if (m_Content != null)
                 {
-                    Debug.Assert(GetAbsDimension(m_Content.pivot) == value, $"{this.gameObject.name} pivot 设置错误 不符合要求 LoopScroll", this);
-                    Debug.Assert(GetAbsDimension(m_Content.anchorMin) == value, $"{this.gameObject.name} anchorMin 设置错误 不符合要求 LoopScroll", this);
-                    Debug.Assert(GetAbsDimension(m_Content.anchorMax) == value, $"{this.gameObject.name} anchorMax 设置错误 不符合要求 LoopScroll", this);
+                    Debug.Assert(GetAbsDimension(m_Content.Pivot) == value, $"{this.GameObject.Name} pivot 设置错误 不符合要求 LoopScroll", this);
+                    Debug.Assert(GetAbsDimension(m_Content.AnchorMin) == value, $"{this.GameObject.Name} anchorMin 设置错误 不符合要求 LoopScroll", this);
+                    Debug.Assert(GetAbsDimension(m_Content.AnchorMax) == value, $"{this.GameObject.Name} anchorMax 设置错误 不符合要求 LoopScroll", this);
                 }
 
                 //不需要这个断言
@@ -761,14 +768,14 @@ namespace UnityEngine.UI
 
         public void ClearCells()
         {
-            if (Application.isPlaying)
+            if (Application.IsPlaying)
             {
                 itemTypeStart = 0;
                 itemTypeEnd = 0;
                 totalCount = 0;
-                for (int i = m_Content.childCount - 1; i >= 0; i--)
+                for (int i = m_Content.Transform.ChildCount - 1; i >= 0; i--)
                 {
-                    prefabSource.ReturnObject(m_Content.GetChild(i));
+                    prefabSource.ReturnObject(m_Content.Transform.GetChild(i));
                 }
             }
         }
@@ -776,18 +783,18 @@ namespace UnityEngine.UI
         public int GetFirstItem(out float offset)
         {
             if (direction == LoopScrollRectDirection.Vertical)
-                offset = m_ViewBounds.max.y - m_ContentBounds.max.y;
+                offset = m_ViewBounds.Max.Y - m_ContentBounds.Max.Y;
             else
-                offset = m_ContentBounds.min.x - m_ViewBounds.min.x;
+                offset = m_ContentBounds.Min.X - m_ViewBounds.Min.X;
             int idx = 0;
             if (itemTypeEnd > itemTypeStart)
             {
-                float size = GetSize(m_Content.GetChild(0) as RectTransform, false);
+                float size = GetSize(m_Content.Transform.GetChild(0).GameObject.RectTransform, false);
                 while (size + offset <= 0 && itemTypeStart + idx + contentConstraintCount < itemTypeEnd)
                 {
                     offset += size;
                     idx += contentConstraintCount;
-                    size = GetSize(m_Content.GetChild(idx) as RectTransform);
+                    size = GetSize(m_Content.Transform.GetChild(idx).GameObject.RectTransform);
                 }
             }
 
@@ -797,19 +804,19 @@ namespace UnityEngine.UI
         public int GetLastItem(out float offset)
         {
             if (direction == LoopScrollRectDirection.Vertical)
-                offset = m_ContentBounds.min.y - m_ViewBounds.min.y;
+                offset = m_ContentBounds.Min.Y - m_ViewBounds.Min.Y;
             else
-                offset = m_ViewBounds.max.x - m_ContentBounds.max.x;
+                offset = m_ViewBounds.Max.X - m_ContentBounds.Max.X;
             int idx = 0;
             if (itemTypeEnd > itemTypeStart)
             {
-                int totalChildCount = m_Content.childCount;
-                float size = GetSize(m_Content.GetChild(totalChildCount - idx - 1) as RectTransform, false);
+                int totalChildCount = m_Content.Transform.ChildCount;
+                float size = GetSize(m_Content.Transform.GetChild(totalChildCount - idx - 1).GameObject.RectTransform, false);
                 while (size + offset <= 0 && itemTypeStart < itemTypeEnd - idx - contentConstraintCount)
                 {
                     offset += size;
                     idx += contentConstraintCount;
-                    size = GetSize(m_Content.GetChild(totalChildCount - idx - 1) as RectTransform);
+                    size = GetSize(m_Content.Transform.GetChild(totalChildCount - idx - 1).GameObject.RectTransform);
                 }
             }
 
@@ -821,11 +828,11 @@ namespace UnityEngine.UI
         {
             if (totalCount >= 0 && (index < 0 || index >= totalCount))
             {
-                Debug.LogErrorFormat("invalid index {0}", index);
+                Debug.LogError($"invalid index {index}");
                 return;
             }
 
-            StopAllCoroutines();
+            // LoopScrollRect uses ETTask
             if (speed <= 0)
             {
                 await RefillCells(index);
@@ -839,11 +846,11 @@ namespace UnityEngine.UI
         {
             if (totalCount >= 0 && (index < 0 || index >= totalCount))
             {
-                Debug.LogErrorFormat("invalid index {0}", index);
+                Debug.LogError($"invalid index {index}");
                 return;
             }
 
-            StopAllCoroutines();
+            // LoopScrollRect uses ETTask
             if (time <= 0)
             {
                 await RefillCells(index);
@@ -871,13 +878,13 @@ namespace UnityEngine.UI
                 }
                 else
                 {
-                    float elementSize = (GetAbsDimension(m_ContentBounds.size) - contentSpacing * (CurrentLines - 1)) / CurrentLines;
+                    float elementSize = (GetAbsDimension(new Float2(m_ContentBounds.Size.X, m_ContentBounds.Size.Y)) - contentSpacing * (CurrentLines - 1)) / CurrentLines;
                     dist = elementSize * (CurrentLine - TargetLine) + contentSpacing * (CurrentLine - TargetLine - 1);
                     dist -= offset;
                 }
             }
 
-            await ScrollToCellCoroutine(index, Mathf.Abs(dist) / time);
+            await ScrollToCellCoroutine(index, Maths.Abs(dist) / time);
         }
 
         private readonly YIUIInvokeEntity_WaitFrameAsync m_WaitFrameAsync = new();
@@ -895,21 +902,21 @@ namespace UnityEngine.UI
                     float move = 0;
                     if (index < itemTypeStart)
                     {
-                        move = -Time.deltaTime * speed;
+                        move = -Time.DeltaTime * speed;
                     }
                     else if (index >= itemTypeEnd)
                     {
-                        move = Time.deltaTime * speed;
+                        move = Time.DeltaTime * speed;
                     }
                     else
                     {
-                        m_ViewBounds = new Bounds(viewRect.rect.center, viewRect.rect.size);
+                        m_ViewBounds = AABB.FromCenterAndSize(new Float3(viewRect.LocalRect.Center, 0f), new Float3(viewRect.LocalRect.Size, 0f));
                         var m_ItemBounds = GetBounds4Item(index);
                         var offset = 0.0f;
                         if (direction == LoopScrollRectDirection.Vertical)
-                            offset = reverseDirection ? (m_ViewBounds.min.y - m_ItemBounds.min.y) : (m_ViewBounds.max.y - m_ItemBounds.max.y);
+                            offset = reverseDirection ? (m_ViewBounds.Min.Y - m_ItemBounds.Min.Y) : (m_ViewBounds.Max.Y - m_ItemBounds.Max.Y);
                         else
-                            offset = reverseDirection ? (m_ItemBounds.max.x - m_ViewBounds.max.x) : (m_ItemBounds.min.x - m_ViewBounds.min.x);
+                            offset = reverseDirection ? (m_ItemBounds.Max.X - m_ViewBounds.Max.X) : (m_ItemBounds.Min.X - m_ViewBounds.Min.X);
 
                         // check if we cannot move on
                         if (totalCount >= 0)
@@ -919,8 +926,8 @@ namespace UnityEngine.UI
                                 m_ItemBounds = GetBounds4Item(totalCount - 1);
 
                                 // reach bottom
-                                if ((direction == LoopScrollRectDirection.Vertical && m_ItemBounds.min.y > m_ViewBounds.min.y) ||
-                                    (direction == LoopScrollRectDirection.Horizontal && m_ItemBounds.max.x < m_ViewBounds.max.x))
+                                if ((direction == LoopScrollRectDirection.Vertical && m_ItemBounds.Min.Y > m_ViewBounds.Min.Y) ||
+                                    (direction == LoopScrollRectDirection.Horizontal && m_ItemBounds.Max.X < m_ViewBounds.Max.X))
                                 {
                                     needMoving = false;
                                     break;
@@ -929,8 +936,8 @@ namespace UnityEngine.UI
                             else if (offset < 0 && itemTypeStart == 0 && reverseDirection)
                             {
                                 m_ItemBounds = GetBounds4Item(0);
-                                if ((direction == LoopScrollRectDirection.Vertical && m_ItemBounds.max.y < m_ViewBounds.max.y) ||
-                                    (direction == LoopScrollRectDirection.Horizontal && m_ItemBounds.min.x > m_ViewBounds.min.x))
+                                if ((direction == LoopScrollRectDirection.Vertical && m_ItemBounds.Max.Y < m_ViewBounds.Max.Y) ||
+                                    (direction == LoopScrollRectDirection.Horizontal && m_ItemBounds.Min.X > m_ViewBounds.Min.X))
                                 {
                                     needMoving = false;
                                     break;
@@ -938,20 +945,20 @@ namespace UnityEngine.UI
                             }
                         }
 
-                        float maxMove = Time.deltaTime * speed;
-                        if (Mathf.Abs(offset) < maxMove)
+                        float maxMove = Time.DeltaTime * speed;
+                        if (Maths.Abs(offset) < maxMove)
                         {
                             needMoving = false;
                             move = offset;
                         }
                         else
-                            move = Mathf.Sign(offset) * maxMove;
+                            move = Maths.Sign(offset) * maxMove;
                     }
 
                     if (move != 0)
                     {
                         Vector2 offset = GetVector(move);
-                        m_Content.anchoredPosition += offset;
+                        m_Content.AnchoredPosition += offset;
                         m_PrevPosition += offset;
                         m_ContentStartPosition += offset;
                         await UpdateBounds(true);
@@ -970,27 +977,27 @@ namespace UnityEngine.UI
         /// </summary>
         public async ETTask RefreshCells()
         {
-            if (Application.isPlaying && this.isActiveAndEnabled)
+            if (Application.IsPlaying && Enabled && GameObject != null && GameObject.EnabledInHierarchy)
             {
                 itemTypeEnd = itemTypeStart;
 
                 // recycle items if we can
-                for (int i = 0; i < m_Content.childCount; i++)
+                for (int i = 0; i < m_Content.Transform.ChildCount; i++)
                 {
                     if (itemTypeEnd < totalCount)
                     {
-                        ProvideData(m_Content.GetChild(i), itemTypeEnd);
+                        ProvideData(m_Content.Transform.GetChild(i), itemTypeEnd);
                         itemTypeEnd++;
                     }
                     else
                     {
-                        prefabSource.ReturnObject(m_Content.GetChild(i));
+                        prefabSource.ReturnObject(m_Content.Transform.GetChild(i));
                         i--;
                     }
                 }
 
                 await UpdateBounds(true);
-                UpdateScrollbars(Vector2.zero);
+                UpdateScrollbars(Float2.Zero);
             }
         }
 
@@ -999,7 +1006,7 @@ namespace UnityEngine.UI
         /// </summary>
         public async ETTask RefillCellsFromEnd(int endItem = 0, bool alignStart = false)
         {
-            if (!Application.isPlaying)
+            if (!Application.IsPlaying)
                 return;
 
             itemTypeEnd = reverseDirection ? endItem : totalCount - endItem;
@@ -1010,9 +1017,9 @@ namespace UnityEngine.UI
                 itemTypeStart = (itemTypeStart / contentConstraintCount) * contentConstraintCount;
             }
 
-            ReturnToTempPool(!reverseDirection, m_Content.childCount);
+            ReturnToTempPool(!reverseDirection, m_Content.Transform.ChildCount);
 
-            float sizeToFill = GetAbsDimension(viewRect.rect.size), sizeFilled = 0;
+            float sizeToFill = GetAbsDimension(viewRect.LocalRect.Size), sizeFilled = 0;
             bool first = true;
 
             // issue 169: fill last line
@@ -1046,24 +1053,24 @@ namespace UnityEngine.UI
                 sizeFilled += size;
             }
 
-            Vector2 pos = m_Content.anchoredPosition;
-            float dist = alignStart ? 0 : Mathf.Max(0, sizeFilled - sizeToFill);
+            Vector2 pos = m_Content.AnchoredPosition;
+            float dist = alignStart ? 0 : Maths.Max(0, sizeFilled - sizeToFill);
             if (reverseDirection)
                 dist = -dist;
             if (direction == LoopScrollRectDirection.Vertical)
-                pos.y = dist;
+                pos.Y = dist;
             else
-                pos.x = -dist;
-            m_Content.anchoredPosition = pos;
+                pos.X = -dist;
+            m_Content.AnchoredPosition = pos;
             m_ContentStartPosition = pos;
 
             ClearTempPool();
 
             // force build bounds here so scrollbar can access newest bounds
-            LayoutRebuilder.ForceRebuildLayoutImmediate(m_Content);
-            Canvas.ForceUpdateCanvases();
+            // Layout rebuilt automatically by XEngine GameCanvas
+            // Canvas updated automatically by XEngine
             UpdateBounds();
-            UpdateScrollbars(Vector2.zero);
+            UpdateScrollbars(Float2.Zero);
             StopMovement();
             UpdatePrevData();
         }
@@ -1075,7 +1082,7 @@ namespace UnityEngine.UI
         /// <param name="contentOffset">The first item's offset compared to viewBound</param>
         public async ETTask RefillCells(int startItem = 0, float contentOffset = 0)
         {
-            if (!Application.isPlaying)
+            if (!Application.IsPlaying)
                 return;
 
             itemTypeStart = reverseDirection ? totalCount - startItem : startItem;
@@ -1086,29 +1093,29 @@ namespace UnityEngine.UI
 
             itemTypeEnd = itemTypeStart;
 
-            // Don't `Canvas.ForceUpdateCanvases();` here, or it will new/delete cells to change itemTypeStart/End
-            ReturnToTempPool(reverseDirection, m_Content.childCount);
+            // Don't `// Canvas updated automatically by XEngine` here, or it will new/delete cells to change itemTypeStart/End
+            ReturnToTempPool(reverseDirection, m_Content.Transform.ChildCount);
 
-            float sizeToFill = GetAbsDimension(viewRect.rect.size) + Mathf.Abs(contentOffset);
+            float sizeToFill = GetAbsDimension(viewRect.LocalRect.Size) + Maths.Abs(contentOffset);
             if (sizeToFill <= 0)
             {
                 //Debug.Log($" sizeToFill <= 0 强制刷新一次");
-                var lastActive = viewRect.gameObject.activeSelf;
+                var lastActive = viewRect.GameObject.Enabled;
                 if (!lastActive)
                 {
-                    viewRect.gameObject.SetActive(true);
+                    viewRect.GameObject.SetActive(true);
                 }
 
-                Canvas.ForceUpdateCanvases();
-                sizeToFill = GetAbsDimension(viewRect.rect.size) + Mathf.Abs(contentOffset);
+                // Canvas updated automatically by XEngine
+                sizeToFill = GetAbsDimension(viewRect.LocalRect.Size) + Maths.Abs(contentOffset);
                 if (!lastActive)
                 {
-                    viewRect.gameObject.SetActive(false);
+                    viewRect.GameObject.SetActive(false);
                 }
 
                 if (sizeToFill <= 0)
                 {
-                    Debug.LogError($"LoopScrollRect获取刷新范围 强制刷新一次后依然 <=0 这样肯定刷新不出Item 请检查 是否设置有问题 {this.gameObject.name}", this);
+                    Debug.LogError($"LoopScrollRect获取刷新范围 强制刷新一次后依然 <=0 这样肯定刷新不出Item 请检查 是否设置有问题 {this.GameObject.Name}");
                 }
             }
 
@@ -1139,21 +1146,21 @@ namespace UnityEngine.UI
                 sizeFilled += size;
             }
 
-            Vector2 pos = m_Content.anchoredPosition;
+            Vector2 pos = m_Content.AnchoredPosition;
             if (direction == LoopScrollRectDirection.Vertical)
-                pos.y = -contentOffset;
+                pos.Y = -contentOffset;
             else
-                pos.x = contentOffset;
-            m_Content.anchoredPosition = pos;
+                pos.X = contentOffset;
+            m_Content.AnchoredPosition = pos;
             m_ContentStartPosition = pos;
 
             ClearTempPool();
 
             // force build bounds here so scrollbar can access newest bounds
-            LayoutRebuilder.ForceRebuildLayoutImmediate(m_Content);
-            Canvas.ForceUpdateCanvases();
+            // Layout rebuilt automatically by XEngine GameCanvas
+            // Canvas updated automatically by XEngine
             UpdateBounds();
-            UpdateScrollbars(Vector2.zero);
+            UpdateScrollbars(Float2.Zero);
             StopMovement();
             UpdatePrevData();
         }
@@ -1173,11 +1180,11 @@ namespace UnityEngine.UI
                 if (newItem != null)
                 {
                     newItem.SetSiblingIndex(deletedItemTypeStart);
-                    size = Mathf.Max(GetSize(newItem, includeSpacing), size);
+                    size = Maths.Max(GetSize(newItem, includeSpacing), size);
                 }
             }
 
-            threshold = Mathf.Max(threshold, size * 1.5f);
+            threshold = Maths.Max(threshold, size * 1.5f);
 
             if (size > 0)
             {
@@ -1185,7 +1192,7 @@ namespace UnityEngine.UI
                 if (!reverseDirection)
                 {
                     Vector2 offset = GetVector(size);
-                    m_Content.anchoredPosition += offset;
+                    m_Content.AnchoredPosition += offset;
                     m_PrevPosition += offset;
                     m_ContentStartPosition += offset;
                 }
@@ -1197,12 +1204,12 @@ namespace UnityEngine.UI
         protected float DeleteItemAtStart()
         {
             // special case: when moving or dragging, we cannot simply delete start when we've reached the end
-            if ((m_Dragging || m_Velocity != Vector2.zero) && totalCount >= 0 && itemTypeEnd >= totalCount - contentConstraintCount)
+            if ((m_Dragging || m_Velocity != Float2.Zero) && totalCount >= 0 && itemTypeEnd >= totalCount - contentConstraintCount)
             {
                 return 0;
             }
 
-            int availableChilds = m_Content.childCount - deletedItemTypeStart - deletedItemTypeEnd;
+            int availableChilds = m_Content.Transform.ChildCount - deletedItemTypeStart - deletedItemTypeEnd;
             Debug.Assert(availableChilds >= 0);
             if (availableChilds == 0)
             {
@@ -1212,8 +1219,8 @@ namespace UnityEngine.UI
             float size = 0;
             for (int i = 0; i < contentConstraintCount; i++)
             {
-                RectTransform oldItem = m_Content.GetChild(deletedItemTypeStart) as RectTransform;
-                size = Mathf.Max(GetSize(oldItem), size);
+                RectTransform oldItem = m_Content.Transform.GetChild(deletedItemTypeStart).GameObject.RectTransform;
+                size = Maths.Max(GetSize(oldItem), size);
                 ReturnToTempPool(true);
                 availableChilds--;
                 itemTypeStart++;
@@ -1230,7 +1237,7 @@ namespace UnityEngine.UI
                 if (!reverseDirection)
                 {
                     Vector2 offset = GetVector(size);
-                    m_Content.anchoredPosition -= offset;
+                    m_Content.AnchoredPosition -= offset;
                     m_PrevPosition -= offset;
                     m_ContentStartPosition -= offset;
                 }
@@ -1249,15 +1256,15 @@ namespace UnityEngine.UI
             float size = 0;
 
             // issue 4: fill lines to end first
-            int availableChilds = m_Content.childCount - deletedItemTypeStart - deletedItemTypeEnd;
+            int availableChilds = m_Content.Transform.ChildCount - deletedItemTypeStart - deletedItemTypeEnd;
             int count = contentConstraintCount - (availableChilds % contentConstraintCount);
             for (int i = 0; i < count; i++)
             {
                 var newItem = await GetFromTempPool(itemTypeEnd);
                 if (newItem != null)
                 {
-                    newItem.SetSiblingIndex(m_Content.childCount - deletedItemTypeEnd - 1);
-                    size = Mathf.Max(GetSize(newItem, includeSpacing), size);
+                    newItem.SetSiblingIndex(m_Content.Transform.ChildCount - deletedItemTypeEnd - 1);
+                    size = Maths.Max(GetSize(newItem, includeSpacing), size);
                     itemTypeEnd++;
                     if (totalCount >= 0 && itemTypeEnd >= totalCount)
                     {
@@ -1266,7 +1273,7 @@ namespace UnityEngine.UI
                 }
             }
 
-            threshold = Mathf.Max(threshold, size * 1.5f);
+            threshold = Maths.Max(threshold, size * 1.5f);
 
             if (size > 0)
             {
@@ -1274,7 +1281,7 @@ namespace UnityEngine.UI
                 if (reverseDirection)
                 {
                     Vector2 offset = GetVector(size);
-                    m_Content.anchoredPosition -= offset;
+                    m_Content.AnchoredPosition -= offset;
                     m_PrevPosition -= offset;
                     m_ContentStartPosition -= offset;
                 }
@@ -1285,12 +1292,12 @@ namespace UnityEngine.UI
 
         protected float DeleteItemAtEnd()
         {
-            if ((m_Dragging || m_Velocity != Vector2.zero) && totalCount >= 0 && itemTypeStart < contentConstraintCount)
+            if ((m_Dragging || m_Velocity != Float2.Zero) && totalCount >= 0 && itemTypeStart < contentConstraintCount)
             {
                 return 0;
             }
 
-            int availableChilds = m_Content.childCount - deletedItemTypeStart - deletedItemTypeEnd;
+            int availableChilds = m_Content.Transform.ChildCount - deletedItemTypeStart - deletedItemTypeEnd;
             Debug.Assert(availableChilds >= 0);
             if (availableChilds == 0)
             {
@@ -1300,8 +1307,8 @@ namespace UnityEngine.UI
             float size = 0;
             for (int i = 0; i < contentConstraintCount; i++)
             {
-                RectTransform oldItem = m_Content.GetChild(m_Content.childCount - deletedItemTypeEnd - 1) as RectTransform;
-                size = Mathf.Max(GetSize(oldItem), size);
+                RectTransform oldItem = m_Content.Transform.GetChild(m_Content.Transform.ChildCount - deletedItemTypeEnd - 1).GameObject.RectTransform;
+                size = Maths.Max(GetSize(oldItem), size);
                 ReturnToTempPool(false);
                 availableChilds--;
                 itemTypeEnd--;
@@ -1317,7 +1324,7 @@ namespace UnityEngine.UI
                 if (reverseDirection)
                 {
                     Vector2 offset = GetVector(size);
-                    m_Content.anchoredPosition += offset;
+                    m_Content.AnchoredPosition += offset;
                     m_PrevPosition += offset;
                     m_ContentStartPosition += offset;
                 }
@@ -1360,7 +1367,7 @@ namespace UnityEngine.UI
             if (executing == CanvasUpdate.PostLayout)
             {
                 UpdateBounds();
-                UpdateScrollbars(Vector2.zero);
+                UpdateScrollbars(Float2.Zero);
                 UpdatePrevData();
 
                 m_HasRebuiltLayout = true;
@@ -1377,51 +1384,50 @@ namespace UnityEngine.UI
 
         void UpdateCachedData()
         {
-            Transform transform = this.transform;
-            m_HorizontalScrollbarRect = m_HorizontalScrollbar == null ? null : m_HorizontalScrollbar.transform as RectTransform;
-            m_VerticalScrollbarRect = m_VerticalScrollbar == null ? null : m_VerticalScrollbar.transform as RectTransform;
+            Transform transform = this.Transform;
+            m_HorizontalScrollbarRect = m_HorizontalScrollbar == null ? null : m_HorizontalScrollbar.GameObject.RectTransform;
+            m_VerticalScrollbarRect = m_VerticalScrollbar == null ? null : m_VerticalScrollbar.GameObject.RectTransform;
 
             // These are true if either the elements are children, or they don't exist at all.
-            bool viewIsChild = (viewRect.parent == transform);
-            bool hScrollbarIsChild = (!m_HorizontalScrollbarRect || m_HorizontalScrollbarRect.parent == transform);
-            bool vScrollbarIsChild = (!m_VerticalScrollbarRect || m_VerticalScrollbarRect.parent == transform);
+            bool viewIsChild = (viewRect.Transform.Parent == transform);
+            bool hScrollbarIsChild = (m_HorizontalScrollbarRect == null || m_HorizontalScrollbarRect.Transform.Parent == transform);
+            bool vScrollbarIsChild = (m_VerticalScrollbarRect == null || m_VerticalScrollbarRect.Transform.Parent == transform);
             bool allAreChildren = (viewIsChild && hScrollbarIsChild && vScrollbarIsChild);
 
-            m_HSliderExpand = allAreChildren && m_HorizontalScrollbarRect &&
+            m_HSliderExpand = allAreChildren && m_HorizontalScrollbarRect != null &&
                     horizontalScrollbarVisibility == ScrollbarVisibility.AutoHideAndExpandViewport;
-            m_VSliderExpand = allAreChildren && m_VerticalScrollbarRect &&
+            m_VSliderExpand = allAreChildren && m_VerticalScrollbarRect != null &&
                     verticalScrollbarVisibility == ScrollbarVisibility.AutoHideAndExpandViewport;
-            m_HSliderHeight = (m_HorizontalScrollbarRect == null ? 0 : m_HorizontalScrollbarRect.rect.height);
-            m_VSliderWidth = (m_VerticalScrollbarRect == null ? 0 : m_VerticalScrollbarRect.rect.width);
+            m_HSliderHeight = (m_HorizontalScrollbarRect == null ? 0 : m_HorizontalScrollbarRect.LocalRect.Size.Y);
+            m_VSliderWidth = (m_VerticalScrollbarRect == null ? 0 : m_VerticalScrollbarRect.LocalRect.Size.X);
         }
 
-        protected override void OnEnable()
+        public override void OnEnable()
         {
             base.OnEnable();
 
-            if (m_HorizontalScrollbar)
-                m_HorizontalScrollbar.onValueChanged.AddListener(SetHorizontalNormalizedPosition);
-            if (m_VerticalScrollbar)
-                m_VerticalScrollbar.onValueChanged.AddListener(SetVerticalNormalizedPosition);
+            if (m_HorizontalScrollbar != null)
+                m_HorizontalScrollbar.OnValueChanged += SetHorizontalNormalizedPosition;
+            if (m_VerticalScrollbar != null)
+                m_VerticalScrollbar.OnValueChanged += SetVerticalNormalizedPosition;
 
-            CanvasUpdateRegistry.RegisterCanvasElementForLayoutRebuild(this);
+            // Layout rebuilt automatically by XEngine GameCanvas
             SetDirty();
         }
 
-        protected override void OnDisable()
+        public override void OnDisable()
         {
-            CanvasUpdateRegistry.UnRegisterCanvasElementForRebuild(this);
 
-            if (m_HorizontalScrollbar)
-                m_HorizontalScrollbar.onValueChanged.RemoveListener(SetHorizontalNormalizedPosition);
-            if (m_VerticalScrollbar)
-                m_VerticalScrollbar.onValueChanged.RemoveListener(SetVerticalNormalizedPosition);
+            if (m_HorizontalScrollbar != null)
+                m_HorizontalScrollbar.OnValueChanged -= SetHorizontalNormalizedPosition;
+            if (m_VerticalScrollbar != null)
+                m_VerticalScrollbar.OnValueChanged -= SetVerticalNormalizedPosition;
 
             m_Dragging = false;
             m_Scrolling = false;
             m_HasRebuiltLayout = false;
             m_Tracker.Clear();
-            m_Velocity = Vector2.zero;
+            m_Velocity = Float2.Zero;
             LayoutRebuilder.MarkLayoutForRebuild(rectTransform);
             base.OnDisable();
         }
@@ -1431,9 +1437,9 @@ namespace UnityEngine.UI
         /// </summary>
         /// <example>
         /// <code>
-        /// using UnityEngine;
+        /// using XEngine.Runtime;
         /// using System.Collections;
-        /// using UnityEngine.UI;  // Required when Using UI elements.
+        /// using XEngine.Runtime.UI;  // Required when Using UI elements.
         ///
         /// public class ExampleClass : MonoBehaviour
         /// {
@@ -1450,15 +1456,14 @@ namespace UnityEngine.UI
         /// }
         /// </code>
         /// </example>
-        public override bool IsActive()
+        public virtual bool IsActive()
         {
-            return base.IsActive() && m_Content != null;
+            return Enabled && GameObject != null && GameObject.EnabledInHierarchy && m_Content != null;
         }
 
         private void EnsureLayoutHasRebuilt()
         {
-            if (!m_HasRebuiltLayout && !CanvasUpdateRegistry.IsRebuildingLayout())
-                Canvas.ForceUpdateCanvases();
+            // Layout updated automatically by XEngine GameCanvas
         }
 
         /// <summary>
@@ -1466,7 +1471,7 @@ namespace UnityEngine.UI
         /// </summary>
         public virtual void StopMovement()
         {
-            m_Velocity = Vector2.zero;
+            m_Velocity = Float2.Zero;
         }
 
         public virtual void OnScroll(PointerEventData data)
@@ -1477,31 +1482,31 @@ namespace UnityEngine.UI
             EnsureLayoutHasRebuilt();
             UpdateBounds();
 
-            Vector2 delta = data.scrollDelta;
+            Vector2 delta = new Vector2(0f, data.ScrollDelta);
 
             // Down is positive for scroll events, while in UI system up is positive.
-            delta.y *= -1;
+            delta.Y *= -1;
             if (vertical && !horizontal)
             {
-                if (Mathf.Abs(delta.x) > Mathf.Abs(delta.y))
-                    delta.y = delta.x;
-                delta.x = 0;
+                if (Maths.Abs(delta.X) > Maths.Abs(delta.Y))
+                    delta.Y = delta.X;
+                delta.X = 0;
             }
 
             if (horizontal && !vertical)
             {
-                if (Mathf.Abs(delta.y) > Mathf.Abs(delta.x))
-                    delta.x = delta.y;
-                delta.y = 0;
+                if (Maths.Abs(delta.Y) > Maths.Abs(delta.X))
+                    delta.X = delta.Y;
+                delta.Y = 0;
             }
 
-            if (data.IsScrolling())
+            if ((data.ScrollDelta != 0f))
                 m_Scrolling = true;
 
-            Vector2 position = m_Content.anchoredPosition;
+            Vector2 position = m_Content.AnchoredPosition;
             position += delta * m_ScrollSensitivity;
             if (m_MovementType == MovementType.Clamped)
-                position += CalculateOffset(position - m_Content.anchoredPosition);
+                position += CalculateOffset(position - m_Content.AnchoredPosition);
 
             SetContentAnchoredPosition(position);
             UpdateBounds();
@@ -1509,10 +1514,10 @@ namespace UnityEngine.UI
 
         public virtual void OnInitializePotentialDrag(PointerEventData eventData)
         {
-            if (eventData.button != PointerEventData.InputButton.Left)
+            if (eventData.Button != MouseButton.Left)
                 return;
 
-            m_Velocity = Vector2.zero;
+            m_Velocity = Float2.Zero;
         }
 
         /// <summary>
@@ -1520,23 +1525,23 @@ namespace UnityEngine.UI
         /// </summary>
         ///<example>
         /// <code>
-        /// using UnityEngine;
+        /// using XEngine.Runtime;
         /// using System.Collections;
-        /// using UnityEngine.EventSystems; // Required when using event data
+        /// using XEngine.Runtime.UI; // Required when using event data
         ///
         /// public class ExampleClass : MonoBehaviour, IBeginDragHandler // required interface when using the OnBeginDrag method.
         /// {
         ///     //Do this when the user starts dragging the element this script is attached to..
         ///     public void OnBeginDrag(PointerEventData data)
         ///     {
-        ///         Debug.Log("They started dragging " + this.name);
+        ///         Debug.Log("They started dragging " + this.Name);
         ///     }
         /// }
         /// </code>
         /// </example>
         public virtual void OnBeginDrag(PointerEventData eventData)
         {
-            if (eventData.button != PointerEventData.InputButton.Left)
+            if (eventData.Button != MouseButton.Left)
                 return;
 
             if (!IsActive())
@@ -1544,10 +1549,10 @@ namespace UnityEngine.UI
 
             UpdateBounds();
 
-            m_PointerStartLocalCursor = Vector2.zero;
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(viewRect, eventData.position, eventData.pressEventCamera,
+            m_PointerStartLocalCursor = Float2.Zero;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(viewRect, eventData.Position, null,
                 out m_PointerStartLocalCursor);
-            m_ContentStartPosition = m_Content.anchoredPosition;
+            m_ContentStartPosition = m_Content.AnchoredPosition;
             m_Dragging = true;
         }
 
@@ -1556,23 +1561,23 @@ namespace UnityEngine.UI
         /// </summary>
         /// <example>
         /// <code>
-        /// using UnityEngine;
+        /// using XEngine.Runtime;
         /// using System.Collections;
-        /// using UnityEngine.EventSystems; // Required when using event data
+        /// using XEngine.Runtime.UI; // Required when using event data
         ///
         /// public class ExampleClass : MonoBehaviour, IEndDragHandler // required interface when using the OnEndDrag method.
         /// {
         ///     //Do this when the user stops dragging this UI Element.
         ///     public void OnEndDrag(PointerEventData data)
         ///     {
-        ///         Debug.Log("Stopped dragging " + this.name + "!");
+        ///         Debug.Log("Stopped dragging " + this.Name + "!");
         ///     }
         /// }
         /// </code>
         /// </example>
         public virtual void OnEndDrag(PointerEventData eventData)
         {
-            if (eventData.button != PointerEventData.InputButton.Left)
+            if (eventData.Button != MouseButton.Left)
                 return;
 
             m_Dragging = false;
@@ -1583,16 +1588,16 @@ namespace UnityEngine.UI
         /// </summary>
         /// <example>
         /// <code>
-        /// using UnityEngine;
+        /// using XEngine.Runtime;
         /// using System.Collections;
-        /// using UnityEngine.EventSystems; // Required when using event data
+        /// using XEngine.Runtime.UI; // Required when using event data
         ///
         /// public class ExampleClass : MonoBehaviour, IDragHandler // required interface when using the OnDrag method.
         /// {
         ///     //Do this while the user is dragging this UI Element.
         ///     public void OnDrag(PointerEventData data)
         ///     {
-        ///         Debug.Log("Currently dragging " + this.name);
+        ///         Debug.Log("Currently dragging " + this.Name);
         ///     }
         /// }
         /// </code>
@@ -1602,14 +1607,14 @@ namespace UnityEngine.UI
             if (!m_Dragging)
                 return;
 
-            if (eventData.button != PointerEventData.InputButton.Left)
+            if (eventData.Button != MouseButton.Left)
                 return;
 
             if (!IsActive())
                 return;
 
             Vector2 localCursor;
-            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(viewRect, eventData.position, eventData.pressEventCamera, out localCursor))
+            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(viewRect, eventData.Position, null, out localCursor))
                 return;
 
             UpdateBounds();
@@ -1619,14 +1624,14 @@ namespace UnityEngine.UI
             Vector2 position = m_ContentStartPosition + pointerDelta;
 
             // Offset to get content into place in the view.
-            Vector2 offset = CalculateOffset(position - m_Content.anchoredPosition);
+            Vector2 offset = CalculateOffset(position - m_Content.AnchoredPosition);
             position += offset;
             if (m_MovementType == MovementType.Elastic)
             {
-                if (offset.x != 0)
-                    position.x = position.x - RubberDelta(offset.x, m_ViewBounds.size.x);
-                if (offset.y != 0)
-                    position.y = position.y - RubberDelta(offset.y, m_ViewBounds.size.y);
+                if (offset.X != 0)
+                    position.X = position.X - RubberDelta(offset.X, m_ViewBounds.Size.X);
+                if (offset.Y != 0)
+                    position.Y = position.Y - RubberDelta(offset.Y, m_ViewBounds.Size.Y);
             }
 
             SetContentAnchoredPosition(position);
@@ -1638,33 +1643,33 @@ namespace UnityEngine.UI
         protected virtual void SetContentAnchoredPosition(Vector2 position)
         {
             if (!m_Horizontal)
-                position.x = m_Content.anchoredPosition.x;
+                position.X = m_Content.AnchoredPosition.X;
             if (!m_Vertical)
-                position.y = m_Content.anchoredPosition.y;
+                position.Y = m_Content.AnchoredPosition.Y;
 
             //==========LoopScrollRect==========
-            if ((position - m_Content.anchoredPosition).sqrMagnitude > 0.001f)
+            if (Float2.LengthSquared(position - m_Content.AnchoredPosition) > 0.001f)
             {
-                m_Content.anchoredPosition = position;
+                m_Content.AnchoredPosition = position;
                 UpdateBounds(true).Coroutine();
             }
 
             //==========LoopScrollRect==========
         }
 
-        protected virtual void LateUpdate()
+        public override void LateUpdate()
         {
-            if (!m_Content)
+            if (m_Content == null)
                 return;
 
             EnsureLayoutHasRebuilt();
             UpdateBounds();
             ;
-            float deltaTime = Time.unscaledDeltaTime;
-            Vector2 offset = CalculateOffset(Vector2.zero);
-            if (!m_Dragging && (offset != Vector2.zero || m_Velocity != Vector2.zero))
+            float deltaTime = Time.UnscaledDeltaTime;
+            Vector2 offset = CalculateOffset(Float2.Zero);
+            if (!m_Dragging && (offset != Float2.Zero || m_Velocity != Float2.Zero))
             {
-                Vector2 position = m_Content.anchoredPosition;
+                Vector2 position = m_Content.AnchoredPosition;
                 for (int axis = 0; axis < 2; axis++)
                 {
                     // Apply spring physics if movement is elastic and content has an offset from the view.
@@ -1674,9 +1679,9 @@ namespace UnityEngine.UI
                         float smoothTime = m_Elasticity;
                         if (m_Scrolling)
                             smoothTime *= 3.0f;
-                        position[axis] = Mathf.SmoothDamp(m_Content.anchoredPosition[axis], m_Content.anchoredPosition[axis] + offset[axis],
-                            ref speed, smoothTime, Mathf.Infinity, deltaTime);
-                        if (Mathf.Abs(speed) < 1)
+                        position[axis] = SmoothDampFloat(m_Content.AnchoredPosition[axis], m_Content.AnchoredPosition[axis] + offset[axis],
+                            ref speed, smoothTime, float.PositiveInfinity, deltaTime);
+                        if (Maths.Abs(speed) < 1)
                             speed = 0;
                         m_Velocity[axis] = speed;
                     }
@@ -1684,8 +1689,8 @@ namespace UnityEngine.UI
                     // Else move content according to velocity with deceleration applied.
                     else if (m_Inertia)
                     {
-                        m_Velocity[axis] *= Mathf.Pow(m_DecelerationRate, deltaTime);
-                        if (Mathf.Abs(m_Velocity[axis]) < 1)
+                        m_Velocity[axis] *= Maths.Pow(m_DecelerationRate, deltaTime);
+                        if (Maths.Abs(m_Velocity[axis]) < 1)
                             m_Velocity[axis] = 0;
                         position[axis] += m_Velocity[axis] * deltaTime;
                     }
@@ -1699,7 +1704,7 @@ namespace UnityEngine.UI
 
                 if (m_MovementType == MovementType.Clamped)
                 {
-                    offset = CalculateOffset(position - m_Content.anchoredPosition);
+                    offset = CalculateOffset(position - m_Content.AnchoredPosition);
                     position += offset;
                 }
 
@@ -1708,11 +1713,12 @@ namespace UnityEngine.UI
 
             if (m_Dragging && m_Inertia)
             {
-                Vector3 newVelocity = (m_Content.anchoredPosition - m_PrevPosition) / deltaTime;
-                m_Velocity = Vector3.Lerp(m_Velocity, newVelocity, deltaTime * 10);
+                Vector2 newVelocity = (m_Content.AnchoredPosition - m_PrevPosition) / deltaTime;
+                float lerpT = Maths.Clamp(deltaTime * 10f, 0f, 1f);
+                m_Velocity = new Float2(Maths.Lerp(m_Velocity.X, newVelocity.X, lerpT), Maths.Lerp(m_Velocity.Y, newVelocity.Y, lerpT));
             }
 
-            if (m_ViewBounds != m_PrevViewBounds || m_ContentBounds != m_PrevContentBounds || m_Content.anchoredPosition != m_PrevPosition)
+            if (m_ViewBounds != m_PrevViewBounds || m_ContentBounds != m_PrevContentBounds || m_Content.AnchoredPosition != m_PrevPosition)
             {
                 UpdateScrollbars(offset);
                 #if UNITY_2017_1_OR_NEWER
@@ -1732,9 +1738,9 @@ namespace UnityEngine.UI
         protected void UpdatePrevData()
         {
             if (m_Content == null)
-                m_PrevPosition = Vector2.zero;
+                m_PrevPosition = Float2.Zero;
             else
-                m_PrevPosition = m_Content.anchoredPosition;
+                m_PrevPosition = m_Content.AnchoredPosition;
             m_PrevViewBounds = m_ViewBounds;
             m_PrevContentBounds = m_ContentBounds;
         }
@@ -1744,14 +1750,14 @@ namespace UnityEngine.UI
         {
             if (sizeHelper != null)
             {
-                totalSize = sizeHelper.GetItemsSize(TotalLines).x + contentSpacing * (TotalLines - 1);
-                offset = m_ContentBounds.min.x - sizeHelper.GetItemsSize(StartLine).x - contentSpacing * StartLine;
+                totalSize = sizeHelper.GetItemsSize(TotalLines).X + contentSpacing * (TotalLines - 1);
+                offset = m_ContentBounds.Min.X - sizeHelper.GetItemsSize(StartLine).X - contentSpacing * StartLine;
             }
             else
             {
-                float elementSize = (m_ContentBounds.size.x - contentSpacing * (CurrentLines - 1)) / CurrentLines;
+                float elementSize = (m_ContentBounds.Size.X - contentSpacing * (CurrentLines - 1)) / CurrentLines;
                 totalSize = elementSize * TotalLines + contentSpacing * (TotalLines - 1);
-                offset = m_ContentBounds.min.x - elementSize * StartLine - contentSpacing * StartLine;
+                offset = m_ContentBounds.Min.X - elementSize * StartLine - contentSpacing * StartLine;
             }
         }
 
@@ -1759,14 +1765,14 @@ namespace UnityEngine.UI
         {
             if (sizeHelper != null)
             {
-                totalSize = sizeHelper.GetItemsSize(TotalLines).y + contentSpacing * (TotalLines - 1);
-                offset = m_ContentBounds.max.y + sizeHelper.GetItemsSize(StartLine).y + contentSpacing * StartLine;
+                totalSize = sizeHelper.GetItemsSize(TotalLines).Y + contentSpacing * (TotalLines - 1);
+                offset = m_ContentBounds.Max.Y + sizeHelper.GetItemsSize(StartLine).Y + contentSpacing * StartLine;
             }
             else
             {
-                float elementSize = (m_ContentBounds.size.y - contentSpacing * (CurrentLines - 1)) / CurrentLines;
+                float elementSize = (m_ContentBounds.Size.Y - contentSpacing * (CurrentLines - 1)) / CurrentLines;
                 totalSize = elementSize * TotalLines + contentSpacing * (TotalLines - 1);
-                offset = m_ContentBounds.max.y + elementSize * StartLine + contentSpacing * StartLine;
+                offset = m_ContentBounds.Max.Y + elementSize * StartLine + contentSpacing * StartLine;
             }
         }
 
@@ -1774,38 +1780,38 @@ namespace UnityEngine.UI
 
         private void UpdateScrollbars(Vector2 offset)
         {
-            if (m_HorizontalScrollbar)
+            if (m_HorizontalScrollbar != null)
             {
                 //==========LoopScrollRect==========
-                if (m_ContentBounds.size.x > 0 && totalCount > 0)
+                if (m_ContentBounds.Size.X > 0 && totalCount > 0)
                 {
                     float totalSize, _;
                     GetHorizonalOffsetAndSize(out totalSize, out _);
-                    m_HorizontalScrollbar.size = Mathf.Clamp01((m_ViewBounds.size.x - Mathf.Abs(offset.x)) / totalSize);
+                    m_HorizontalScrollbar.Size = Maths.Clamp((m_ViewBounds.Size.X - Maths.Abs(offset.X)) / totalSize, 0f, 1f);
                 }
 
                 //==========LoopScrollRect==========
                 else
-                    m_HorizontalScrollbar.size = 1;
+                    m_HorizontalScrollbar.Size = 1;
 
-                m_HorizontalScrollbar.value = horizontalNormalizedPosition;
+                m_HorizontalScrollbar.Value = horizontalNormalizedPosition;
             }
 
-            if (m_VerticalScrollbar)
+            if (m_VerticalScrollbar != null)
             {
                 //==========LoopScrollRect==========
-                if (m_ContentBounds.size.y > 0 && totalCount > 0)
+                if (m_ContentBounds.Size.Y > 0 && totalCount > 0)
                 {
                     float totalSize, _;
                     GetVerticalOffsetAndSize(out totalSize, out _);
-                    m_VerticalScrollbar.size = Mathf.Clamp01((m_ViewBounds.size.y - Mathf.Abs(offset.y)) / totalSize);
+                    m_VerticalScrollbar.Size = Maths.Clamp((m_ViewBounds.Size.Y - Maths.Abs(offset.Y)) / totalSize, 0f, 1f);
                 }
 
                 //==========LoopScrollRect==========
                 else
-                    m_VerticalScrollbar.size = 1;
+                    m_VerticalScrollbar.Size = 1;
 
-                m_VerticalScrollbar.value = verticalNormalizedPosition;
+                m_VerticalScrollbar.Value = verticalNormalizedPosition;
             }
         }
 
@@ -1814,9 +1820,9 @@ namespace UnityEngine.UI
         /// </summary>
         /// <example>
         /// <code>
-        /// using UnityEngine;
+        /// using XEngine.Runtime;
         /// using System.Collections;
-        /// using UnityEngine.UI;  // Required when Using UI elements.
+        /// using XEngine.Runtime.UI;  // Required when Using UI elements.
         ///
         /// public class ExampleClass : MonoBehaviour
         /// {
@@ -1839,8 +1845,8 @@ namespace UnityEngine.UI
             }
             set
             {
-                SetNormalizedPosition(value.x, 0);
-                SetNormalizedPosition(value.y, 1);
+                SetNormalizedPosition(value.X, 0);
+                SetNormalizedPosition(value.Y, 1);
             }
         }
 
@@ -1849,9 +1855,9 @@ namespace UnityEngine.UI
         /// </summary>
         /// <example>
         /// <code>
-        /// using UnityEngine;
+        /// using XEngine.Runtime;
         /// using System.Collections;
-        /// using UnityEngine.UI;  // Required when Using UI elements.
+        /// using XEngine.Runtime.UI;  // Required when Using UI elements.
         ///
         /// public class ExampleClass : MonoBehaviour
         /// {
@@ -1878,9 +1884,9 @@ namespace UnityEngine.UI
                     float totalSize, offset;
                     GetHorizonalOffsetAndSize(out totalSize, out offset);
 
-                    if (totalSize <= m_ViewBounds.size.x)
-                        return (m_ViewBounds.min.x > offset) ? 1 : 0;
-                    return (m_ViewBounds.min.x - offset) / (totalSize - m_ViewBounds.size.x);
+                    if (totalSize <= m_ViewBounds.Size.X)
+                        return (m_ViewBounds.Min.X > offset) ? 1 : 0;
+                    return (m_ViewBounds.Min.X - offset) / (totalSize - m_ViewBounds.Size.X);
                 }
                 else
                     return 0.5f;
@@ -1898,9 +1904,9 @@ namespace UnityEngine.UI
         /// </summary>
         /// <example>
         /// <code>
-        /// using UnityEngine;
+        /// using XEngine.Runtime;
         /// using System.Collections;
-        /// using UnityEngine.UI;  // Required when Using UI elements.
+        /// using XEngine.Runtime.UI;  // Required when Using UI elements.
         ///
         /// public class ExampleClass : MonoBehaviour
         /// {
@@ -1928,9 +1934,9 @@ namespace UnityEngine.UI
                     float totalSize, offset;
                     GetVerticalOffsetAndSize(out totalSize, out offset);
 
-                    if (totalSize <= m_ViewBounds.size.y)
-                        return (offset > m_ViewBounds.max.y) ? 1 : 0;
-                    return (offset - m_ViewBounds.max.y) / (totalSize - m_ViewBounds.size.y);
+                    if (totalSize <= m_ViewBounds.Size.Y)
+                        return (offset > m_ViewBounds.Max.Y) ? 1 : 0;
+                    return (offset - m_ViewBounds.Max.Y) / (totalSize - m_ViewBounds.Size.Y);
                 }
                 else
                     return 0.5f;
@@ -1964,44 +1970,66 @@ namespace UnityEngine.UI
 
             //==========LoopScrollRect==========
             float totalSize, offset;
-            float newAnchoredPosition = m_Content.anchoredPosition[axis];
+            float newAnchoredPosition = m_Content.AnchoredPosition[axis];
             if (axis == 0)
             {
                 GetHorizonalOffsetAndSize(out totalSize, out offset);
 
-                if (totalSize >= m_ViewBounds.size.x)
+                if (totalSize >= m_ViewBounds.Size.X)
                 {
-                    newAnchoredPosition += m_ViewBounds.min.x - value * (totalSize - m_ViewBounds.size.x) - offset;
+                    newAnchoredPosition += m_ViewBounds.Min.X - value * (totalSize - m_ViewBounds.Size.X) - offset;
                 }
             }
             else
             {
                 GetVerticalOffsetAndSize(out totalSize, out offset);
 
-                if (totalSize >= m_ViewBounds.size.y)
+                if (totalSize >= m_ViewBounds.Size.Y)
                 {
-                    newAnchoredPosition -= offset - value * (totalSize - m_ViewBounds.size.y) - m_ViewBounds.max.y;
+                    newAnchoredPosition -= offset - value * (totalSize - m_ViewBounds.Size.Y) - m_ViewBounds.Max.Y;
                 }
             }
 
             //==========LoopScrollRect==========
 
-            Vector3 anchoredPosition = m_Content.anchoredPosition;
-            if (Mathf.Abs(anchoredPosition[axis] - newAnchoredPosition) > 0.01f)
+            Vector2 anchoredPosition = m_Content.AnchoredPosition;
+            if (Maths.Abs(anchoredPosition[axis] - newAnchoredPosition) > 0.01f)
             {
                 anchoredPosition[axis] = newAnchoredPosition;
-                m_Content.anchoredPosition = anchoredPosition;
+                m_Content.AnchoredPosition = anchoredPosition;
                 m_Velocity[axis] = 0;
                 UpdateBounds(true).Coroutine(); //==========LoopScrollRect==========
             }
         }
 
-        private static float RubberDelta(float overStretching, float viewSize)
+        private static float SmoothDampFloat(float current, float target, ref float currentVelocity, float smoothTime, float maxSpeed, float deltaTime)
         {
-            return (1 - (1 / ((Mathf.Abs(overStretching) * 0.55f / viewSize) + 1))) * viewSize * Mathf.Sign(overStretching);
+            smoothTime = Maths.Max(0.0001f, smoothTime);
+            float omega = 2f / smoothTime;
+            float x = omega * deltaTime;
+            float exp = 1f / (1f + x + 0.48f * x * x + 0.235f * x * x * x);
+            float change = current - target;
+            float originalTo = target;
+            float maxChange = maxSpeed * smoothTime;
+            change = Maths.Clamp(change, -maxChange, maxChange);
+            target = current - change;
+            float temp = (currentVelocity + omega * change) * deltaTime;
+            currentVelocity = (currentVelocity - omega * temp) * exp;
+            float output = target + (change + temp) * exp;
+            if ((originalTo - current > 0f) == (output > originalTo))
+            {
+                output = originalTo;
+                currentVelocity = (output - originalTo) / Maths.Max(deltaTime, 0.0001f);
+            }
+            return output;
         }
 
-        protected override void OnRectTransformDimensionsChange()
+        private static float RubberDelta(float overStretching, float viewSize)
+        {
+            return (1 - (1 / ((Maths.Abs(overStretching) * 0.55f / viewSize) + 1))) * viewSize * Maths.Sign(overStretching);
+        }
+
+        protected virtual void OnRectTransformDimensionsChange()
         {
             SetDirty();
         }
@@ -2010,8 +2038,8 @@ namespace UnityEngine.UI
         {
             get
             {
-                if (Application.isPlaying)
-                    return m_ContentBounds.size.x > m_ViewBounds.size.x + 0.01f;
+                if (Application.IsPlaying)
+                    return m_ContentBounds.Size.X > m_ViewBounds.Size.X + 0.01f;
                 return true;
             }
         }
@@ -2020,8 +2048,8 @@ namespace UnityEngine.UI
         {
             get
             {
-                if (Application.isPlaying)
-                    return m_ContentBounds.size.y > m_ViewBounds.size.y + 0.01f;
+                if (Application.IsPlaying)
+                    return m_ContentBounds.Size.Y > m_ViewBounds.Size.Y + 0.01f;
                 return true;
             }
         }
@@ -2083,50 +2111,50 @@ namespace UnityEngine.UI
                     DrivenTransformProperties.AnchoredPosition);
 
                 // Make view full size to see if content fits.
-                viewRect.anchorMin = Vector2.zero;
-                viewRect.anchorMax = Vector2.one;
-                viewRect.sizeDelta = Vector2.zero;
-                viewRect.anchoredPosition = Vector2.zero;
+                viewRect.AnchorMin = Float2.Zero;
+                viewRect.AnchorMax = Float2.One;
+                viewRect.SizeDelta = Float2.Zero;
+                viewRect.AnchoredPosition = Float2.Zero;
 
                 // Recalculate content layout with this size to see if it fits when there are no scrollbars.
-                LayoutRebuilder.ForceRebuildLayoutImmediate(m_Content);
-                m_ViewBounds = new Bounds(viewRect.rect.center, viewRect.rect.size);
+                // Layout rebuilt automatically by XEngine GameCanvas
+                m_ViewBounds = AABB.FromCenterAndSize(new Float3(viewRect.LocalRect.Center, 0f), new Float3(viewRect.LocalRect.Size, 0f));
                 m_ContentBounds = GetBounds();
             }
 
             // If it doesn't fit vertically, enable vertical scrollbar and shrink view horizontally to make room for it.
             if (m_VSliderExpand && vScrollingNeeded)
             {
-                viewRect.sizeDelta = new Vector2(-(m_VSliderWidth + m_VerticalScrollbarSpacing), viewRect.sizeDelta.y);
+                viewRect.SizeDelta = new Vector2(-(m_VSliderWidth + m_VerticalScrollbarSpacing), viewRect.SizeDelta.Y);
 
                 // Recalculate content layout with this size to see if it fits vertically
                 // when there is a vertical scrollbar (which may reflowed the content to make it taller).
-                LayoutRebuilder.ForceRebuildLayoutImmediate(m_Content);
-                m_ViewBounds = new Bounds(viewRect.rect.center, viewRect.rect.size);
+                // Layout rebuilt automatically by XEngine GameCanvas
+                m_ViewBounds = AABB.FromCenterAndSize(new Float3(viewRect.LocalRect.Center, 0f), new Float3(viewRect.LocalRect.Size, 0f));
                 m_ContentBounds = GetBounds();
             }
 
             // If it doesn't fit horizontally, enable horizontal scrollbar and shrink view vertically to make room for it.
             if (m_HSliderExpand && hScrollingNeeded)
             {
-                viewRect.sizeDelta = new Vector2(viewRect.sizeDelta.x, -(m_HSliderHeight + m_HorizontalScrollbarSpacing));
-                m_ViewBounds = new Bounds(viewRect.rect.center, viewRect.rect.size);
+                viewRect.SizeDelta = new Vector2(viewRect.SizeDelta.X, -(m_HSliderHeight + m_HorizontalScrollbarSpacing));
+                m_ViewBounds = AABB.FromCenterAndSize(new Float3(viewRect.LocalRect.Center, 0f), new Float3(viewRect.LocalRect.Size, 0f));
                 m_ContentBounds = GetBounds();
             }
 
             // If the vertical slider didn't kick in the first time, and the horizontal one did,
             // we need to check again if the vertical slider now needs to kick in.
             // If it doesn't fit vertically, enable vertical scrollbar and shrink view horizontally to make room for it.
-            if (m_VSliderExpand && vScrollingNeeded && viewRect.sizeDelta.x == 0 && viewRect.sizeDelta.y < 0)
+            if (m_VSliderExpand && vScrollingNeeded && viewRect.SizeDelta.X == 0 && viewRect.SizeDelta.Y < 0)
             {
-                viewRect.sizeDelta = new Vector2(-(m_VSliderWidth + m_VerticalScrollbarSpacing), viewRect.sizeDelta.y);
+                viewRect.SizeDelta = new Vector2(-(m_VSliderWidth + m_VerticalScrollbarSpacing), viewRect.SizeDelta.Y);
             }
         }
 
         public virtual void SetLayoutVertical()
         {
             UpdateScrollbarLayout();
-            m_ViewBounds = new Bounds(viewRect.rect.center, viewRect.rect.size);
+            m_ViewBounds = AABB.FromCenterAndSize(new Float3(viewRect.LocalRect.Center, 0f), new Float3(viewRect.LocalRect.Size, 0f));
             m_ContentBounds = GetBounds();
         }
 
@@ -2141,55 +2169,55 @@ namespace UnityEngine.UI
                                                          ScrollbarVisibility scrollbarVisibility,
                                                          Scrollbar scrollbar)
         {
-            if (scrollbar)
+            if (scrollbar != null)
             {
                 if (scrollbarVisibility == ScrollbarVisibility.Permanent)
                 {
-                    if (scrollbar.gameObject.activeSelf != xAxisEnabled)
-                        scrollbar.gameObject.SetActive(xAxisEnabled);
+                    if (scrollbar.GameObject.Enabled != xAxisEnabled)
+                        scrollbar.GameObject.SetActive(xAxisEnabled);
                 }
                 else
                 {
-                    if (scrollbar.gameObject.activeSelf != xScrollingNeeded)
-                        scrollbar.gameObject.SetActive(xScrollingNeeded);
+                    if (scrollbar.GameObject.Enabled != xScrollingNeeded)
+                        scrollbar.GameObject.SetActive(xScrollingNeeded);
                 }
             }
         }
 
         void UpdateScrollbarLayout()
         {
-            if (m_VSliderExpand && m_HorizontalScrollbar)
+            if (m_VSliderExpand && m_HorizontalScrollbar != null)
             {
                 m_Tracker.Add(this, m_HorizontalScrollbarRect,
                     DrivenTransformProperties.AnchorMinX |
                     DrivenTransformProperties.AnchorMaxX |
                     DrivenTransformProperties.SizeDeltaX |
                     DrivenTransformProperties.AnchoredPositionX);
-                m_HorizontalScrollbarRect.anchorMin = new Vector2(0, m_HorizontalScrollbarRect.anchorMin.y);
-                m_HorizontalScrollbarRect.anchorMax = new Vector2(1, m_HorizontalScrollbarRect.anchorMax.y);
-                m_HorizontalScrollbarRect.anchoredPosition = new Vector2(0, m_HorizontalScrollbarRect.anchoredPosition.y);
+                m_HorizontalScrollbarRect.AnchorMin = new Vector2(0, m_HorizontalScrollbarRect.AnchorMin.Y);
+                m_HorizontalScrollbarRect.AnchorMax = new Vector2(1, m_HorizontalScrollbarRect.AnchorMax.Y);
+                m_HorizontalScrollbarRect.AnchoredPosition = new Vector2(0, m_HorizontalScrollbarRect.AnchoredPosition.Y);
                 if (vScrollingNeeded)
-                    m_HorizontalScrollbarRect.sizeDelta
-                            = new Vector2(-(m_VSliderWidth + m_VerticalScrollbarSpacing), m_HorizontalScrollbarRect.sizeDelta.y);
+                    m_HorizontalScrollbarRect.SizeDelta
+                            = new Vector2(-(m_VSliderWidth + m_VerticalScrollbarSpacing), m_HorizontalScrollbarRect.SizeDelta.Y);
                 else
-                    m_HorizontalScrollbarRect.sizeDelta = new Vector2(0, m_HorizontalScrollbarRect.sizeDelta.y);
+                    m_HorizontalScrollbarRect.SizeDelta = new Vector2(0, m_HorizontalScrollbarRect.SizeDelta.Y);
             }
 
-            if (m_HSliderExpand && m_VerticalScrollbar)
+            if (m_HSliderExpand && m_VerticalScrollbar != null)
             {
                 m_Tracker.Add(this, m_VerticalScrollbarRect,
                     DrivenTransformProperties.AnchorMinY |
                     DrivenTransformProperties.AnchorMaxY |
                     DrivenTransformProperties.SizeDeltaY |
                     DrivenTransformProperties.AnchoredPositionY);
-                m_VerticalScrollbarRect.anchorMin = new Vector2(m_VerticalScrollbarRect.anchorMin.x, 0);
-                m_VerticalScrollbarRect.anchorMax = new Vector2(m_VerticalScrollbarRect.anchorMax.x, 1);
-                m_VerticalScrollbarRect.anchoredPosition = new Vector2(m_VerticalScrollbarRect.anchoredPosition.x, 0);
+                m_VerticalScrollbarRect.AnchorMin = new Vector2(m_VerticalScrollbarRect.AnchorMin.X, 0);
+                m_VerticalScrollbarRect.AnchorMax = new Vector2(m_VerticalScrollbarRect.AnchorMax.X, 1);
+                m_VerticalScrollbarRect.AnchoredPosition = new Vector2(m_VerticalScrollbarRect.AnchoredPosition.X, 0);
                 if (hScrollingNeeded)
-                    m_VerticalScrollbarRect.sizeDelta
-                            = new Vector2(m_VerticalScrollbarRect.sizeDelta.x, -(m_HSliderHeight + m_HorizontalScrollbarSpacing));
+                    m_VerticalScrollbarRect.SizeDelta
+                            = new Vector2(m_VerticalScrollbarRect.SizeDelta.X, -(m_HSliderHeight + m_HorizontalScrollbarSpacing));
                 else
-                    m_VerticalScrollbarRect.sizeDelta = new Vector2(m_VerticalScrollbarRect.sizeDelta.x, 0);
+                    m_VerticalScrollbarRect.SizeDelta = new Vector2(m_VerticalScrollbarRect.SizeDelta.X, 0);
             }
         }
 
@@ -2202,12 +2230,12 @@ namespace UnityEngine.UI
 
             using var _ = await ET.EventSystem.Instance.YIUIInvokeEntityAsyncSafety<YIUIInvokeEntity_CoroutineLock, ETTask<Entity>>(YIUISingletonHelper.YIUIMgr, new YIUIInvokeEntity_CoroutineLock { Lock = this.GetHashCode() });
 
-            m_ViewBounds = new Bounds(viewRect.rect.center, viewRect.rect.size);
+            m_ViewBounds = AABB.FromCenterAndSize(new Float3(viewRect.LocalRect.Center, 0f), new Float3(viewRect.LocalRect.Size, 0f));
             m_ContentBounds = GetBounds();
 
             // ============LoopScrollRect============
             // Don't do this in Rebuild. Make use of ContentBounds before Adjust here.
-            if (Application.isPlaying && updateItems)
+            if (Application.IsPlaying && updateItems)
             {
                 var (result, viewBounds, contentBounds) = await UpdateItems(m_ViewBounds, m_ContentBounds);
                 m_ViewBounds = viewBounds;
@@ -2221,12 +2249,10 @@ namespace UnityEngine.UI
 
             // ============LoopScrollRect============
 
-            Vector3 contentSize = m_ContentBounds.size;
-            Vector3 contentPos = m_ContentBounds.center;
-            var contentPivot = m_Content.pivot;
+            Vector3 contentSize = m_ContentBounds.Size; Vector3 contentPos = m_ContentBounds.Center;
+            var contentPivot = m_Content.Pivot;
             AdjustBounds(ref m_ViewBounds, ref contentPivot, ref contentSize, ref contentPos);
-            m_ContentBounds.size = contentSize;
-            m_ContentBounds.center = contentPos;
+            m_ContentBounds = AABB.FromCenterAndSize(contentPos, contentSize);
 
             if (movementType == MovementType.Clamped)
             {
@@ -2234,32 +2260,32 @@ namespace UnityEngine.UI
                 // top (left side) is never lower (to the right) than the view bounds top (left side).
                 // All this can happen if content has shrunk.
                 // This works because content size is at least as big as view size (because of the call to InternalUpdateBounds above).
-                Vector2 delta = Vector2.zero;
-                if (m_ViewBounds.max.x > m_ContentBounds.max.x)
+                Vector2 delta = Float2.Zero;
+                if (m_ViewBounds.Max.X > m_ContentBounds.Max.X)
                 {
-                    delta.x = Math.Min(m_ViewBounds.min.x - m_ContentBounds.min.x, m_ViewBounds.max.x - m_ContentBounds.max.x);
+                    delta.X = Math.Min(m_ViewBounds.Min.X - m_ContentBounds.Min.X, m_ViewBounds.Max.X - m_ContentBounds.Max.X);
                 }
-                else if (m_ViewBounds.min.x < m_ContentBounds.min.x)
+                else if (m_ViewBounds.Min.X < m_ContentBounds.Min.X)
                 {
-                    delta.x = Math.Max(m_ViewBounds.min.x - m_ContentBounds.min.x, m_ViewBounds.max.x - m_ContentBounds.max.x);
-                }
-
-                if (m_ViewBounds.min.y < m_ContentBounds.min.y)
-                {
-                    delta.y = Math.Max(m_ViewBounds.min.y - m_ContentBounds.min.y, m_ViewBounds.max.y - m_ContentBounds.max.y);
-                }
-                else if (m_ViewBounds.max.y > m_ContentBounds.max.y)
-                {
-                    delta.y = Math.Min(m_ViewBounds.min.y - m_ContentBounds.min.y, m_ViewBounds.max.y - m_ContentBounds.max.y);
+                    delta.X = Math.Max(m_ViewBounds.Min.X - m_ContentBounds.Min.X, m_ViewBounds.Max.X - m_ContentBounds.Max.X);
                 }
 
-                if (delta.sqrMagnitude > float.Epsilon)
+                if (m_ViewBounds.Min.Y < m_ContentBounds.Min.Y)
                 {
-                    contentPos = m_Content.anchoredPosition + delta;
+                    delta.Y = Math.Max(m_ViewBounds.Min.Y - m_ContentBounds.Min.Y, m_ViewBounds.Max.Y - m_ContentBounds.Max.Y);
+                }
+                else if (m_ViewBounds.Max.Y > m_ContentBounds.Max.Y)
+                {
+                    delta.Y = Math.Min(m_ViewBounds.Min.Y - m_ContentBounds.Min.Y, m_ViewBounds.Max.Y - m_ContentBounds.Max.Y);
+                }
+
+                if (Float2.LengthSquared(delta) > float.Epsilon)
+                {
+                    var cp2 = m_Content.AnchoredPosition + delta; contentPos = new Vector3(cp2, 0f);
                     if (!m_Horizontal)
-                        contentPos.x = m_Content.anchoredPosition.x;
+                        contentPos.X = m_Content.AnchoredPosition.X;
                     if (!m_Vertical)
-                        contentPos.y = m_Content.anchoredPosition.y;
+                        contentPos.Y = m_Content.AnchoredPosition.Y;
                     AdjustBounds(ref m_ViewBounds, ref contentPivot, ref contentSize, ref contentPos);
                 }
             }
@@ -2267,7 +2293,7 @@ namespace UnityEngine.UI
 
         private void UpdateBounds() //==========LoopScrollRect==========
         {
-            m_ViewBounds = new Bounds(viewRect.rect.center, viewRect.rect.size);
+            m_ViewBounds = AABB.FromCenterAndSize(new Float3(viewRect.LocalRect.Center, 0f), new Float3(viewRect.LocalRect.Size, 0f));
             m_ContentBounds = GetBounds();
 
             if (m_Content == null)
@@ -2278,12 +2304,10 @@ namespace UnityEngine.UI
 
             // ============LoopScrollRect============
 
-            Vector3 contentSize = m_ContentBounds.size;
-            Vector3 contentPos = m_ContentBounds.center;
-            var contentPivot = m_Content.pivot;
+            Vector3 contentSize = m_ContentBounds.Size; Vector3 contentPos = m_ContentBounds.Center;
+            var contentPivot = m_Content.Pivot;
             AdjustBounds(ref m_ViewBounds, ref contentPivot, ref contentSize, ref contentPos);
-            m_ContentBounds.size = contentSize;
-            m_ContentBounds.center = contentPos;
+            m_ContentBounds = AABB.FromCenterAndSize(contentPos, contentSize);
 
             if (movementType == MovementType.Clamped)
             {
@@ -2291,32 +2315,32 @@ namespace UnityEngine.UI
                 // top (left side) is never lower (to the right) than the view bounds top (left side).
                 // All this can happen if content has shrunk.
                 // This works because content size is at least as big as view size (because of the call to InternalUpdateBounds above).
-                Vector2 delta = Vector2.zero;
-                if (m_ViewBounds.max.x > m_ContentBounds.max.x)
+                Vector2 delta = Float2.Zero;
+                if (m_ViewBounds.Max.X > m_ContentBounds.Max.X)
                 {
-                    delta.x = Math.Min(m_ViewBounds.min.x - m_ContentBounds.min.x, m_ViewBounds.max.x - m_ContentBounds.max.x);
+                    delta.X = Math.Min(m_ViewBounds.Min.X - m_ContentBounds.Min.X, m_ViewBounds.Max.X - m_ContentBounds.Max.X);
                 }
-                else if (m_ViewBounds.min.x < m_ContentBounds.min.x)
+                else if (m_ViewBounds.Min.X < m_ContentBounds.Min.X)
                 {
-                    delta.x = Math.Max(m_ViewBounds.min.x - m_ContentBounds.min.x, m_ViewBounds.max.x - m_ContentBounds.max.x);
-                }
-
-                if (m_ViewBounds.min.y < m_ContentBounds.min.y)
-                {
-                    delta.y = Math.Max(m_ViewBounds.min.y - m_ContentBounds.min.y, m_ViewBounds.max.y - m_ContentBounds.max.y);
-                }
-                else if (m_ViewBounds.max.y > m_ContentBounds.max.y)
-                {
-                    delta.y = Math.Min(m_ViewBounds.min.y - m_ContentBounds.min.y, m_ViewBounds.max.y - m_ContentBounds.max.y);
+                    delta.X = Math.Max(m_ViewBounds.Min.X - m_ContentBounds.Min.X, m_ViewBounds.Max.X - m_ContentBounds.Max.X);
                 }
 
-                if (delta.sqrMagnitude > float.Epsilon)
+                if (m_ViewBounds.Min.Y < m_ContentBounds.Min.Y)
                 {
-                    contentPos = m_Content.anchoredPosition + delta;
+                    delta.Y = Math.Max(m_ViewBounds.Min.Y - m_ContentBounds.Min.Y, m_ViewBounds.Max.Y - m_ContentBounds.Max.Y);
+                }
+                else if (m_ViewBounds.Max.Y > m_ContentBounds.Max.Y)
+                {
+                    delta.Y = Math.Min(m_ViewBounds.Min.Y - m_ContentBounds.Min.Y, m_ViewBounds.Max.Y - m_ContentBounds.Max.Y);
+                }
+
+                if (Float2.LengthSquared(delta) > float.Epsilon)
+                {
+                    var cp2 = m_Content.AnchoredPosition + delta; contentPos = new Vector3(cp2, 0f);
                     if (!m_Horizontal)
-                        contentPos.x = m_Content.anchoredPosition.x;
+                        contentPos.X = m_Content.AnchoredPosition.X;
                     if (!m_Vertical)
-                        contentPos.y = m_Content.anchoredPosition.y;
+                        contentPos.Y = m_Content.AnchoredPosition.Y;
                     AdjustBounds(ref m_ViewBounds, ref contentPivot, ref contentSize, ref contentPos);
                 }
             }
@@ -2331,17 +2355,17 @@ namespace UnityEngine.UI
             // We use the pivot of the content rect to decide in which directions the content bounds should be expanded.
             // E.g. if pivot is at top, bounds are expanded downwards.
             // This also works nicely when ContentSizeFitter is used on the content.
-            Vector3 excess = viewBounds.size - contentSize;
-            if (excess.x > 0)
+            Vector3 excess = viewBounds.Size - contentSize;
+            if (excess.X > 0)
             {
-                contentPos.x -= excess.x * (contentPivot.x - 0.5f);
-                contentSize.x = viewBounds.size.x;
+                contentPos.X -= excess.X * (contentPivot.X - 0.5f);
+                contentSize.X = viewBounds.Size.X;
             }
 
-            if (excess.y > 0)
+            if (excess.Y > 0)
             {
-                contentPos.y -= excess.y * (contentPivot.y - 0.5f);
-                contentSize.y = viewBounds.size.y;
+                contentPos.Y -= excess.Y * (contentPivot.Y - 0.5f);
+                contentSize.Y = viewBounds.Size.Y;
             }
         }
 
@@ -2352,7 +2376,7 @@ namespace UnityEngine.UI
             if (m_Content == null)
                 return new Bounds();
             m_Content.GetWorldCorners(m_Corners);
-            var viewWorldToLocalMatrix = viewRect.worldToLocalMatrix;
+            Matrix4x4 viewWorldToLocalMatrix = viewRect.Transform.WorldToLocalMatrix;
             return InternalGetBounds(m_Corners, ref viewWorldToLocalMatrix);
         }
 
@@ -2364,11 +2388,11 @@ namespace UnityEngine.UI
             for (int j = 0; j < 4; j++)
             {
                 Vector3 v = viewWorldToLocalMatrix.MultiplyPoint3x4(corners[j]);
-                vMin = Vector3.Min(v, vMin);
-                vMax = Vector3.Max(v, vMax);
+                vMin = Maths.Min(v, vMin);
+                vMax = Maths.Max(v, vMax);
             }
 
-            var bounds = new Bounds(vMin, Vector3.zero);
+            var bounds = AABB.FromCenterAndSize(vMin, Float3.Zero);
             bounds.Encapsulate(vMax);
             return bounds;
         }
@@ -2380,15 +2404,15 @@ namespace UnityEngine.UI
                 return new Bounds();
 
             int offset = index - itemTypeStart;
-            if (offset < 0 || offset >= m_Content.childCount)
+            if (offset < 0 || offset >= m_Content.Transform.ChildCount)
                 return new Bounds();
 
-            var rt = m_Content.GetChild(offset) as RectTransform;
+            var rt = m_Content.Transform.GetChild(offset).GameObject.RectTransform;
             if (rt == null)
                 return new Bounds();
             rt.GetWorldCorners(m_Corners);
 
-            var viewWorldToLocalMatrix = viewRect.worldToLocalMatrix;
+            Matrix4x4 viewWorldToLocalMatrix = viewRect.Transform.WorldToLocalMatrix;
             return InternalGetBounds(m_Corners, ref viewWorldToLocalMatrix);
         }
 
@@ -2406,10 +2430,10 @@ namespace UnityEngine.UI
                 float totalSize, offset;
                 GetHorizonalOffsetAndSize(out totalSize, out offset);
 
-                Vector3 center = contentBound.center;
-                center.x = offset;
+                Vector3 center = contentBound.Center;
+                center.X = offset;
                 contentBound.Encapsulate(center);
-                center.x = offset + totalSize;
+                center.X = offset + totalSize;
                 contentBound.Encapsulate(center);
             }
 
@@ -2418,10 +2442,10 @@ namespace UnityEngine.UI
                 float totalSize, offset;
                 GetVerticalOffsetAndSize(out totalSize, out offset);
 
-                Vector3 center = contentBound.center;
-                center.y = offset;
+                Vector3 center = contentBound.Center;
+                center.Y = offset;
                 contentBound.Encapsulate(center);
-                center.y = offset - totalSize;
+                center.Y = offset - totalSize;
                 contentBound.Encapsulate(center);
             }
 
@@ -2436,41 +2460,41 @@ namespace UnityEngine.UI
                                                         MovementType movementType,
                                                         ref Vector2 delta)
         {
-            Vector2 offset = Vector2.zero;
+            Vector2 offset = Float2.Zero;
             if (movementType == MovementType.Unrestricted)
                 return offset;
 
-            Vector2 min = contentBounds.min;
-            Vector2 max = contentBounds.max;
+            Vector2 min = new(contentBounds.Min.X, contentBounds.Min.Y);
+            Vector2 max = new(contentBounds.Max.X, contentBounds.Max.Y);
 
             // min/max offset extracted to check if approximately 0 and avoid recalculating layout every frame (case 1010178)
 
             if (horizontal)
             {
-                min.x += delta.x;
-                max.x += delta.x;
+                min.X += delta.X;
+                max.X += delta.X;
 
-                float maxOffset = viewBounds.max.x - max.x;
-                float minOffset = viewBounds.min.x - min.x;
+                float maxOffset = viewBounds.Max.X - max.X;
+                float minOffset = viewBounds.Min.X - min.X;
 
                 if (minOffset < -0.001f)
-                    offset.x = minOffset;
+                    offset.X = minOffset;
                 else if (maxOffset > 0.001f)
-                    offset.x = maxOffset;
+                    offset.X = maxOffset;
             }
 
             if (vertical)
             {
-                min.y += delta.y;
-                max.y += delta.y;
+                min.Y += delta.Y;
+                max.Y += delta.Y;
 
-                float maxOffset = viewBounds.max.y - max.y;
-                float minOffset = viewBounds.min.y - min.y;
+                float maxOffset = viewBounds.Max.Y - max.Y;
+                float minOffset = viewBounds.Min.Y - min.Y;
 
                 if (maxOffset > 0.001f)
-                    offset.y = maxOffset;
+                    offset.Y = maxOffset;
                 else if (minOffset < -0.001f)
-                    offset.y = minOffset;
+                    offset.Y = minOffset;
             }
 
             return offset;
@@ -2495,11 +2519,10 @@ namespace UnityEngine.UI
             if (!IsActive())
                 return;
 
-            CanvasUpdateRegistry.RegisterCanvasElementForLayoutRebuild(this);
             LayoutRebuilder.MarkLayoutForRebuild(rectTransform);
         }
 
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         protected override void OnValidate()
         {
             SetDirtyCaching();

@@ -20,26 +20,26 @@ namespace YIUIFramework
             m_Text ??= GetComponent<Text>();
             if (m_Text == null)
             {
-                Logger.LogError($"{name} 错误没有 Text 组件");
+                Logger.LogError($"{GameObject.Name} 错误没有 Text 组件");
                 return;
             }
 
-            if (!m_ChangeEnabled && !m_Text.enabled)
+            if (!m_ChangeEnabled && !m_Text.Enabled)
             {
-                Logger.LogError($"{name} 当前文本禁止修改Enabled 且当前处于隐藏状态 可能会出现问题 请检查");
+                Logger.LogError($"{GameObject.Name} 当前文本禁止修改Enabled 且当前处于隐藏状态 可能会出现问题 请检查");
             }
         }
 
         protected override void SetEnabled(bool value)
         {
             if (m_Text == null) return;
-            m_Text.enabled = value;
+            m_Text.Enabled = value;
         }
 
         protected override void SetText(string value)
         {
             if (m_Text == null) return;
-            m_Text.text = value;
+            m_Text.Text = value;
         }
 
         protected override bool ExistText()

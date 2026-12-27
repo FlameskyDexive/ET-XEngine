@@ -36,7 +36,7 @@ namespace YIUIFramework
             m_AllBindDic.TryGetValue(comName, out var value);
             if (value == null)
             {
-                Logger.LogErrorContext(this, $" {name} 组件表中没有这个组件 {comName}");
+                Logger.LogErrorContext(this, $" {GameObject.Name} 组件表中没有这个组件 {comName}");
             }
 
             return value;

@@ -37,7 +37,7 @@ namespace YIUIFramework
             if (m_RectTransform == null) return;
 
             var dataValue = GetFirstValue<Vector2>();
-            m_RectTransform.sizeDelta = dataValue;
+            m_RectTransform.SizeDelta = dataValue;
         }
     }
 }

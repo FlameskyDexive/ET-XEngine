@@ -16,7 +16,7 @@ namespace YIUIFramework
             var component = obj.GetComponent(type);
             if (component == null)
             {
-                component = obj.gameObject.AddComponent(type);
+                component = obj.GameObject.AddComponent(type);
             }
 
             return component;
@@ -25,12 +25,12 @@ namespace YIUIFramework
         /// <summary>
         /// 从目标组件中获取一个组件，如果是组件类型不存在，则添加
         /// </summary>
-        public static T GetOrAddComponent<T>(this Component obj) where T : Component
+        public static T GetOrAddComponent<T>(this Component obj) where T : Component, new()
         {
             var component = obj.GetComponent<T>();
             if (component == null)
             {
-                component = obj.gameObject.AddComponent<T>();
+                component = obj.GameObject.AddComponent<T>();
             }
 
             return component;
@@ -40,13 +40,12 @@ namespace YIUIFramework
         /// 从目标组件中获取一个组件，如果是组件类型不存在，则添加
         /// 标记不保存
         /// </summary>
-        public static T GetOrAddComponentDontSave<T>(this Component obj) where T : Component
+        public static T GetOrAddComponentDontSave<T>(this Component obj) where T : Component, new()
         {
             var component = obj.GetComponent<T>();
             if (component == null)
             {
-                component           = obj.gameObject.AddComponent<T>();
-                component.hideFlags = HideFlags.DontSave;
+                component = obj.GameObject.AddComponent<T>();
             }
 
             return component;
@@ -73,8 +72,7 @@ namespace YIUIFramework
         /// </summary>
         public static T GetComponentInParentHard<T>(this Component obj) where T : Component
         {
-            Assert.IsNotNull(obj);
-            var transform = obj.transform;
+            var transform = obj.Transform;
             while (transform != null)
             {
                 var component = transform.GetComponent<T>();
@@ -83,7 +81,7 @@ namespace YIUIFramework
                     return component;
                 }
 
-                transform = transform.parent;
+                transform = transform.Parent;
             }
 
             return null;

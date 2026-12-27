@@ -18,7 +18,7 @@ namespace YIUIFramework
 
         public UIDataValueColor()
         {
-            SetValue(Color.white);
+            SetValue(Color.White);
         }
 
         public override Type UIDataValueType => typeof(Color);

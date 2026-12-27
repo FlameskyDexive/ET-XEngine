@@ -1,5 +1,5 @@
-﻿using System;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
 using YIUIFramework;
 using System.Collections.Generic;
 
@@ -78,19 +78,11 @@ namespace ET.Client
                 return;
             }
 
-            if (Vector3.Distance(self.Player.Position, self.OwnerUnit.Position) <= 10)
+            if (Float3.Distance(self.Player.Position, self.OwnerUnit.Position) <= 10)
             {
-                var screenPos = Camera.main.WorldToScreenPoint(self.HPPoint.position);
+                var screenPos = new Float2(self.HPPoint.Position.X, self.HPPoint.Position.Y);
 
-                //如果不在屏幕内，则不显示
-                //上下左右各留100像素的范围
-                if (screenPos.x < 100 || screenPos.x > Screen.width - 100 || screenPos.y < 100 || screenPos.y > Screen.height - 100)
-                {
-                    self.SetUICache();
-                    return;
-                }
-
-                if (self.UIBase.OwnerRectTransform.parent == self.YIUIMgr().UICache)
+                if (self.UIBase.OwnerRectTransform.Transform.Parent == self.YIUIMgr().UICache.Transform)
                 {
                     self.DynamicEvent(new EventMain_ShowHPView
                     {
@@ -98,10 +90,11 @@ namespace ET.Client
                     }).Coroutine();
                 }
 
-                if (self.UIBase.OwnerRectTransform.parent != self.YIUIMgr().UICache)
+                if (self.UIBase.OwnerRectTransform.Transform.Parent != self.YIUIMgr().UICache.Transform)
                 {
-                    RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)self.UIBase.OwnerRectTransform.parent, screenPos, self.YIUIMgr().UICamera, out var targetLocalPosition);
-                    self.UIBase.OwnerRectTransform.localPosition = targetLocalPosition;
+                    var parentRt = self.UIBase.OwnerRectTransform.Transform.Parent.GameObject.RectTransform;
+                    RectTransformUtility.ScreenPointToLocalPointInRectangle(parentRt, screenPos, self.YIUIMgr().UICamera, out var targetLocalPosition);
+                    self.UIBase.OwnerRectTransform.LocalPosition = new Float3(targetLocalPosition.X, targetLocalPosition.Y, 0f);
                 }
             }
             else
@@ -112,7 +105,7 @@ namespace ET.Client
 
         private static void SetUICache(this HPViewComponent self)
         {
-            if (self.UIBase.OwnerRectTransform.parent != self.YIUIMgr().UICache)
+            if (self.UIBase.OwnerRectTransform.Transform.Parent != self.YIUIMgr().UICache.Transform)
             {
                 self.UIBase.OwnerRectTransform.SetParent(self.YIUIMgr().UICache);
             }

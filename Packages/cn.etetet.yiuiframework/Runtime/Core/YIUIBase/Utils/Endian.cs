@@ -1,7 +1,7 @@
-﻿namespace YIUIFramework
+namespace YIUIFramework
 {
     /// <summary>
-    /// The utility class help for CPU endian transform.
+    /// The utility class help for CPU endian Transform.
     /// </summary>
     public static class Endian
     {

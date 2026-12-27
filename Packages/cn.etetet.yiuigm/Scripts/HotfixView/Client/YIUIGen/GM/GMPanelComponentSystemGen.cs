@@ -1,5 +1,5 @@
 using System;
-using UnityEngine;
+using XEngine.Runtime;
 using YIUIFramework;
 using System.Collections.Generic;
 
@@ -36,8 +36,8 @@ namespace ET.Client
             self.UIPanel.StackOption = EPanelStackOption.None;
             self.UIPanel.Priority = 99999;
 
-            self.u_ComGMButton = self.UIBase.ComponentTable.FindComponent<UnityEngine.RectTransform>("u_ComGMButton");
-            self.u_ComLimitRange = self.UIBase.ComponentTable.FindComponent<UnityEngine.RectTransform>("u_ComLimitRange");
+            self.u_ComGMButton = self.UIBase.ComponentTable.FindComponent<XEngine.Vector.RectTransform>("u_ComGMButton");
+            self.u_ComLimitRange = self.UIBase.ComponentTable.FindComponent<XEngine.Vector.RectTransform>("u_ComLimitRange");
             self.u_EventOpenGMView = self.UIBase.EventTable.FindEvent<UIEventP0>("u_EventOpenGMView");
             self.u_EventOpenGMViewHandle = self.u_EventOpenGMView.Add(self,GMPanelComponent.OnEventOpenGMViewInvoke);
             self.u_EventBeginDrag = self.UIBase.EventTable.FindEvent<UIEventP1<object>>("u_EventBeginDrag");

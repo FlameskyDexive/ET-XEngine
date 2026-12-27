@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using XEngine.Runtime;
 
 namespace ET.Client
 {
@@ -25,30 +25,29 @@ namespace ET.Client
             GameObject go = await caster.Scene().GetComponent<ResourcesLoaderComponent>().LoadAssetAsync<GameObject>(effectName);
             caster = casterRef;
             GameObject effect = EffectUnitHelper.Create(caster, casterBindPoint, go, true, duration);
-            await MoveToTarget(caster.Root(), effect.transform, target, node);;
+            await MoveToTarget(caster.Root(), effect.Transform, target, node);;
         }
         
         private static async ETTask MoveToTarget(Scene root, Transform gameObject, Transform bindPoint, BTCreateFakeBullet node)
         {
             TimerComponent timerComponent = root.TimerComponent;
-            float startTime = Time.time;
-            while (Time.time - startTime < node.Duration)
+            float startTime = Time.TimeSinceStartup;
+            while (Time.TimeSinceStartup - startTime < node.Duration)
             {
-                Vector3 v = bindPoint.position - gameObject.position;
-                
-                gameObject.position += v.normalized * node.Speed / 1000f * Time.deltaTime;
-                
-                v = bindPoint.position - gameObject.position;
-                if (v.magnitude < 0.3f)
+                Float3 v = bindPoint.Position - gameObject.Position;
+                float dist = Float3.Length(v);
+                if (dist < 0.3f)
                 {
                     break;
                 }
-                
-                gameObject.forward = v;
+
+                Float3 dir = v / dist;
+                gameObject.Position += dir * (node.Speed / 1000f * Time.DeltaTime);
+                gameObject.Rotation = Quaternion.LookRotationSafe(dir, Maths.Up());
                 
                 await timerComponent.WaitAsync(1);
             }
-            UnityEngine.Object.Destroy(gameObject.gameObject);
+            XEngine.Runtime.EngineObject.Destroy(gameObject.GameObject);
         }
     }
 }

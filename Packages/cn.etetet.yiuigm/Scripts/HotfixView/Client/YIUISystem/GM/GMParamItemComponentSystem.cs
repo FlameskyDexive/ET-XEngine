@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using YIUIFramework;
 using System.Reflection;
-using Sirenix.OdinInspector;
-using UnityEngine;
-using UnityEngine.UI;
+using XEngine.Runtime;
+using XEngine.Runtime;
+using XEngine.Runtime.UI;
 
 namespace ET.Client
 {
@@ -28,7 +28,7 @@ namespace ET.Client
             {
                 case EGMParamType.String:
                     self.u_DataTypeValue.SetValue(1);
-                    self.u_ComInputField.contentType = InputField.ContentType.Standard;//TMP_InputField.ContentType.Alphanumeric;
+                    self.u_ComInputField.ContentType = InputFieldContentType.Standard;
                     break;
                 case EGMParamType.Bool:
                     self.u_DataTypeValue.SetValue(2);
@@ -38,16 +38,16 @@ namespace ET.Client
                         bool.TryParse(info.Value, out toggleResult);
                     }
 
-                    self.u_ComToggle.isOn = toggleResult;
+                    self.u_ComToggle.IsOn = toggleResult;
                     break;
                 case EGMParamType.Float:
                     self.u_DataTypeValue.SetValue(1);
-                    self.u_ComInputField.contentType = InputField.ContentType.DecimalNumber;//TMP_InputField.ContentType.DecimalNumber;
+                    self.u_ComInputField.ContentType = InputFieldContentType.DecimalNumber;
                     break;
                 case EGMParamType.Int:
                 case EGMParamType.Long:
                     self.u_DataTypeValue.SetValue(1);
-                    self.u_ComInputField.contentType = InputField.ContentType.IntegerNumber;//TMP_InputField.ContentType.IntegerNumber;
+                    self.u_ComInputField.ContentType = InputFieldContentType.IntegerNumber;
                     break;
                 case EGMParamType.Enum:
                     self.u_DataTypeValue.SetValue(3);
@@ -58,8 +58,7 @@ namespace ET.Client
                     self.u_DataTypeValue.SetValue(0);
                     return;
             }
-            self.u_ComInputField.lineType = InputField.LineType.MultiLineNewline;
-            self.u_ComInputField.text = info.Value;
+            self.u_ComInputField.Text = info.Value;
         }
 
         private static void RefreshDropdownInfo(this GMParamItemComponent self, GMParamInfo info)
@@ -81,7 +80,7 @@ namespace ET.Client
                     var attribute = field.GetCustomAttribute<LabelTextAttribute>();
                     if (attribute != null)
                         showName = attribute.Text;
-                    self.OptionList.Add(new Dropdown.OptionData(showName));
+                    self.OptionList.Add(showName);
                     self.OptionDic.Add(showName, fieldName);
                     if (fieldName == info.Value)
                     {
@@ -95,8 +94,8 @@ namespace ET.Client
                 Log.Info($"[{info.EnumFullName}] 不是枚举类型 请检查");
             }
 
-            self.u_ComDropdown.AddOptions(self.OptionList);
-            self.u_ComDropdown.value = dropdownIndex;
+            self.u_ComDropdown.SetOptions(self.OptionList);
+            self.u_ComDropdown.Value = dropdownIndex;
             self.OnEventDropdownAction(dropdownIndex);
         }
 
@@ -108,7 +107,7 @@ namespace ET.Client
                 return;
             }
 
-            self.ParamInfo.Value = self.OptionDic[self.OptionList[p1].text];
+            self.ParamInfo.Value = self.OptionDic[self.OptionList[p1]];
         }
 
         #region YIUIEvent开始

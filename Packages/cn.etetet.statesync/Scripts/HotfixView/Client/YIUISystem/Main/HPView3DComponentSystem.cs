@@ -1,5 +1,5 @@
-﻿using System;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
 using YIUIFramework;
 using System.Collections.Generic;
 
@@ -45,20 +45,10 @@ namespace ET.Client
                 return;
             }
 
-            if (Vector3.Distance(self.Player.Position, self.OwnerUnit.Position) <= 10)
+            if (Float3.Distance(self.Player.Position, self.OwnerUnit.Position) <= 10)
             {
-                var screenPos = Camera.main.WorldToScreenPoint(self.OwnerUnit.Position);
-
-                //如果不在屏幕内，则不显示
-                //上下左右各留100像素的范围
-                if (screenPos.x < 100 || screenPos.x > Screen.width - 100 || screenPos.y < 100 || screenPos.y > Screen.height - 100)
-                {
-                    self.u_DataShow.SetValue(false);
-                    return;
-                }
-
                 self.u_DataShow.SetValue(true);
-                self.UIBase.OwnerRectTransform.LookAt(Camera.main.transform.position);
+                self.UIBase.OwnerRectTransform.LocalPosition = self.OwnerUnit.Position;
             }
             else
             {

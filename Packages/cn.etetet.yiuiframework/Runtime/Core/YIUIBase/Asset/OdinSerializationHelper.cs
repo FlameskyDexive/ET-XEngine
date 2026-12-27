@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Text;
 using System.Text.Json;
@@ -42,7 +42,7 @@ namespace YIUIFramework
 
         public static async ETTask<T> RuntimeLoad<T>(ET.Scene scene, string assetName, DataFormat dataFormat = DataFormat.JSON)
         {
-            EngineObject loadResult = await EventSystem.Instance?.YIUIInvokeEntityAsync<YIUIInvokeEntity_Load, ETTask<EngineObject>>(scene, new YIUIInvokeEntity_Load
+            EngineObject loadResult = await ET.EventSystem.Instance?.YIUIInvokeEntityAsync<YIUIInvokeEntity_Load, ETTask<EngineObject>>(scene, new YIUIInvokeEntity_Load
             {
                 LoadType = typeof(TextAsset),
                 ResName = assetName

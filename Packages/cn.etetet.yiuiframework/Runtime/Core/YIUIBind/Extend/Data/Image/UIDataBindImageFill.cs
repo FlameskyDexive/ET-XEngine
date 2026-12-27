@@ -47,7 +47,7 @@ namespace YIUIFramework
 
             var dataValue = GetFirstValue<float>();
             m_TargetValue      = dataValue;
-            m_Image.fillAmount = dataValue;
+            m_Image.FillAmount = dataValue;
             m_PlayingTween     = false;
         }
 
@@ -56,7 +56,7 @@ namespace YIUIFramework
             if (m_Image == null) return;
 
             var dataValue = GetFirstValue<float>();
-            if (m_TweenSpeed > 0.0f && Application.isPlaying)
+            if (m_TweenSpeed > 0.0f && Application.IsPlaying)
             {
                 m_TargetValue  = dataValue;
                 m_PlayingTween = true;
@@ -64,7 +64,7 @@ namespace YIUIFramework
             else
             {
                 m_TargetValue      = dataValue;
-                m_Image.fillAmount = dataValue;
+                m_Image.FillAmount = dataValue;
                 m_PlayingTween     = false;
             }
         }
@@ -77,9 +77,9 @@ namespace YIUIFramework
             //这里还是处理
             if (m_TweenSpeed <= 0)
             {
-                if (!Mathf.Approximately(m_Image.fillAmount, m_TargetValue))
+                if (!(Maths.Abs(m_Image.FillAmount - m_TargetValue) < 1e-5f))
                 {
-                    m_Image.fillAmount = m_TargetValue;
+                    m_Image.FillAmount = m_TargetValue;
                 }
             }
         }
@@ -89,7 +89,7 @@ namespace YIUIFramework
         {
             if (m_PlayingTween &&
                 m_TweenSpeed > 0.0f &&
-                !Mathf.Approximately(m_Image.fillAmount, m_TargetValue))
+                !(Maths.Abs(m_Image.FillAmount - m_TargetValue) < 1e-5f))
             {
                 switch (m_TweenType)
                 {
@@ -108,62 +108,62 @@ namespace YIUIFramework
 
         private void UpdateIncreaseOnly()
         {
-            if (m_TargetValue > m_Image.fillAmount)
+            if (m_TargetValue > m_Image.FillAmount)
             {
                 UpdateDoubleWay();
                 return;
             }
 
-            var movement = m_TweenSpeed * Time.deltaTime;
-            var newValue = m_Image.fillAmount + movement;
+            var movement = m_TweenSpeed * Time.DeltaTime;
+            var newValue = m_Image.FillAmount + movement;
             if (newValue >= 1)
             {
-                m_Image.fillAmount = 0;
+                m_Image.FillAmount = 0;
             }
             else
             {
-                m_Image.fillAmount = newValue;
+                m_Image.FillAmount = newValue;
             }
         }
 
         private void UpdateDecreaseOnly()
         {
-            if (m_TargetValue < m_Image.fillAmount)
+            if (m_TargetValue < m_Image.FillAmount)
             {
                 UpdateDoubleWay();
                 return;
             }
 
-            var movement = m_TweenSpeed * Time.deltaTime;
-            var newValue = m_Image.fillAmount - movement;
+            var movement = m_TweenSpeed * Time.DeltaTime;
+            var newValue = m_Image.FillAmount - movement;
             if (newValue <= 0)
             {
-                m_Image.fillAmount = 1;
+                m_Image.FillAmount = 1;
             }
             else
             {
-                m_Image.fillAmount = newValue;
+                m_Image.FillAmount = newValue;
             }
         }
 
         private void UpdateDoubleWay()
         {
-            var offset   = m_TargetValue - m_Image.fillAmount;
-            var movement = m_TweenSpeed * Time.deltaTime;
-            if (movement > Mathf.Abs(offset))
+            var offset   = m_TargetValue - m_Image.FillAmount;
+            var movement = m_TweenSpeed * Time.DeltaTime;
+            if (movement > Maths.Abs(offset))
             {
-                m_Image.fillAmount = m_TargetValue;
+                m_Image.FillAmount = m_TargetValue;
                 m_PlayingTween     = false;
             }
             else
             {
                 if (offset > 0.0f)
                 {
-                    m_Image.fillAmount += movement;
+                    m_Image.FillAmount += movement;
                 }
                 else
                 {
-                    m_Image.fillAmount -= movement;
+                    m_Image.FillAmount -= movement;
                 }
             }
         }

@@ -1,5 +1,5 @@
-﻿using System;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {
@@ -56,7 +56,7 @@ namespace YIUIFramework
 
         private void SetDirtyOS(int count)
         {
-            #if UNITY_EDITOR || YIUIMACRO_REDDOT_STACK
+            #if XENGINE_EDITOR || YIUIMACRO_REDDOT_STACK
 
             m_DirtyFirstRedDotChangeData ??= new FirstRedDotChangeData();
             {

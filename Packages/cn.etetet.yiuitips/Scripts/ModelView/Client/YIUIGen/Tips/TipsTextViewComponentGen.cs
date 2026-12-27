@@ -1,5 +1,5 @@
-﻿using System;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
 using YIUIFramework;
 using System.Collections.Generic;
 
@@ -22,8 +22,8 @@ namespace ET.Client
         public YIUIWindowComponent UIWindow => u_UIWindow;
         public EntityRef<YIUIViewComponent> u_UIView;
         public YIUIViewComponent UIView => u_UIView;
-        public UnityEngine.RectTransform u_ComContent;
-        public UnityEngine.Animation u_ComAnimation;
+        public XEngine.Vector.RectTransform u_ComContent;
+        public XEngine.Runtime.Animator u_ComAnimation;
         public YIUIFramework.UIDataValueString u_DataMessageContent;
 
     }

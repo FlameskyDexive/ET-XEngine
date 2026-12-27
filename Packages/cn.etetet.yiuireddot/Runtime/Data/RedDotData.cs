@@ -1,6 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using UnityEngine;
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {
@@ -75,7 +75,7 @@ namespace YIUIFramework
             ChildList  = new HashSet<RedDotData>();
             InitTips();
 
-            #if UNITY_EDITOR || YIUIMACRO_REDDOT_STACK
+            #if XENGINE_EDITOR || YIUIMACRO_REDDOT_STACK
             StackList = new List<RedDotStack>();
             #endif
         }
@@ -148,7 +148,7 @@ namespace YIUIFramework
                 return false;
             }
 
-            #if UNITY_EDITOR || YIUIMACRO_REDDOT_STACK
+            #if XENGINE_EDITOR || YIUIMACRO_REDDOT_STACK
 
             if (stack == null)
             {
@@ -214,7 +214,7 @@ namespace YIUIFramework
 
             Tips = tips;
 
-            #if UNITY_EDITOR || YIUIMACRO_REDDOT_STACK
+            #if XENGINE_EDITOR || YIUIMACRO_REDDOT_STACK
 
             if (stack == null)
             {
@@ -268,7 +268,7 @@ namespace YIUIFramework
             }
         }
 
-        #if UNITY_EDITOR || YIUIMACRO_REDDOT_STACK
+        #if XENGINE_EDITOR || YIUIMACRO_REDDOT_STACK
 
         //因为有堆栈操作的需求 所以还是有可能 同一时间刷新2个节点  他们都有相同的路线时 会被刷新2次
         //因为需要这2次的堆栈操作信息  如果去掉堆栈 可以合并 TODO

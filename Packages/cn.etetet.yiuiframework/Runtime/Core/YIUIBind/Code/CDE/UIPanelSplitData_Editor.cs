@@ -130,7 +130,7 @@ namespace YIUIFramework
 
             if (AllViewParent == null || AllViewParent?.name != YIUIConstHelper.Const.UIAllViewParentName)
             {
-                AllViewParent = Panel.transform.FindChildByName(YIUIConstHelper.Const.UIAllViewParentName)?.GetComponent<RectTransform>();
+                AllViewParent = Panel.Transform.FindChildByName(YIUIConstHelper.Const.UIAllViewParentName)?.GetComponent<RectTransform>();
             }
 
             if (AllViewParent != null)
@@ -144,7 +144,7 @@ namespace YIUIFramework
 
             if (AllPopupViewParent == null || AllPopupViewParent?.name != YIUIConstHelper.Const.UIAllPopupViewParentName)
             {
-                AllPopupViewParent = Panel.transform.FindChildByName(YIUIConstHelper.Const.UIAllPopupViewParentName)?.GetComponent<RectTransform>();
+                AllPopupViewParent = Panel.Transform.FindChildByName(YIUIConstHelper.Const.UIAllPopupViewParentName)?.GetComponent<RectTransform>();
             }
 
             if (AllPopupViewParent != null)
@@ -160,7 +160,7 @@ namespace YIUIFramework
         private bool CheckViewParentIsPanel(Transform parent)
         {
             if (parent == null || parent.parent == null) return false;
-            if (parent.parent == Panel.transform) return true;
+            if (parent.parent == Panel.Transform) return true;
             return CheckViewParentIsPanel(parent.parent);
         }
 
@@ -168,10 +168,10 @@ namespace YIUIFramework
         {
             if (AllViewParent != null)
             {
-                for (int i = 0; i < AllViewParent.childCount; i++)
+                for (int i = 0; i < AllViewParent.ChildCount; i++)
                 {
                     var child = AllViewParent.GetChild(i).GetComponent<RectTransform>();
-                    if (child.name.EndsWith(YIUIConstHelper.Const.UIViewParentName))
+                    if (child.Name.EndsWith(YIUIConstHelper.Const.UIViewParentName))
                     {
                         if (!AllCommonView.Contains(child) && !AllCreateView.Contains(child))
                         {
@@ -183,10 +183,10 @@ namespace YIUIFramework
 
             if (AllPopupViewParent != null)
             {
-                for (int i = 0; i < AllPopupViewParent.childCount; i++)
+                for (int i = 0; i < AllPopupViewParent.ChildCount; i++)
                 {
                     var child = AllPopupViewParent.GetChild(i).GetComponent<RectTransform>();
-                    if (child.name.EndsWith(YIUIConstHelper.Const.UIViewParentName))
+                    if (child.Name.EndsWith(YIUIConstHelper.Const.UIViewParentName))
                     {
                         if (!AllPopupView.Contains(child))
                         {
@@ -269,16 +269,16 @@ namespace YIUIFramework
 
                 if (!needView)
                 {
-                    for (int j = 0; j < current.childCount; j++)
+                    for (int j = 0; j < current.ChildCount; j++)
                     {
-                        Object.DestroyImmediate(current.GetChild(0).gameObject);
+                        Object.DestroyImmediate(current.GetChild(0).GameObject);
                     }
                 }
                 else
                 {
                     var reLink = false;
 
-                    if (current.childCount == 1)
+                    if (current.ChildCount == 1)
                     {
                         var child         = current.GetChild(0);
                         var checkInstance = PrefabUtility.IsPartOfPrefabInstance(child);
@@ -307,9 +307,9 @@ namespace YIUIFramework
 
                     if (reLink)
                     {
-                        for (int j = 0; j < current.childCount; j++)
+                        for (int j = 0; j < current.ChildCount; j++)
                         {
-                            Object.DestroyImmediate(current.GetChild(0).gameObject);
+                            Object.DestroyImmediate(current.GetChild(0).GameObject);
                         }
 
                         var viewAsset = (GameObject)AssetDatabase.LoadAssetAtPath(viewPath, typeof(Object));
@@ -332,10 +332,10 @@ namespace YIUIFramework
                 return "";
             }
 
-            var path = PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(source.gameObject);
+            var path = PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(source.GameObject);
             if (string.IsNullOrEmpty(path))
             {
-                path = GetOnlyPrefabAssetsPath(source.gameObject.name);
+                path = GetOnlyPrefabAssetsPath(source.GameObject.Name);
             }
 
             var loadSource = (GameObject)AssetDatabase.LoadAssetAtPath(path, typeof(Object));
@@ -401,7 +401,7 @@ namespace YIUIFramework
                     continue;
                 }
 
-                if (current.childCount >= 2)
+                if (current.ChildCount >= 2)
                 {
                     list.RemoveAt(i);
                     Debug.LogError($"{current.parent?.parent?.name}的{current.parent?.name}下的ViewParent: [{current.name}] 只能有<=1个子物体 你应该通过其他方式实现层级结构",
@@ -409,11 +409,11 @@ namespace YIUIFramework
                     continue;
                 }
 
-                if (current.transform.childCount == 1)
+                if (current.Transform.ChildCount == 1)
                 {
-                    var firstChild = current.transform.GetChild(0);
+                    var firstChild = current.Transform.GetChild(0);
                     var viewCde    = firstChild.GetOrAddComponent<UIBindCDETable>();
-                    viewCde.gameObject.name = current.name.Replace(YIUIConstHelper.Const.UIParentName, "");
+                    viewCde.GameObject.Name = current.name.Replace(YIUIConstHelper.Const.UIParentName, "");
                 }
             }
         }

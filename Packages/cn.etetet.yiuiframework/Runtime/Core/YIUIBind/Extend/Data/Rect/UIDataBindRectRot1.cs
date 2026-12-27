@@ -29,7 +29,7 @@ namespace YIUIFramework
         [SerializeField]
         [InfoBox("那个轴有值就是控制那个轴 单位1, 多的就是倍数 默认使用 Z轴旋转1")]
         [LabelText("目标轴")]
-        private Vector3 m_TargetRot = Vector3.forward;
+        private Vector3 m_TargetRot = new Float3(0f, 0f, 1f);
 
         protected override void OnRefreshData()
         {
@@ -43,7 +43,7 @@ namespace YIUIFramework
 
             var dataValue = GetFirstValue<float>();
 
-            m_RectTransform.rotation = Quaternion.Euler(m_TargetRot * dataValue);
+            m_RectTransform.Transform.Rotation = Quaternion.FromEuler(m_TargetRot * dataValue);
         }
     }
 }

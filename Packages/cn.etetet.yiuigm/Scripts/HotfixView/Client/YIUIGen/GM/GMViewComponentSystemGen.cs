@@ -1,5 +1,5 @@
-﻿using System;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
 using YIUIFramework;
 using System.Collections.Generic;
 
@@ -34,8 +34,8 @@ namespace ET.Client
             self.UIView.ViewWindowType = EViewWindowType.View;
             self.UIView.StackOption = EViewStackOption.None;
 
-            self.u_ComGMTypeLoop = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.LoopVerticalScrollRect>("u_ComGMTypeLoop");
-            self.u_ComGMCommandLoop = self.UIBase.ComponentTable.FindComponent<UnityEngine.UI.LoopVerticalScrollRect>("u_ComGMCommandLoop");
+            self.u_ComGMTypeLoop = self.UIBase.ComponentTable.FindComponent<XEngine.Runtime.UI.LoopVerticalScrollRect>("u_ComGMTypeLoop");
+            self.u_ComGMCommandLoop = self.UIBase.ComponentTable.FindComponent<XEngine.Runtime.UI.LoopVerticalScrollRect>("u_ComGMCommandLoop");
             self.u_UIYIUIClose_White = self.UIBase.CDETable.FindUIOwner<ET.Client.YIUICloseCommonComponent>("YIUIClose_White");
 
         }

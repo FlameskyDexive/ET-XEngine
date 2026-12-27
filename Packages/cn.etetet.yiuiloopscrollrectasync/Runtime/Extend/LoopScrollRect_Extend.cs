@@ -1,7 +1,7 @@
-﻿using ET;
-using Sirenix.OdinInspector;
+using ET;
+using XEngine.Runtime;
 
-namespace UnityEngine.UI
+namespace XEngine.Runtime.UI
 {
     [EnableClass]
     public abstract partial class LoopScrollRect
@@ -12,12 +12,12 @@ namespace UnityEngine.UI
 
         [SerializeField]
         [LabelText("最大可点击数")]
-        [MinValue(1)]
+        [Min(1)]
         public int u_MaxClickCount = 1;
 
         [SerializeField]
         [LabelText("自动取消上一个选择")]
-        [MinValue(1)]
+        [Min(1)]
         public bool u_AutoCancelLast = true;
 
         [SerializeField]
@@ -43,7 +43,7 @@ namespace UnityEngine.UI
         public int   u_StartLine              => StartLine;                                             //可见的第一行
         public int   u_CurrentLines           => CurrentLines;                                          //滚动中的当前行数
         public int   u_TotalLines             => TotalLines;                                            //总数
-        public int   u_EndLine                => Mathf.Min(u_StartLine + u_CurrentLines, u_TotalLines); //可见的最后一行
+        public int   u_EndLine                => Maths.Min(u_StartLine + u_CurrentLines, u_TotalLines); //可见的最后一行
         public int   u_ContentConstraintCount => contentConstraintCount;                                //限制 行/列 数
         public float u_ContentSpacing         => contentSpacing;                                        //间隔
         public int   u_ItemStart              => itemTypeStart;                                         //当前显示的第一个的Index 

@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using XEngine.Runtime;
 
 namespace ET.Client
 {
@@ -15,7 +15,7 @@ namespace ET.Client
         {
             foreach (GameObject gameObject in self.GameObjects)
             {
-                UnityEngine.Object.Destroy(gameObject);
+                XEngine.Runtime.EngineObject.Destroy(gameObject);
             }
         }
     }

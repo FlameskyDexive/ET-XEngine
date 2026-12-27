@@ -49,13 +49,13 @@ namespace YIUIFramework
             var uiData = FindData(dataName);
             if (uiData == null)
             {
-                Logger.LogErrorContext(this, $"{name} 未找到这个数据请检查 {dataName}");
+                Logger.LogErrorContext(this, $"{GameObject.Name} 未找到这个数据请检查 {dataName}");
                 return default;
             }
 
             if (uiData.DataValue == null)
             {
-                Logger.LogErrorContext(this, $"{name} 数据没有初始化没有值 {dataName}");
+                Logger.LogErrorContext(this, $"{GameObject.Name} 数据没有初始化没有值 {dataName}");
                 return default;
             }
 
@@ -66,24 +66,20 @@ namespace YIUIFramework
 
         private void InitDataTable()
         {
-            InitializeBinds(transform);
+            InitializeBinds(Transform);
         }
 
         private void InitializeBinds(Transform transform)
         {
             #if YIUIMACRO_BIND_INITIALIZE
-            Logger.LogErrorContext(transform,$"{transform.name} 初始化调用所有子类 UIDataBind 绑定");
+            Logger.LogErrorContext(transform,$"{transform.GameObject.Name} 初始化调用所有子类 UIDataBind 绑定");
             #endif
-            var binds = ListPool<UIDataBind>.Get();
-            transform.GetComponents(binds);
-            foreach (var bind in binds)
+            foreach (var bind in transform.GameObject.GetComponents<UIDataBind>())
             {
                 bind.Initialize(true);
             }
 
-            ListPool<UIDataBind>.Put(binds);
-
-            foreach (Transform child in transform)
+            foreach (Transform child in transform.GetChildren())
             {
                 InitializeBindsDeep(child);
             }
@@ -91,21 +87,17 @@ namespace YIUIFramework
 
         private void InitializeBindsDeep(Transform transform)
         {
-            if (transform.HasComponent<UIBindDataTable>())
+            if (transform.GameObject.HasComponent<UIBindDataTable>())
             {
                 return;
             }
 
-            var binds = ListPool<UIDataBind>.Get();
-            transform.GetComponents(binds);
-            foreach (var bind in binds)
+            foreach (var bind in transform.GameObject.GetComponents<UIDataBind>())
             {
                 bind.Initialize(true);
             }
 
-            ListPool<UIDataBind>.Put(binds);
-
-            foreach (Transform child in transform)
+            foreach (Transform child in transform.GetChildren())
             {
                 InitializeBindsDeep(child);
             }

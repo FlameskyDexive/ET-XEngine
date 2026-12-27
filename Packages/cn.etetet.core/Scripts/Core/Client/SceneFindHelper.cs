@@ -13,7 +13,7 @@ namespace ET
                 return null;
             }
 
-            Scene scene = Scene.Current;
+            XEngine.Runtime.Resources.Scene scene = XEngine.Runtime.Resources.Scene.Current;
             if (scene == null)
             {
                 return null;

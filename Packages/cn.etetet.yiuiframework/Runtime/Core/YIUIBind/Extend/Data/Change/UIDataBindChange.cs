@@ -71,12 +71,12 @@ Event 那边已经做好一个自动关联 可以直接关联到事件回调
         {
             if (!m_InvokeClick) return;
 
-            if (m_Selectable != null && !m_Selectable.interactable)
+            if (m_Selectable != null && !m_Selectable.Interactable)
             {
                 return;
             }
 
-            if (m_SkipWhenDrag && eventData.dragging)
+            if (m_SkipWhenDrag && eventData.IsDragging)
             {
                 return;
             }
@@ -187,7 +187,7 @@ Event 那边已经做好一个自动关联 可以直接关联到事件回调
         #endif
         private void AddEventChange()
         {
-            m_UIEventBindChangeDataValue = gameObject.GetOrAddComponent<UIEventBindChangeDataValue>();
+            m_UIEventBindChangeDataValue = GameObject.GetOrAddComponent<UIEventBindChangeDataValue>();
         }
 
         private bool ShowAddEventBtn()

@@ -36,13 +36,13 @@ namespace YIUIFramework
         private void OnEnable()
         {
             if (m_Toggle == null) return;
-            m_Toggle.onValueChanged.AddListener(OnValueChanged);
+            m_Toggle.OnValueChanged += OnValueChanged;
         }
 
         private void OnDisable()
         {
             if (m_Toggle == null) return;
-            m_Toggle.onValueChanged.RemoveListener(OnValueChanged);
+            m_Toggle.OnValueChanged -= OnValueChanged;
         }
 
         private void OnValueChanged(bool value)

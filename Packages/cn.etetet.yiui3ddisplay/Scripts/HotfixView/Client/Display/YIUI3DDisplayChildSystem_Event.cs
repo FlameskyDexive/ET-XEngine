@@ -1,6 +1,6 @@
-﻿using System;
-using UnityEngine;
-using UnityEngine.EventSystems;
+using System;
+using XEngine.Runtime;
+using XEngine.Runtime.UI;
 
 namespace ET.Client
 {
@@ -20,7 +20,7 @@ namespace ET.Client
         //从屏幕坐标发送射线检测
         public static bool Raycast(this YIUI3DDisplayChild self, Vector2 screenPoint, out RaycastHit hitInfo)
         {
-            var rect = self.UI3DDisplay.transform as RectTransform;
+            var rect = self.UI3DDisplay.Transform as RectTransform;
             if (RectTransformUtility.ScreenPointToLocalPointInRectangle(rect, screenPoint, self.YIUIMgr().UICamera, out var localScreenPoint) == false)
             {
                 hitInfo = default;
@@ -32,7 +32,7 @@ namespace ET.Client
 
             /*
             {
-                Vector3 rayOrigin    = self.UI3DDisplay.m_ShowCamera.transform.position;
+                Vector3 rayOrigin    = self.UI3DDisplay.m_ShowCamera.Transform.Position;
                 Vector3 rayDirection = ray.direction;
                 float rayLength = 100f;
                 Debug.DrawLine(rayOrigin, rayOrigin + rayDirection * rayLength, Color.red, 100f);
@@ -48,9 +48,9 @@ namespace ET.Client
         {
             if (!self.m_DragTarge || !(self.UI3DDisplay.m_DragSpeed > 0.0f)) return;
 
-            var delta = eventData.delta.x;
-            var deltaRot = -self.UI3DDisplay.m_DragSpeed * delta * Time.deltaTime;
-            var dragTsf = self.m_DragTarge.transform;
+            var delta = eventData.delta.X;
+            var deltaRot = -self.UI3DDisplay.m_DragSpeed * delta * Time.DeltaTime;
+            var dragTsf = self.m_DragTarge.Transform;
 
             if (self.UI3DDisplay.m_MultipleTargetMode)
             {
@@ -59,10 +59,10 @@ namespace ET.Client
             else
             {
                 self.m_DragRotation += deltaRot;
-                var showRotation = Quaternion.Euler(self.UI3DDisplay.m_ShowRotation);
+                var showRotation = Quaternion.FromEuler(self.UI3DDisplay.m_ShowRotation);
                 var showUp = showRotation * Vector3.up;
                 showRotation *= Quaternion.AngleAxis(self.m_DragRotation, showUp);
-                dragTsf.rotation = showRotation;
+                dragTsf.Rotation = showRotation;
             }
         }
 
@@ -72,26 +72,26 @@ namespace ET.Client
         {
             if (self.UI3DDisplay.m_MultipleTargetMode)
             {
-                if (!self.Raycast(eventData.position, out self.m_DragRaycastHit))
+                if (!self.Raycast(eventData.Position, out self.m_DragRaycastHit))
                     return;
 
-                self.m_DragTarge = self.GetMultipleTargetByClick(self.m_DragRaycastHit.collider.gameObject);
+                self.m_DragTarge = self.GetMultipleTargetByClick(self.m_DragRaycastHit.collider.GameObject);
             }
 
-            self.m_OnClickDownPos = eventData.position;
+            self.m_OnClickDownPos = eventData.Position;
         }
 
         //抬起
         [YIUIInvoke(YIUI3DDisplayInvoke.OnPointerUpInvoke)]
         public static void OnPointerUp(this YIUI3DDisplayChild self, PointerEventData eventData)
         {
-            if (!self.ClickSucceed(eventData.position))
+            if (!self.ClickSucceed(eventData.Position))
                 return;
 
-            if (!self.Raycast(eventData.position, out self.m_ClickRaycastHit))
+            if (!self.Raycast(eventData.Position, out self.m_ClickRaycastHit))
                 return;
 
-            var clickObj = self.m_ClickRaycastHit.collider.gameObject;
+            var clickObj = self.m_ClickRaycastHit.collider.GameObject;
             var clickObjParent = self.UI3DDisplay.m_MultipleTargetMode ? self.GetMultipleTargetByClick(clickObj) : self.UI3DDisplay.m_ShowObject;
 
             try
@@ -108,7 +108,7 @@ namespace ET.Client
         private static bool ClickSucceed(this YIUI3DDisplayChild self, Vector2 upPos)
         {
             var offset = upPos - self.m_OnClickDownPos;
-            return Math.Abs(offset.x) <= self.UI3DDisplay.m_OnClickOffset.x && Math.Abs(offset.y) <= self.UI3DDisplay.m_OnClickOffset.y;
+            return Math.Abs(offset.X) <= self.UI3DDisplay.m_OnClickOffset.X && Math.Abs(offset.Y) <= self.UI3DDisplay.m_OnClickOffset.Y;
         }
     }
 }

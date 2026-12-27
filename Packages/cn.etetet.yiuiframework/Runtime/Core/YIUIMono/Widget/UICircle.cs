@@ -1,10 +1,11 @@
 using XEngine.Runtime;
 using XEngine.Runtime.UI;
+using XEngine.Vector;
 
 namespace YIUIFramework
 {
     /// <summary>
-    /// 圆形遮罩
+    /// 圆形/三角遮罩（原生 XEngine UIBehaviour/VertexHelper 实现）。
     /// </summary>
     public class UICircle : Graphic
     {
@@ -12,25 +13,13 @@ namespace YIUIFramework
         {
             vh.Clear();
 
-            Vector2 size  = rectTransform.rect.size;
-            Vector2 pivot = rectTransform.pivot;
+            Float2 size = RectTransform.LocalRect.Size;
+            Float2 pivot = RectTransform.Pivot;
+            Color clear = new Color(0f, 0f, 0f, 0f);
 
-            UIVertex vertex = UIVertex.simpleVert;
-            vertex.color = Color.clear;
-
-            // 顶点1
-            vertex.position = new Vector2(pivot.x * size.x, pivot.y * size.y);
-            vh.AddVert(vertex);
-
-            // 顶点2
-            vertex.position = new Vector2((pivot.x - 0.5f) * size.x, (pivot.y - 0.5f) * size.y);
-            vh.AddVert(vertex);
-
-            // 顶点3
-            vertex.position = new Vector2((pivot.x + 0.5f) * size.x, (pivot.y - 0.5f) * size.y);
-            vh.AddVert(vertex);
-
-            // 添加三角形
+            vh.AddVert(new Float3(pivot.X * size.X, pivot.Y * size.Y, 0f), clear, Float2.Zero);
+            vh.AddVert(new Float3((pivot.X - 0.5f) * size.X, (pivot.Y - 0.5f) * size.Y, 0f), clear, Float2.Zero);
+            vh.AddVert(new Float3((pivot.X + 0.5f) * size.X, (pivot.Y - 0.5f) * size.Y, 0f), clear, Float2.Zero);
             vh.AddTriangle(0, 1, 2);
         }
     }

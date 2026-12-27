@@ -1,5 +1,5 @@
-﻿using System;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
 
 namespace ET.Client
 {
@@ -9,7 +9,7 @@ namespace ET.Client
         [EntitySystem]
         private static void Destroy(this GameObjectComponent self)
         {
-            UnityEngine.Object.Destroy(self.GameObject);
+            XEngine.Runtime.EngineObject.Destroy(self.GameObject);
         }
         
         [EntitySystem]

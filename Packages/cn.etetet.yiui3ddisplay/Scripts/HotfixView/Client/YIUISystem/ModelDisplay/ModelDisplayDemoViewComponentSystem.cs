@@ -1,5 +1,5 @@
-﻿using System;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
 using YIUIFramework;
 
 namespace ET.Client
@@ -44,7 +44,7 @@ namespace ET.Client
         [EntitySystem]
         private static void YIUI3DDisplayClick(this ModelDisplayDemoViewComponent self, UI3DDisplay display, GameObject target, GameObject root)
         {
-            Log.Info($"点击模型 目标: {target.name}  根节点:{root.name}");
+            Log.Info($"点击模型 目标: {target.Name}  根节点:{root.Name}");
         }
 
         #region YIUIEvent开始

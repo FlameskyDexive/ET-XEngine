@@ -4,58 +4,19 @@ using XEngine.Runtime.UI;
 namespace YIUIFramework
 {
     /// <summary>
-    /// 不可见的一个图，用来阻挡UI的投射。
+    /// 不可见的透明矩形区域，用于阻挡 XGUI 射线投射。
     /// </summary>
     [AddComponentMenu("YIUIFramework/Widget/阻挡UI 【UIBlock】")]
-    [RequireComponent(typeof(CanvasRenderer))]
-    public class UIBlock : Graphic, ICanvasRaycastFilter
+    public class UIBlock : Graphic
     {
-        public override bool raycastTarget
+        public UIBlock()
         {
-            get => true;
-            set { }
+            this.RaycastTarget = true;
         }
 
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("StyleCop.CSharp.NamingRules",
-                                                         "SA1300:ElementMustBeginWithUpperCaseLetter",
-                                                         Justification = "Reviewed. Suppression is OK here.")]
-        public override Texture mainTexture
+        public override void GenerateMesh(UIMeshBuilder meshBuilder, in UIContext context)
         {
-            get { return null; }
-        }
-
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("StyleCop.CSharp.NamingRules",
-                                                         "SA1300:ElementMustBeginWithUpperCaseLetter",
-                                                         Justification = "Reviewed. Suppression is OK here.")]
-        public override Material materialForRendering
-        {
-            get { return null; }
-        }
-
-        public bool IsRaycastLocationValid(Vector2 screenPoint, Camera eventCamera)
-        {
-            return true;
-        }
-
-        protected override void OnPopulateMesh(VertexHelper vh)
-        {
-            vh.Clear();
-        }
-
-        public override void SetAllDirty()
-        {
-        }
-
-        public override void SetLayoutDirty()
-        {
-        }
-
-        public override void SetVerticesDirty()
-        {
-        }
-
-        public override void SetMaterialDirty()
-        {
+            // 不生成任何几何顶点，仅参与射线拦截。
         }
     }
 }

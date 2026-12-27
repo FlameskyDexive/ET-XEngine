@@ -1,5 +1,5 @@
-﻿using System;
-using UnityObject = UnityEngine.Object;
+using System;
+using UnityObject = XEngine.Runtime.EngineObject;
 
 namespace ET.Client
 {

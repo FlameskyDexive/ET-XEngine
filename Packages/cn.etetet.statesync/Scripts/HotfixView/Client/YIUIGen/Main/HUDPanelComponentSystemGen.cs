@@ -1,5 +1,5 @@
-﻿using System;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
 using YIUIFramework;
 using System.Collections.Generic;
 
@@ -33,7 +33,7 @@ namespace ET.Client
             self.UIPanel.StackOption = EPanelStackOption.None;
             self.UIPanel.Priority = 0;
 
-            self.u_ComHPContent = self.UIBase.ComponentTable.FindComponent<UnityEngine.RectTransform>("u_ComHPContent");
+            self.u_ComHPContent = self.UIBase.ComponentTable.FindComponent<XEngine.Vector.RectTransform>("u_ComHPContent");
 
         }
     }

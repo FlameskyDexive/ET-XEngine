@@ -8,7 +8,10 @@
         "ET.Model",
         "ET.XAssets",
         "ET.HotfixRuntime",
-        "ET.YIUIFramework"
+        "ET.YIUIFramework",
+        "XEngine.XGUI.Runtime",
+        "XEngine.CameraRig.Runtime",
+        "XEngine.InputSystem.Runtime"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

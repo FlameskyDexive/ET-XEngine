@@ -27,7 +27,7 @@ namespace YIUIFramework
                 return;
             }
 
-            var cde = EventTable.gameObject.GetComponent<UIBindCDETable>();
+            var cde = EventTable.GameObject.GetComponent<UIBindCDETable>();
             if (cde == null)
             {
                 Logger.LogError($"没有找到UIBindCDETable组件");
@@ -37,7 +37,7 @@ namespace YIUIFramework
             var resName = cde.ResName;
             if (string.IsNullOrEmpty(resName))
             {
-                resName = EventTable.gameObject.name.Replace("(Clone)", "");
+                resName = EventTable.GameObject.Name.Replace("(Clone)", "");
             }
 
             var searchName = $"On{m_EventName.Replace("u_", "")}Invoke";

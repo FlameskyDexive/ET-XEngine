@@ -75,7 +75,7 @@ namespace YIUIFramework
         {
             if (!this.m_AllChildUIOwner.TryAdd(uiName, uiBase))
             {
-                Debug.LogError($"{name} 已存在 {uiName} 请检查为何重复添加 是否存在同名组件");
+                Debug.LogError($"{GameObject.Name} 已存在 {uiName} 请检查为何重复添加 是否存在同名组件");
             }
         }
 
@@ -86,7 +86,7 @@ namespace YIUIFramework
                 return owner;
             }
 
-            Debug.LogError($"{this.name} 不存在 {uiName} 请检查");
+            Debug.LogError($"{this.Name} 不存在 {uiName} 请检查");
             return null;
         }
 

@@ -1,6 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using UnityEngine;
+using XEngine.Runtime;
 using YIUIFramework;
 
 namespace ET.Client
@@ -59,13 +59,13 @@ namespace ET.Client
                 return;
             }
 
-            SetPosAndRotAndParent(obj.transform, lookCamera, parent);
+            SetPosAndRotAndParent(obj.Transform, lookCamera, parent);
 
-            self.SetAllAnimatorCullingMode(obj.transform);
+            self.SetAllAnimatorCullingMode(obj.Transform);
 
             self.SetColliderLayer(obj);
 
-            self.SetupShowLayerTarget(obj.transform);
+            self.SetupShowLayerTarget(obj.Transform);
 
             self.m_AllMultipleTarget.Add(obj);
         }
@@ -92,11 +92,11 @@ namespace ET.Client
             if (self.IsMultipleTarget(child))
                 return child;
 
-            var parent = child.transform.parent;
+            var parent = child.Transform.parent;
             if (parent)
-                return self.GetMultipleTargetByClick(parent.gameObject);
+                return self.GetMultipleTargetByClick(parent.GameObject);
 
-            Debug.LogError($"没有找到这个对象 {child.name}");
+            Debug.LogError($"没有找到这个对象 {child.Name}");
             return null;
         }
 
@@ -126,11 +126,11 @@ namespace ET.Client
             if (parent)
                 target.SetParent(parent, false);
 
-            target.localPosition = Vector3.zero;
+            target.LocalPosition = Float3.Zero;
 
-            target.localScale = Vector3.one;
+            target.LocalScale = Float3.One;
 
-            target.localRotation = lookCamera ? lookCamera.transform.localRotation : Quaternion.identity;
+            target.LocalRotation = lookCamera ? lookCamera.Transform.LocalRotation : Quaternion.Identity;
         }
     }
 }

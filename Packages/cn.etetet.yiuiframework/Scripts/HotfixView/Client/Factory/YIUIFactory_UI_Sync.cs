@@ -1,4 +1,4 @@
-﻿#if !YIUIMACRO_SYNCLOAD_CLOSE
+#if !YIUIMACRO_SYNCLOAD_CLOSE
 //------------------------------------------------------------
 // Author: 亦亦
 // Mail: 379338943@qq.com
@@ -6,7 +6,7 @@
 //------------------------------------------------------------
 
 using System;
-using UnityEngine;
+using XEngine.Runtime;
 using YIUIFramework;
 
 namespace ET.Client
@@ -67,7 +67,7 @@ namespace ET.Client
             var instance = (T)Create(scene, vo, parentEntity);
             if (instance == null) return null;
 
-            SetParent(instance.GetParent<YIUIChild>().OwnerRectTransform, parent ? parent : scene.YIUIMgr().UICache);
+            SetParent(instance.GetParent<YIUIChild>().OwnerRectTransform, parent != null ? parent : scene.YIUIMgr().UICache.Transform);
 
             return instance;
         }
@@ -86,7 +86,7 @@ namespace ET.Client
             var instance = Create(scene, vo, parentEntity);
             if (instance == null) return null;
 
-            SetParent(instance.GetParent<YIUIChild>().OwnerRectTransform, parent ? parent : scene.YIUIMgr().UICache);
+            SetParent(instance.GetParent<YIUIChild>().OwnerRectTransform, parent != null ? parent : scene.YIUIMgr().UICache.Transform);
 
             return instance;
         }

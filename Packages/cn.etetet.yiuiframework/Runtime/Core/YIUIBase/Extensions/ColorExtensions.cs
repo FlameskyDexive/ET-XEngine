@@ -11,7 +11,7 @@ namespace YIUIFramework
         {
             for (int i = 0; i < colors.Length; ++i)
             {
-                colors[i].a = alpha;
+                colors[i].A = alpha;
             }
 
             return colors;
@@ -22,7 +22,7 @@ namespace YIUIFramework
         /// </summary>
         public static Color SetAlpha(this Color color, float alpha)
         {
-            color.a = alpha;
+            color.A = alpha;
             return color;
         }
 
@@ -43,7 +43,7 @@ namespace YIUIFramework
                 }
                 else
                 {
-                    c[i] = Mathf.Clamp(c[i], 0.0f, 1.0f);
+                    c[i] = Maths.Clamp(c[i], 0.0f, 1.0f);
                 }
             }
 
@@ -55,7 +55,7 @@ namespace YIUIFramework
         /// </summary>
         public static float Luminance(this Color c)
         {
-            return (0.3f * c.r) + (0.59f * c.g) + (0.11f * c.b);
+            return (0.3f * c.R) + (0.59f * c.G) + (0.11f * c.B);
         }
 
         /// <summary>
@@ -63,10 +63,10 @@ namespace YIUIFramework
         /// </summary>
         public static Color LerpRGB(Color a, Color b, float t)
         {
-            return new Color(Mathf.Lerp(a.r, b.r, t),
-                             Mathf.Lerp(a.g, b.g, t),
-                             Mathf.Lerp(a.b, b.b, t),
-                             a.a);
+            return new Color(Maths.Lerp(a.R, b.R, t),
+                             Maths.Lerp(a.G, b.G, t),
+                             Maths.Lerp(a.B, b.B, t),
+                             a.A);
         }
     }
 }

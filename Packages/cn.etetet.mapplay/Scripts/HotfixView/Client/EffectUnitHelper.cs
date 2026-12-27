@@ -1,5 +1,5 @@
-﻿using Unity.Mathematics;
-using UnityEngine;
+using XEngine.Runtime;
+using XEngine.Vector;
 
 namespace ET.Client
 {
@@ -8,38 +8,41 @@ namespace ET.Client
         public static GameObject Create(Unit unit, BindPoint bindPoint, GameObject gameObject, bool worldPositionStays, int duration)
         {
             GameObjectComponent gameObjectComponent = unit.GetComponent<GameObjectComponent>();
-            BindPointComponent bindPointComponent = gameObjectComponent.GameObject.GetComponent<BindPointComponent>();
+            BindPointComponent bindPointComponent = gameObjectComponent.GameObject?.GetComponent<BindPointComponent>();
+            Transform bindPointTransform = null;
+            if (bindPointComponent != null)
+            {
+                bindPointComponent.GetBindPoints().TryGetValue(bindPoint, out bindPointTransform);
+            }
 
-            Transform bindPointTransform = bindPointComponent.GetBindPoints()[bindPoint];
+            GameObject effect = gameObject;
+            if (effect != null && bindPointTransform != null)
+            {
+                if (worldPositionStays)
+                {
+                    effect.Transform.Position = bindPointTransform.Position;
+                    effect.Transform.Rotation = gameObjectComponent.GameObject.Transform.Rotation;
+                }
+                else
+                {
+                    effect.Transform.SetParent(bindPointTransform, false);
+                }
+            }
 
-            GameObject effect;
-            if (worldPositionStays)
-            {
-                effect = UnityEngine.Object.Instantiate(gameObject, bindPointTransform.position, gameObjectComponent.GameObject.transform.rotation);
-            }
-            else
-            {
-                effect = UnityEngine.Object.Instantiate(gameObject, bindPointTransform, false);
-            }
-            
-            if (duration > 0)
-            {
-                UnityEngine.Object.Destroy(effect, duration / 1000f);
-            }
-            
             return effect;
         }
-        
-        public static GameObject Create(GameObject gameObject, Vector3 pos, Quaternion quaternion, int duration)
+
+        public static GameObject Create(GameObject gameObject, Float3 pos, Quaternion quaternion, int duration)
         {
-            GameObject effect = UnityEngine.Object.Instantiate(gameObject, pos, quaternion);
-            effect.transform.SetParent(GameObject.Find("/Global/Unit").transform);
-            
-            if (duration > 0)
+            if (gameObject != null)
             {
-                UnityEngine.Object.Destroy(effect, duration / 1000f);
+                gameObject.Transform.Position = pos;
+                gameObject.Transform.Rotation = quaternion;
+                var unitRoot = SceneFindHelper.Find("/Global/Unit");
+                if (unitRoot != null) gameObject.Transform.SetParent(unitRoot.Transform);
             }
-            return effect;
+
+            return gameObject;
         }
     }
 }

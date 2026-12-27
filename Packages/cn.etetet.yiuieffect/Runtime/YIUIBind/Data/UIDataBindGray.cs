@@ -1,6 +1,4 @@
-﻿using Coffee.UIEffects;
-using Sirenix.OdinInspector;
-using UnityEngine;
+﻿using XEngine.Runtime;
 
 namespace YIUIFramework
 {
@@ -12,12 +10,12 @@ namespace YIUIFramework
         [SerializeField]
         [Range(0, 1)]
         [LabelText("启用时灰度值")]
-        private float m_EnabledGray = 1;
+        private float m_EnabledGray = 1f;
 
         [SerializeField]
         [Range(0, 1)]
         [LabelText("禁用时灰度值")]
-        private float m_DisabledGray = 0;
+        private float m_DisabledGray = 0f;
 
         [SerializeField]
         [ReadOnly]
@@ -28,14 +26,22 @@ namespace YIUIFramework
         protected override void OnRefreshData()
         {
             base.OnRefreshData();
-            m_Grayscale            ??= GetComponent<UIEffect>();
-            m_Grayscale.toneFilter =   ToneFilter.Grayscale;
+            this.m_Grayscale ??= this.GetComponent<UIEffect>();
+            if (this.m_Grayscale != null)
+            {
+                this.m_Grayscale.toneFilter = ToneFilter.Grayscale;
+            }
         }
 
         protected override void OnValueChanged()
         {
-            if (m_Grayscale == null) return;
-            m_Grayscale.toneIntensity = GetResult() ? m_EnabledGray : m_DisabledGray;
+            if (this.m_Grayscale == null)
+            {
+                return;
+            }
+
+            this.m_Grayscale.toneIntensity = this.GetResult() ? this.m_EnabledGray : this.m_DisabledGray;
+            this.m_Grayscale.SetMaterialDirty();
         }
     }
 }

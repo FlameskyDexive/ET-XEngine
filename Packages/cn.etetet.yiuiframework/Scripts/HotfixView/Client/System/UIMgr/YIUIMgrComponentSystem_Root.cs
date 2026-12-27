@@ -1,6 +1,6 @@
-﻿using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
+using System.Collections.Generic;
+using XEngine.Runtime;
+using XEngine.Runtime.UI;
 using YIUIFramework;
 
 namespace ET.Client
@@ -12,7 +12,7 @@ namespace ET.Client
             #region UICanvasRoot 查找各种组件
 
             EntityRef<YIUIMgrComponent> selfRef = self;
-            self.UIRoot = GameObject.Find(YIUIConstHelper.Const.UIRootName);
+            self.UIRoot = SceneFindHelper.Find(YIUIConstHelper.Const.UIRootName);
             if (self.UIRoot == null)
             {
                 self.UIRoot = await self.GetComponent<YIUILoadComponent>().LoadAssetAsyncInstantiate(YIUIConstHelper.Const.UIRootPkgName, YIUIConstHelper.Const.UIRootName);
@@ -25,11 +25,11 @@ namespace ET.Client
                 return false;
             }
 
-            self.UIRoot.name = self.UIRoot.name.Replace("(Clone)", "");
-            UnityEngine.Object.DontDestroyOnLoad(self.UIRoot);
+            self.UIRoot.Name = self.UIRoot.Name.Replace("(Clone)", "");
+            XEngine.Runtime.Resources.Scene.DontDestroyOnLoad(self.UIRoot);
 
             //root可修改位置防止与世界3D场景重叠导致不好编辑
-            self.UIRoot.transform.position = new Vector3(YIUIConstHelper.Const.RootPosOffset, YIUIConstHelper.Const.RootPosOffset, 0);
+            self.UIRoot.Transform.Position = new Vector3(YIUIConstHelper.Const.RootPosOffset, YIUIConstHelper.Const.RootPosOffset, 0);
 
             self.UICanvas = self.UIRoot.GetComponentInChildren<Canvas>();
             if (self.UICanvas == null)
@@ -38,9 +38,9 @@ namespace ET.Client
                 return false;
             }
 
-            self.UICanvasRoot = self.UICanvas.gameObject;
+            self.UICanvasRoot = self.UICanvas.GameObject;
 
-            self.UILayerRoot = self.UICanvasRoot.transform.FindChildByName(YIUIConstHelper.Const.UILayerRootName)?.GetComponent<RectTransform>();
+            self.UILayerRoot = self.UICanvasRoot.Transform.FindChildByName(YIUIConstHelper.Const.UILayerRootName)?.GetComponent<RectTransform>();
             if (self.UILayerRoot == null)
             {
                 Debug.LogError($"初始化错误 没有找到UILayerRoot");
@@ -61,18 +61,8 @@ namespace ET.Client
                 return false;
             }
 
-            canvas.renderMode = RenderMode.ScreenSpaceCamera;
-            canvas.worldCamera = self.UICamera;
-
-            var canvasScaler = self.UICanvasRoot.GetComponent<CanvasScaler>();
-            if (canvasScaler == null)
-            {
-                Debug.LogError($"初始化错误 没有找到UICanvasRoot - CanvasScaler");
-                return false;
-            }
-
-            canvasScaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            canvasScaler.referenceResolution = new Vector2(YIUIConstHelper.Const.DesignScreenWidth, YIUIConstHelper.Const.DesignScreenHeight);
+            canvas.RenderMode = RenderMode.ScreenSpaceCamera;
+            canvas.ReferenceResolution = new Float2(YIUIConstHelper.Const.DesignScreenWidth, YIUIConstHelper.Const.DesignScreenHeight);
 
             #endregion
 
@@ -83,30 +73,30 @@ namespace ET.Client
             {
                 var layer = new GameObject($"Layer{i}-{(EPanelLayer)i}");
                 var rect = layer.AddComponent<RectTransform>();
-                rect.SetParent(self.UILayerRoot);
-                rect.localScale = Vector3.one;
-                rect.pivot = new Vector2(0.5f, 0.5f);
-                rect.anchorMax = Vector2.one;
-                rect.anchorMin = Vector2.zero;
-                rect.sizeDelta = Vector2.zero;
-                rect.localRotation = Quaternion.identity;
-                rect.localPosition = new Vector3(0, 0, i * YIUIConstHelper.Const.LayerDistance);
+                rect.Transform.SetParent(self.UILayerRoot.Transform);
+                rect.LocalScale = Float3.One;
+                rect.Pivot = new Float2(0.5f, 0.5f);
+                rect.AnchorMax = Float2.One;
+                rect.AnchorMin = Float2.Zero;
+                rect.SizeDelta = Float2.Zero;
+                rect.LocalRotation = Quaternion.Identity;
+                rect.LocalPosition = new Float3(0, 0, i * YIUIConstHelper.Const.LayerDistance);
                 var rectDic = new Dictionary<RectTransform, List<PanelInfo>> { { rect, new List<PanelInfo>() } };
                 self.m_AllPanelLayer.Add((EPanelLayer)i, rectDic);
             }
 
-            self.GetLayerRect(EPanelLayer.Cache).gameObject.SetActive(false);
+            self.GetLayerRect(EPanelLayer.Cache).GameObject.SetActive(false);
 
             self.InitAddUIBlock(); //所有层级初始化后添加一个终极屏蔽层 可根据API 定时屏蔽UI操作
 
             // ReSharper disable once Unity.InefficientPropertyAccess
-            self.UICamera.transform.localPosition = new Vector3(self.UILayerRoot.localPosition.x, self.UILayerRoot.localPosition.y, -1000);
+            self.UICamera.Transform.LocalPosition = new Float3(self.UILayerRoot.LocalPosition.X, self.UILayerRoot.LocalPosition.Y, -1000);
 
-            self.UICamera.clearFlags = CameraClearFlags.Depth;
-            self.UICamera.orthographic = true;
+            self.UICamera.ClearFlags = CameraClearFlags.Depth;
+            self.UICamera.ProjectionMode = Camera.ProjectionType.Orthographic;
 
             //根据需求可以修改摄像机的远裁剪平面大小 没必要设置的很大
-            //UICamera.farClipPlane = ((len + 1) * YIUIMgrComponent.LayerDistance) * UICanvasRoot.transform.localScale.x;
+            //UICamera.farClipPlane = ((len + 1) * YIUIMgrComponent.LayerDistance) * UICanvasRoot.Transform.LocalScale.X;
 
             return true;
         }
@@ -114,9 +104,9 @@ namespace ET.Client
         internal static void ResetRoot(this YIUIMgrComponent self)
         {
             if (self.UILayerRoot == null) return;
-            for (int i = self.UILayerRoot.transform.childCount - 1; i >= 0; i--)
+            for (int i = self.UILayerRoot.Transform.ChildCount - 1; i >= 0; i--)
             {
-                UnityEngine.Object.Destroy(self.UILayerRoot.transform.GetChild(i).gameObject);
+                XEngine.Runtime.EngineObject.Destroy(self.UILayerRoot.Transform.GetChild(i).GameObject);
             }
         }
 

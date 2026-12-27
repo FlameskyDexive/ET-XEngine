@@ -92,7 +92,7 @@ namespace YIUIFramework
                 }
                 catch (Exception e)
                 {
-                    Logger.LogError($"{name} 字符串拼接Format 出错请检查是否有拼写错误  {m_Format} , {e}", this.gameObject);
+                    Logger.LogError($"{GameObject.Name} 字符串拼接Format 出错请检查是否有拼写错误  {m_Format} , {e}", this.GameObject);
                 }
             }
         }

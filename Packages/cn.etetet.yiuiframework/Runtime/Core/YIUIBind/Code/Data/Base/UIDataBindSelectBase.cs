@@ -113,7 +113,7 @@ namespace YIUIFramework
             var data = value?.Data;
             if (data == null)
             {
-                Logger.LogErrorContext(this, $"{name}空数据 请检查为什么 当前是否不在预制件编辑器中使用了");
+                Logger.LogErrorContext(this, $"{GameObject.Name}空数据 请检查为什么 当前是否不在预制件编辑器中使用了");
                 return;
             }
 

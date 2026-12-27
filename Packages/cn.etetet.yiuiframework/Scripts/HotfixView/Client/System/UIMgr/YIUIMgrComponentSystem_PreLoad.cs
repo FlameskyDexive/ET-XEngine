@@ -1,5 +1,5 @@
-﻿using System;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
 using YIUIFramework;
 
 namespace ET.Client
@@ -167,7 +167,7 @@ namespace ET.Client
 
             var layerRect = self.GetLayerRect(EPanelLayer.Cache);
             uiRect.SetParent(layerRect, false);
-            uiRect.gameObject.SetActive(false);
+            uiRect.GameObject.SetActive(false);
         }
     }
 }

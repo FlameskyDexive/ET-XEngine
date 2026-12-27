@@ -68,7 +68,7 @@ namespace YIUIFramework
 
             var dataValue = GetFirstValue<float>();
             m_TargetValue  = dataValue;
-            m_Slider.value = dataValue;
+            m_Slider.Value = dataValue;
             m_PlayingTween = false;
         }
 
@@ -77,7 +77,7 @@ namespace YIUIFramework
             if (m_Slider == null) return;
 
             var dataValue = GetFirstValue<float>();
-            if (m_TweenSpeed > 0.0f && Application.isPlaying)
+            if (m_TweenSpeed > 0.0f && Application.IsPlaying)
             {
                 m_TargetValue  = dataValue;
                 m_PlayingTween = true;
@@ -85,7 +85,7 @@ namespace YIUIFramework
             else
             {
                 m_TargetValue  = dataValue;
-                m_Slider.value = dataValue;
+                m_Slider.Value = dataValue;
                 m_PlayingTween = false;
             }
         }
@@ -98,9 +98,9 @@ namespace YIUIFramework
             //这里还是处理
             if (m_TweenSpeed <= 0)
             {
-                if (!Mathf.Approximately(m_Slider.value, m_TargetValue))
+                if (!(Maths.Abs(m_Slider.Value - m_TargetValue) < 1e-5f))
                 {
-                    m_Slider.value = m_TargetValue;
+                    m_Slider.Value = m_TargetValue;
                 }
             }
         }
@@ -110,7 +110,7 @@ namespace YIUIFramework
         {
             if (m_PlayingTween &&
                 m_TweenSpeed > 0.0f &&
-                !Mathf.Approximately(m_Slider.value, m_TargetValue))
+                !(Maths.Abs(m_Slider.Value - m_TargetValue) < 1e-5f))
             {
                 switch (m_TweenType)
                 {
@@ -129,62 +129,62 @@ namespace YIUIFramework
 
         private void UpdateIncreaseOnly()
         {
-            if (m_TargetValue > m_Slider.value)
+            if (m_TargetValue > m_Slider.Value)
             {
                 UpdateDoubleWay();
                 return;
             }
 
-            var movement = m_TweenSpeed * Time.deltaTime;
-            var newValue = m_Slider.value + movement;
-            if (newValue >= m_Slider.maxValue)
+            var movement = m_TweenSpeed * Time.DeltaTime;
+            var newValue = m_Slider.Value + movement;
+            if (newValue >= m_Slider.MaxValue)
             {
-                m_Slider.value = m_Slider.minValue;
+                m_Slider.Value = m_Slider.MinValue;
             }
             else
             {
-                m_Slider.value = newValue;
+                m_Slider.Value = newValue;
             }
         }
 
         private void UpdateDecreaseOnly()
         {
-            if (m_TargetValue < m_Slider.value)
+            if (m_TargetValue < m_Slider.Value)
             {
                 UpdateDoubleWay();
                 return;
             }
 
-            var movement = m_TweenSpeed * Time.deltaTime;
-            var newValue = m_Slider.value - movement;
-            if (newValue <= m_Slider.minValue)
+            var movement = m_TweenSpeed * Time.DeltaTime;
+            var newValue = m_Slider.Value - movement;
+            if (newValue <= m_Slider.MinValue)
             {
-                m_Slider.value = m_Slider.maxValue;
+                m_Slider.Value = m_Slider.MaxValue;
             }
             else
             {
-                m_Slider.value = newValue;
+                m_Slider.Value = newValue;
             }
         }
 
         private void UpdateDoubleWay()
         {
-            var offset   = m_TargetValue - m_Slider.value;
-            var movement = m_TweenSpeed * Time.deltaTime;
-            if (movement > Mathf.Abs(offset))
+            var offset   = m_TargetValue - m_Slider.Value;
+            var movement = m_TweenSpeed * Time.DeltaTime;
+            if (movement > Maths.Abs(offset))
             {
-                m_Slider.value = m_TargetValue;
+                m_Slider.Value = m_TargetValue;
                 m_PlayingTween = false;
             }
             else
             {
                 if (offset > 0.0f)
                 {
-                    m_Slider.value += movement;
+                    m_Slider.Value += movement;
                 }
                 else
                 {
-                    m_Slider.value -= movement;
+                    m_Slider.Value -= movement;
                 }
             }
         }

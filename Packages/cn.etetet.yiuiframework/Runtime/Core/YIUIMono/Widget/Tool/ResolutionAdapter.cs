@@ -1,70 +1,16 @@
-#if XENGINE_EDITOR
-using UnityEditor;
-#endif
 using XEngine.Runtime;
 using XEngine.Runtime.UI;
 
 namespace YIUIFramework
 {
     /// <summary>
-    ///自适应不同分辨率。
+    /// 自适应不同分辨率（由 XEngine GameCanvas/CanvasScaler 接管）。
     /// </summary>
     [RequireComponent(typeof(CanvasScaler))]
     [ExecuteInEditMode]
     [AddComponentMenu("YIUIFramework/Widget/自适应不同分辨率 【ResolutionAdapter】")]
     public class ResolutionAdapter : MonoBehaviour
     {
-        private Canvas       canvas;
-        private CanvasScaler scaler;
-
-        private void Awake()
-        {
-            this.canvas = this.GetComponent<Canvas>();
-            if (null == this.canvas || !this.canvas.isRootCanvas)
-            {
-                return;
-            }
-
-            this.AdaptResolution();
-        }
-
-        #if XENGINE_EDITOR
-        private void Update()
-        {
-            this.AdaptResolution();
-        }
-
-        private void OnValidate()
-        {
-            this.AdaptResolution();
-        }
-        #endif
-
-        private void AdaptResolution()
-        {
-            #if XENGINE_EDITOR
-            var prefabType = PrefabUtility.GetPrefabAssetType(this.gameObject);
-            if (prefabType == PrefabAssetType.Regular)
-            {
-                return;
-            }
-            #endif
-
-            if (null == this.scaler)
-            {
-                this.scaler = this.GetComponent<CanvasScaler>();
-            }
-
-            var radio    = (float)Screen.width / Screen.height;
-            var refRadio = this.scaler.referenceResolution.x / this.scaler.referenceResolution.y;
-            if (radio >= refRadio)
-            {
-                this.scaler.matchWidthOrHeight = 1.0f;
-            }
-            else
-            {
-                this.scaler.matchWidthOrHeight = 0.0f;
-            }
-        }
+        public override void Start() { }
     }
 }

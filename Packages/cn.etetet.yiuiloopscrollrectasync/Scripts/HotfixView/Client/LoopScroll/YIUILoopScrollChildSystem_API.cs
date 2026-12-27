@@ -1,8 +1,8 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEngine;
+using XEngine.Runtime;
 
 namespace ET.Client
 {
@@ -83,7 +83,7 @@ namespace ET.Client
         //如果 < 0 则表示这个对象在对象池里
         public static int GetItemIndex(this YIUILoopScrollChild self, Entity item)
         {
-            return self.GetItemIndex(item.GetParent<YIUIChild>().OwnerRectTransform);
+            return self.GetItemIndex(item.GetParent<YIUIChild>().OwnerRectTransform.Transform);
         }
 
         //只能获取当前可见的对象
@@ -91,17 +91,17 @@ namespace ET.Client
         {
             if (index < self.ItemStart || index >= self.ItemEnd) return null;
             var childIndex = index - self.ItemStart;
-            if (childIndex < 0 || childIndex >= self.Content.childCount)
+            if (childIndex < 0 || childIndex >= self.Content.Transform.ChildCount)
             {
                 if (log)
                 {
-                    Debug.LogError($"索引错误 请检查 index:{index} Start:{self.ItemStart} childIndex:{childIndex} childCount:{self.Content.childCount}");
+                    Debug.LogError($"索引错误 请检查 index:{index} Start:{self.ItemStart} childIndex:{childIndex} childCount:{self.Content.Transform.ChildCount}");
                 }
 
                 return null;
             }
 
-            var transform = self.Content.GetChild(childIndex);
+            var transform = self.Content.Transform.GetChild(childIndex);
             var item = self.GetItemRendererByDic(transform);
             return item;
         }

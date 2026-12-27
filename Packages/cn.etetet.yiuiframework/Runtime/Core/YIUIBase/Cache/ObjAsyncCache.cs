@@ -46,23 +46,23 @@ namespace YIUIFramework
 
             if (m_CreateInterval > 0)
             {
-                using var _ = await EventSystem.Instance.YIUIInvokeEntityAsync<YIUIInvokeEntity_CoroutineLock, ETTask<Entity>>(Entity, new YIUIInvokeEntity_CoroutineLock { Lock = this.GetHashCode() });
+                using var _ = await ET.EventSystem.Instance.YIUIInvokeEntityAsync<YIUIInvokeEntity_CoroutineLock, ETTask<Entity>>(Entity, new YIUIInvokeEntity_CoroutineLock { Lock = this.GetHashCode() });
 
                 if (m_LastCreateTime > 0)
                 {
-                    var waitTime = m_LastCreateTime - XEngine.Runtime.Time.time;
+                    var waitTime = m_LastCreateTime - XEngine.Runtime.Time.TimeSinceStartup;
                     if (waitTime > 0)
                     {
-                        await EventSystem.Instance.YIUIInvokeEntityAsync<YIUIInvokeEntity_WaitAsync, ETTask>(Entity, new YIUIInvokeEntity_WaitAsync
+                        await ET.EventSystem.Instance.YIUIInvokeEntityAsync<YIUIInvokeEntity_WaitAsync, ETTask>(Entity, new YIUIInvokeEntity_WaitAsync
                         {
                             Time = (long)(waitTime * 1000)
                         });
                     }
                 }
 
-                var createBeforeTime = XEngine.Runtime.Time.time;
+                var createBeforeTime = XEngine.Runtime.Time.TimeSinceStartup;
                 var item = await m_CreateCallback.Invoke();
-                var currentTime = XEngine.Runtime.Time.time;
+                var currentTime = XEngine.Runtime.Time.TimeSinceStartup;
                 var residueTime = m_CreateInterval - (currentTime - createBeforeTime);
                 m_LastCreateTime = residueTime <= 0 ? 0 : currentTime + residueTime;
                 return item;

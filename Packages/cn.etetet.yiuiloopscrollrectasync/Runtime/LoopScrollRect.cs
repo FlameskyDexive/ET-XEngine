@@ -1,11 +1,11 @@
-﻿using UnityEngine;
+using XEngine.Runtime;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using ET;
 using YIUIFramework;
 
-namespace UnityEngine.UI
+namespace XEngine.Runtime.UI
 {
     public abstract partial class LoopScrollRect : LoopScrollRectBase
     {
@@ -24,13 +24,13 @@ namespace UnityEngine.UI
             if (deletedItemTypeStart > 0)
             {
                 deletedItemTypeStart--;
-                nextItem = m_Content.GetChild(0) as RectTransform;
+                nextItem = m_Content.Transform.GetChild(0).GameObject.RectTransform;
                 nextItem.SetSiblingIndex(itemIdx - itemTypeStart + deletedItemTypeStart);
             }
             else if (deletedItemTypeEnd > 0)
             {
                 deletedItemTypeEnd--;
-                nextItem = m_Content.GetChild(m_Content.childCount - 1) as RectTransform;
+                nextItem = m_Content.Transform.GetChild(m_Content.Transform.ChildCount - 1).GameObject.RectTransform;
                 nextItem.SetSiblingIndex(itemIdx - itemTypeStart + deletedItemTypeStart);
             }
             else
@@ -41,12 +41,12 @@ namespace UnityEngine.UI
                     Debug.LogError($"预制异步加载错误,没有加载到预制资源 请检查");
                     return null;
                 }
-                nextItem = prefabObj.transform as RectTransform;
-                nextItem.transform.SetParent(m_Content, false);
-                nextItem.gameObject.SetActive(true);
+                nextItem = prefabObj.RectTransform;
+                nextItem.Transform.SetParent(m_Content.Transform, false);
+                nextItem.GameObject.SetActive(true);
             }
 
-            ProvideData(nextItem, itemIdx);
+            ProvideData(nextItem.Transform, itemIdx);
             return nextItem;
         }
 
@@ -60,12 +60,12 @@ namespace UnityEngine.UI
 
         protected override void ClearTempPool()
         {
-            Debug.Assert(m_Content.childCount >= deletedItemTypeStart + deletedItemTypeEnd);
+            Debug.Assert(m_Content.Transform.ChildCount >= deletedItemTypeStart + deletedItemTypeEnd);
             if (deletedItemTypeStart > 0)
             {
                 for (int i = deletedItemTypeStart - 1; i >= 0; i--)
                 {
-                    prefabSource.ReturnObject(m_Content.GetChild(i));
+                    prefabSource.ReturnObject(m_Content.Transform.GetChild(i));
                 }
 
                 deletedItemTypeStart = 0;
@@ -73,10 +73,10 @@ namespace UnityEngine.UI
 
             if (deletedItemTypeEnd > 0)
             {
-                int t = m_Content.childCount - deletedItemTypeEnd;
-                for (int i = m_Content.childCount - 1; i >= t; i--)
+                int t = m_Content.Transform.ChildCount - deletedItemTypeEnd;
+                for (int i = m_Content.Transform.ChildCount - 1; i >= t; i--)
                 {
-                    prefabSource.ReturnObject(m_Content.GetChild(i));
+                    prefabSource.ReturnObject(m_Content.Transform.GetChild(i));
                 }
 
                 deletedItemTypeEnd = 0;

@@ -1,5 +1,5 @@
-﻿using Unity.Mathematics;
-using UnityEngine;
+using XEngine.Vector;
+using XEngine.Runtime;
 
 namespace ET.Client
 {
@@ -7,16 +7,16 @@ namespace ET.Client
     {
         protected override int Run(BTCreateEffectOnPos node, BTEnv env)
         {
-            float3 pos = env.GetStruct<float3>(node.Pos);
+            Float3 pos = env.GetStruct<Float3>(node.Pos);
 
             CreateEffectOnPosAsync(env.Scene, node.EffectName, pos, node.Duration).Coroutine();
             return 0;
         }
         
-        private static async ETTask CreateEffectOnPosAsync(Scene scene, string effectName, float3 pos, int duration)
+        private static async ETTask CreateEffectOnPosAsync(Scene scene, string effectName, Float3 pos, int duration)
         {
             GameObject go = await scene.GetComponent<ResourcesLoaderComponent>().LoadAssetAsync<GameObject>(effectName);
-            EffectUnitHelper.Create(go, pos, Quaternion.identity, duration);
+            EffectUnitHelper.Create(go, pos, Quaternion.Identity, duration);
         }
     }
 }

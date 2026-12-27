@@ -1,6 +1,6 @@
-﻿using System;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
+using System;
+using XEngine.Runtime;
+
 
 namespace YIUIFramework
 {
@@ -11,7 +11,7 @@ namespace YIUIFramework
     {
         [LabelText("Id")]
         [LabelWidth(50)]
-        [MinValue(1)]
+        [Min(1)]
         [TableColumnWidth(150, resizable: false)]
         [ShowInInspector]
         [OdinSerialize]

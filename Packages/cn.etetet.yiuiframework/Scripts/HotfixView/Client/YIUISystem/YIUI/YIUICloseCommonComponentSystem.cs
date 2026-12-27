@@ -1,5 +1,5 @@
-﻿using System;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
 using YIUIFramework;
 using System.Collections.Generic;
 
@@ -22,7 +22,7 @@ namespace ET.Client
         {
             if (parent.Entity.Parent == null)
             {
-                Debug.LogError($"结构错误 无法找到可关闭UI {self.UIBase.OwnerGameObject}", self.UIBase.OwnerGameObject);
+                Debug.LogError($"结构错误 无法找到可关闭UI {self.UIBase.OwnerGameObject}");
                 return false;
             }
 

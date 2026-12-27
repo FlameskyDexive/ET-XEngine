@@ -22,7 +22,7 @@ namespace YIUIFramework
 
         public void OnPointerUp(PointerEventData eventData)
         {
-            if (m_Selectable != null && !m_Selectable.interactable)
+            if (m_Selectable != null && !m_Selectable.Interactable)
             {
                 return;
             }

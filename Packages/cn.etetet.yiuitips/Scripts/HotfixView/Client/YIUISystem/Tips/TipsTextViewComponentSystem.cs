@@ -1,6 +1,6 @@
-﻿using System;
+using System;
 using YIUIFramework;
-using UnityEngine;
+using XEngine.Runtime;
 
 namespace ET.Client
 {
@@ -43,8 +43,12 @@ namespace ET.Client
         private static async ETTask PlayAnimation(this TipsTextViewComponent self)
         {
             EntityRef<TipsTextViewComponent> selfRef = self;
-            self.u_ComAnimation.Play(self.u_ComAnimation.clip.name);
-            await self.Root().TimerComponent.WaitAsync((long)(self.u_ComAnimation.clip.length * 1000));
+            var clip = self.u_ComAnimation?.CurrentClip ?? self.u_ComAnimation?.Clip.Res;
+            if (clip != null)
+            {
+                self.u_ComAnimation.Play(clip);
+                await self.Root().TimerComponent.WaitAsync((long)(clip.Duration * 1000));
+            }
             self = selfRef;
             await self.UIView.CloseAsync();
         }

@@ -1,5 +1,6 @@
-using System.Collections;
-using XEngine.Runtime;
+using System;
+using System.Threading;
+using XEngine.Async;
 using XEngine.Runtime;
 
 namespace YIUIFramework
@@ -18,104 +19,108 @@ namespace YIUIFramework
         private float m_TransitionTime = 0.5f;
 
         private CanvasGroup m_CanvasGroup;
+        private CancellationTokenSource m_Cts;
 
         protected override void OnValueChanged()
         {
-            if (gameObject == null)
-                return;
-
+            if (GameObject == null) return;
             var result = GetResult();
 
-            if (m_TransitionMode == UITransitionModeEnum.Instant)
+            if (m_TransitionMode == UITransitionModeEnum.Instant || !UIOperationHelper.IsPlaying())
             {
-                gameObject.SetActive(result);
+                CancelFade();
+                GameObject.SetActive(result);
+                return;
             }
-            else
+
+            if (m_CanvasGroup == null)
             {
-                if (!UIOperationHelper.IsPlaying())
-                {
-                    gameObject.SetActive(result);
-                    return;
-                }
+                m_CanvasGroup = GameObject.GetOrAddComponent<CanvasGroup>();
+            }
 
-                if (m_CanvasGroup == null)
-                {
-                    m_CanvasGroup = gameObject.GetOrAddComponent<CanvasGroup>();
-                }
+            if (m_CanvasGroup == null)
+            {
+                GameObject.SetActive(result);
+                return;
+            }
 
-                if (m_CanvasGroup != null)
-                {
-                    StopAllCoroutines();
-
-                    switch (m_TransitionMode)
+            CancelFade();
+            switch (m_TransitionMode)
+            {
+                case UITransitionModeEnum.Fade:
+                    if (result)
                     {
-                        case UITransitionModeEnum.Fade:
-                            if (result)
-                            {
-                                gameObject.SetActive(true);
-                                StartCoroutine(TransitionFade(m_CanvasGroup, 1.0f, true));
-                            }
-                            else
-                            {
-                                StartCoroutine(TransitionFade(m_CanvasGroup, 0.0f, false));
-                            }
-
-                            break;
-                        case UITransitionModeEnum.FadeIn:
-                            if (result)
-                            {
-                                gameObject.SetActive(true);
-                                m_CanvasGroup.alpha = 0;
-                                StartCoroutine(TransitionFade(m_CanvasGroup, 1.0f, true));
-                            }
-                            else
-                            {
-                                gameObject.SetActive(false);
-                            }
-
-                            break;
-                        case UITransitionModeEnum.FadeOut:
-                            if (result)
-                            {
-                                m_CanvasGroup.alpha = 1f;
-                                gameObject.SetActive(true);
-                            }
-                            else
-                            {
-                                m_CanvasGroup.alpha = 1f;
-                                StartCoroutine(TransitionFade(m_CanvasGroup, 0.0f, false));
-                            }
-
-                            break;
-                        case UITransitionModeEnum.Instant:
-                        default:
-                            gameObject.SetActive(result);
-                            Debug.LogError($"不支持的功能 {m_TransitionMode}");
-                            break;
+                        GameObject.SetActive(true);
+                        StartFade(m_CanvasGroup, 1.0f, true);
                     }
-                }
-                else
-                {
-                    gameObject.SetActive(result);
-                }
+                    else
+                    {
+                        StartFade(m_CanvasGroup, 0.0f, false);
+                    }
+                    break;
+                case UITransitionModeEnum.FadeIn:
+                    if (result)
+                    {
+                        GameObject.SetActive(true);
+                        m_CanvasGroup.Alpha = 0f;
+                        StartFade(m_CanvasGroup, 1.0f, true);
+                    }
+                    else
+                    {
+                        GameObject.SetActive(false);
+                    }
+                    break;
+                case UITransitionModeEnum.FadeOut:
+                    if (result)
+                    {
+                        m_CanvasGroup.Alpha = 1f;
+                        GameObject.SetActive(true);
+                    }
+                    else
+                    {
+                        m_CanvasGroup.Alpha = 1f;
+                        StartFade(m_CanvasGroup, 0.0f, false);
+                    }
+                    break;
+                default:
+                    GameObject.SetActive(result);
+                    Debug.LogError($"不支持的功能 {m_TransitionMode}");
+                    break;
             }
         }
 
-        private IEnumerator TransitionFade(CanvasGroup group, float alphaTarget, bool activeTarget)
+        private void StartFade(CanvasGroup group, float alphaTarget, bool activeTarget)
         {
-            var leftTime   = m_TransitionTime;
-            var alphaStart = group.alpha;
-            while (leftTime > 0.0f)
+            m_Cts = new CancellationTokenSource();
+            TransitionFadeAsync(group, alphaTarget, activeTarget, m_Cts.Token).Forget();
+        }
+
+        private async XTaskVoid TransitionFadeAsync(CanvasGroup group, float alphaTarget, bool activeTarget, CancellationToken ct)
+        {
+            var leftTime = m_TransitionTime;
+            var alphaStart = group.Alpha;
+            while (leftTime > 0.0f && !ct.IsCancellationRequested)
             {
-                yield return null;
-                leftTime -= Time.deltaTime;
-                var alpha = Mathf.Lerp(alphaStart,
-                    alphaTarget,
-                    1.0f - (leftTime / m_TransitionTime));
-                group.alpha = alpha;
+                await XTask.Yield(FrameTiming.Update);
+                if (ct.IsCancellationRequested || group == null) return;
+                leftTime -= Time.DeltaTime;
+                group.Alpha = Maths.Lerp(alphaStart, alphaTarget, m_TransitionTime > 0f ? 1.0f - (leftTime / m_TransitionTime) : 1.0f);
             }
 
-            group.gameObject.SetActive(activeTarget);
+            if (!ct.IsCancellationRequested && group != null)
+            {
+                group.GameObject.SetActive(activeTarget);
+            }
+        }
+
+        private void CancelFade()
+        {
+            if (m_Cts != null)
+            {
+                m_Cts.Cancel();
+                m_Cts.Dispose();
+                m_Cts = null;
+            }
         }
     }
 }

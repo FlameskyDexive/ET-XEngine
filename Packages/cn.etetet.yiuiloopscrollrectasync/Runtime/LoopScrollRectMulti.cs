@@ -1,12 +1,12 @@
-/*using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.EventSystems;
+/*using XEngine.Runtime;
+
+using XEngine.Runtime.UI;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using ET;
 
-namespace UnityEngine.UI
+namespace XEngine.Runtime.UI
 {
     public abstract class LoopScrollRectMulti : LoopScrollRectBase
     {
@@ -22,9 +22,9 @@ namespace UnityEngine.UI
         // Multi Data Source cannot support TempPool
         protected override async ETTask<RectTransform> GetFromTempPool(int itemIdx)
         {
-            RectTransform nextItem = (await prefabSource.GetObject(itemIdx)).transform as RectTransform;
-            nextItem.transform.SetParent(m_Content, false);
-            nextItem.gameObject.SetActive(true);
+            RectTransform nextItem = (await prefabSource.GetObject(itemIdx)).Transform as RectTransform;
+            nextItem.Transform.SetParent(m_Content, false);
+            nextItem.GameObject.SetActive(true);
 
             ProvideData(nextItem, itemIdx);
             return nextItem;
@@ -32,7 +32,7 @@ namespace UnityEngine.UI
 
         protected override void ReturnToTempPool(bool fromStart, int count)
         {
-            Debug.Assert(m_Content.childCount >= count);
+            Debug.Assert(m_Content.ChildCount >= count);
             if (fromStart)
             {
                 for (int i = count - 1; i >= 0; i--)
@@ -42,8 +42,8 @@ namespace UnityEngine.UI
             }
             else
             {
-                int t = m_Content.childCount - count;
-                for (int i = m_Content.childCount - 1; i >= t; i--)
+                int t = m_Content.ChildCount - count;
+                for (int i = m_Content.ChildCount - 1; i >= t; i--)
                 {
                     prefabSource.ReturnObject(m_Content.GetChild(i));
                 }

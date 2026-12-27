@@ -1,5 +1,5 @@
-﻿using System;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
 using YIUIFramework;
 using System.Collections.Generic;
 
@@ -18,9 +18,9 @@ namespace ET.Client
 
         public EntityRef<YIUIChild> u_UIBase;
         public YIUIChild UIBase => u_UIBase;
-        public UnityEngine.UI.InputField u_ComInputField;
-        public UnityEngine.UI.Toggle u_ComToggle;
-        public UnityEngine.UI.Dropdown u_ComDropdown;
+        public XEngine.Runtime.UI.InputField u_ComInputField;
+        public XEngine.Runtime.UI.Toggle u_ComToggle;
+        public XEngine.Runtime.UI.Dropdown u_ComDropdown;
         public YIUIFramework.UIDataValueString u_DataParamDesc;
         public YIUIFramework.UIDataValueInt u_DataTypeValue;
         public UIEventP1<string> u_EventInput;

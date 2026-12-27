@@ -1,8 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
-using UnityEngine;
+using XEngine.Runtime;
+using XEngine.Runtime;
 using YIUIFramework;
 
 namespace ET.Client
@@ -39,7 +38,7 @@ namespace ET.Client
         public static int g_DisPlayUIIndex = 0;
 
         //当前模型偏移位置
-        public Vector3 m_ModelGlobalOffset = Vector3.zero;
+        public Vector3 m_ModelGlobalOffset = Float3.Zero;
 
         //所有已采集的阴影
         public List<Renderer> m_RenderList = new List<Renderer>();

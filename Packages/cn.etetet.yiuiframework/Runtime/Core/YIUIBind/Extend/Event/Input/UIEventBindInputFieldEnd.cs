@@ -36,13 +36,13 @@ namespace YIUIFramework
         private void OnEnable()
         {
             if (m_InputField == null) return;
-            m_InputField.onEndEdit.AddListener(OnValueChanged);
+            m_InputField.OnEndEdit += OnValueChanged;
         }
 
         private void OnDisable()
         {
             if (m_InputField == null) return;
-            m_InputField.onEndEdit.RemoveListener(OnValueChanged);
+            m_InputField.OnEndEdit -= OnValueChanged;
         }
 
         private void OnValueChanged(string value)

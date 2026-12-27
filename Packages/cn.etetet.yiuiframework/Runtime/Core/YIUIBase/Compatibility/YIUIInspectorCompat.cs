@@ -86,4 +86,12 @@ namespace YIUIFramework
         public bool ShowIndexLabels { get; set; }
         public bool IsReadOnly { get; set; }
     }
+
+    [AttributeUsage(AttributeTargets.Field | AttributeTargets.Property)]
+    public sealed class TableColumnWidthAttribute : Attribute
+    {
+        public int Width { get; }
+        public bool Resizable { get; set; } = true;
+        public TableColumnWidthAttribute(int width, bool resizable = true) { Width = width; Resizable = resizable; }
+    }
 }

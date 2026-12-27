@@ -1,7 +1,7 @@
-﻿using System;
+using System;
 using System.Collections;
-using Sirenix.OdinInspector;
-using UnityEngine;
+using XEngine.Runtime;
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {
@@ -11,13 +11,13 @@ namespace YIUIFramework
         [SerializeField]
         [LabelText("红点枚举")]
         [EnableIf("@UIOperationHelper.CommonShowIf()")]
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         [ValueDropdown("GetKeyTypesSelectList", DoubleClickToConfirm = true)]
         [OnValueChanged("OnKeyValueChanged")]
         #endif
         private int m_Key;
 
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         private IEnumerable GetKeyTypesSelectList()
         {
             var showValues = new ValueDropdownList<int>();
@@ -101,7 +101,7 @@ namespace YIUIFramework
 
         private void Refresh()
         {
-            gameObject.SetActive(Show);
+            GameObject.Enabled = Show;
             ChangeText();
         }
 

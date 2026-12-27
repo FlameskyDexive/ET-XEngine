@@ -1,5 +1,5 @@
-﻿using Sirenix.OdinInspector;
-using UnityEngine;
+using XEngine.Runtime;
+using XEngine.Runtime;
 
 namespace ET.Client
 {
@@ -17,8 +17,8 @@ namespace ET.Client
 
             Transform transform = gameObjectComponent.Transform;
 
-            transform.position = unit.Position;
-            transform.rotation = unit.Rotation;
+            transform.Position = unit.Position;
+            transform.Rotation = unit.Rotation;
             
             // 贴地
             GameObjectPosHelper.OnTerrain(transform);
@@ -27,7 +27,7 @@ namespace ET.Client
             CinemachineComponent cinemachineComponent = unit.GetComponent<CinemachineComponent>();
             if (cinemachineComponent != null)
             {
-                cinemachineComponent.Follow.position = cinemachineComponent.Head.position;
+                cinemachineComponent.Follow.Position = cinemachineComponent.Head.Position;
             }
             
             await ETTask.CompletedTask;

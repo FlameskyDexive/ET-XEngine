@@ -1,11 +1,11 @@
-﻿//------------------------------------------------------------
+//------------------------------------------------------------
 // Author: 亦亦
 // Mail: 379338943@qq.com
 // Data: 2023年2月12日
 //------------------------------------------------------------
 
 using System;
-using UnityEngine;
+using XEngine.Runtime;
 using YIUIFramework;
 
 namespace ET.Client
@@ -27,7 +27,7 @@ namespace ET.Client
         private static void Destroy(this YIUIChild self)
         {
             if (self.OwnerGameObject == null) return;
-            UnityEngine.Object.Destroy(self.OwnerGameObject);
+            XEngine.Runtime.EngineObject.Destroy(self.OwnerGameObject);
         }
 
         //设置当前拥有的这个实际UI 之后初始化
@@ -54,7 +54,7 @@ namespace ET.Client
             self.CDETable = self.OwnerGameObject.GetComponent<UIBindCDETable>();
             if (self.CDETable == null)
             {
-                Debug.LogError($"{self.OwnerGameObject.name} 没有UIBindCDETable组件 这是必须的");
+                Debug.LogError($"{self.OwnerGameObject.Name} 没有UIBindCDETable组件 这是必须的");
                 return;
             }
 

@@ -1,5 +1,5 @@
-﻿using System;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
 using YIUIFramework;
 using System.Collections.Generic;
 
@@ -18,7 +18,7 @@ namespace ET.Client
 
         public EntityRef<YIUIChild> u_UIBase;
         public YIUIChild UIBase => u_UIBase;
-        public UnityEngine.RectTransform u_ComHPContent;
+        public XEngine.Vector.RectTransform u_ComHPContent;
         public YIUIFramework.UIDataValueFloat u_DataHPRatio;
         public YIUIFramework.UIDataValueBool u_DataShow;
 

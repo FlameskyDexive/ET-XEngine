@@ -1,4 +1,4 @@
-﻿namespace ET.Client
+namespace ET.Client
 {
     public static partial class YIUIViewComponentSystem
     {
@@ -31,7 +31,7 @@
                 if (!success)
                 {
                     self = selfRef;
-                    Log.Info($"<color=yellow> 关闭事件返回不允许关闭View UI: {self.UIBase?.OwnerGameObject.name} </color>");
+                    Log.Info($"<color=yellow> 关闭事件返回不允许关闭View UI: {self.UIBase?.OwnerGameObject.Name} </color>");
                     return false;
                 }
             }

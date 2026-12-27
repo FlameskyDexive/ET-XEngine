@@ -1,5 +1,5 @@
 using System;
-using UnityEngine;
+using XEngine.Runtime;
 using YIUIFramework;
 using System.Collections.Generic;
 
@@ -29,8 +29,8 @@ namespace ET.Client
         public YIUIWindowComponent UIWindow => u_UIWindow;
         public EntityRef<YIUIPanelComponent> u_UIPanel;
         public YIUIPanelComponent UIPanel => u_UIPanel;
-        public UnityEngine.RectTransform u_ComGMButton;
-        public UnityEngine.RectTransform u_ComLimitRange;
+        public XEngine.Vector.RectTransform u_ComGMButton;
+        public XEngine.Vector.RectTransform u_ComLimitRange;
         public UIEventP0 u_EventOpenGMView;
         public UIEventHandleP0 u_EventOpenGMViewHandle;
         public const string OnEventOpenGMViewInvoke = "GMPanelComponent.OnEventOpenGMViewInvoke";

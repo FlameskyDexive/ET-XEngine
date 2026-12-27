@@ -43,9 +43,9 @@ namespace YIUIFramework
         {
             base.OnRefreshData();
             m_RawImage ??= GetComponent<RawImage>();
-            if (!m_ChangeEnabled && !m_RawImage.enabled)
+            if (!m_ChangeEnabled && !m_RawImage.Enabled)
             {
-                Logger.LogError($"{name} 当前禁止修改Enabled 且当前处于隐藏状态 可能会出现问题 请检查");
+                Logger.LogError($"{GameObject.Name} 当前禁止修改Enabled 且当前处于隐藏状态 可能会出现问题 请检查");
             }
         }
 
@@ -55,7 +55,7 @@ namespace YIUIFramework
 
             if (m_RawImage == null) return;
 
-            m_RawImage.enabled = set;
+            m_RawImage.Enabled = set;
         }
 
         protected override void OnValueChanged()
@@ -65,7 +65,7 @@ namespace YIUIFramework
                 return;
             }
 
-            if (m_RawImage == null || gameObject == null) return;
+            if (m_RawImage == null || GameObject == null) return;
 
             var dataValue = GetFirstValue<string>();
 
@@ -80,11 +80,11 @@ namespace YIUIFramework
 
         private async ETTask ChangeTexture2D(string resName)
         {
-            using var _ = await EventSystem.Instance?.YIUIInvokeEntityAsyncSafety<YIUIInvokeEntity_CoroutineLock, ETTask<Entity>>(YIUISingletonHelper.YIUIMgr, new YIUIInvokeEntity_CoroutineLock { Lock = GetHashCode() });
+            using var _ = await ET.EventSystem.Instance?.YIUIInvokeEntityAsyncSafety<YIUIInvokeEntity_CoroutineLock, ETTask<Entity>>(YIUISingletonHelper.YIUIMgr, new YIUIInvokeEntity_CoroutineLock { Lock = GetHashCode() });
 
             if (m_LastResName == resName)
             {
-                if (m_RawImage != null && m_RawImage.texture != null)
+                if (m_RawImage != null && m_RawImage.Texture.Res != null)
                 {
                     SetEnabled(true);
                 }
@@ -96,7 +96,7 @@ namespace YIUIFramework
                 return;
             }
 
-            var texture2d = await EventSystem.Instance?.YIUIInvokeEntityAsyncSafety<YIUIInvokeEntity_LoadTexture2D, ETTask<Texture2D>>(YIUISingletonHelper.YIUIMgr, new YIUIInvokeEntity_LoadTexture2D { ResName = resName });
+            var texture2d = await ET.EventSystem.Instance?.YIUIInvokeEntityAsyncSafety<YIUIInvokeEntity_LoadTexture2D, ETTask<Texture2D>>(YIUISingletonHelper.YIUIMgr, new YIUIInvokeEntity_LoadTexture2D { ResName = resName });
 
             if (texture2d == null)
             {
@@ -107,21 +107,21 @@ namespace YIUIFramework
 
             ReleaseLastTexture2D();
 
-            if (this == null || gameObject == null)
+            if (this == null || GameObject == null)
             {
-                EventSystem.Instance?.YIUIInvokeEntitySyncSafety(YIUISingletonHelper.YIUIMgr, new YIUIInvokeEntity_Release { obj = texture2d });
+                ET.EventSystem.Instance?.YIUIInvokeEntitySyncSafety(YIUISingletonHelper.YIUIMgr, new YIUIInvokeEntity_Release { obj = texture2d });
                 return;
             }
 
             if (m_RawImage == null)
             {
-                EventSystem.Instance?.YIUIInvokeEntitySyncSafety(YIUISingletonHelper.YIUIMgr, new YIUIInvokeEntity_Release { obj = texture2d });
+                ET.EventSystem.Instance?.YIUIInvokeEntitySyncSafety(YIUISingletonHelper.YIUIMgr, new YIUIInvokeEntity_Release { obj = texture2d });
                 Logger.LogError($"{resName} 加载过程中 对象被摧毁了 m_Image == null");
                 return;
             }
 
             m_LastTexture2D = texture2d;
-            m_RawImage.texture = texture2d;
+            m_RawImage.Texture = texture2d;
             if (m_SetNativeSize)
             {
                 m_RawImage.SetNativeSize();
@@ -148,7 +148,7 @@ namespace YIUIFramework
         {
             if (m_LastTexture2D != null)
             {
-                EventSystem.Instance?.YIUIInvokeEntitySyncSafety(YIUISingletonHelper.YIUIMgr, new YIUIInvokeEntity_Release { obj = m_LastTexture2D });
+                ET.EventSystem.Instance?.YIUIInvokeEntitySyncSafety(YIUISingletonHelper.YIUIMgr, new YIUIInvokeEntity_Release { obj = m_LastTexture2D });
                 m_LastTexture2D = null;
             }
         }

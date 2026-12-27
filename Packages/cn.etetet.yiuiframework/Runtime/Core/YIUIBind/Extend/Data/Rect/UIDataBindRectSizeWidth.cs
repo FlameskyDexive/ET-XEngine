@@ -38,9 +38,9 @@ namespace YIUIFramework
         {
             if (m_RectTransform == null) return;
 
-            m_SizeData.x              = GetFirstValue<float>();
-            m_SizeData.y              = m_RectTransform.sizeDelta.y;
-            m_RectTransform.sizeDelta = m_SizeData;
+            m_SizeData.X              = GetFirstValue<float>();
+            m_SizeData.Y              = m_RectTransform.SizeDelta.Y;
+            m_RectTransform.SizeDelta = m_SizeData;
         }
     }
 }

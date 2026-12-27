@@ -1,5 +1,5 @@
-﻿using System;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
 using YIUIFramework;
 using System.Collections.Generic;
 
@@ -22,7 +22,7 @@ namespace ET.Client
         public YIUIWindowComponent UIWindow => u_UIWindow;
         public EntityRef<YIUIViewComponent> u_UIView;
         public YIUIViewComponent UIView => u_UIView;
-        public UnityEngine.UI.LoopHorizontalScrollRect u_ComLoopScrollHorizontal;
+        public XEngine.Runtime.UI.LoopHorizontalScrollRect u_ComLoopScrollHorizontal;
 
     }
 }

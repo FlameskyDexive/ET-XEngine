@@ -7,7 +7,7 @@ namespace YIUIFramework
     {
         private void Awake()
         {
-            DontDestroyOnLoad(this);
+            XEngine.Runtime.Resources.Scene.DontDestroyOnLoad(GameObject);
         }
     }
 }

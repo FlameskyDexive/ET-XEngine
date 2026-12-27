@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using UnityEngine;
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {
@@ -15,18 +15,18 @@ namespace YIUIFramework
                 if (m_ShowObject != null &&
                     m_ShowObject != value)
                 {
-                    ResetRenderer(m_ShowObject.transform);
+                    ResetRenderer(m_ShowObject.Transform);
                 }
 
                 m_ShowObject = value;
                 if (value != null)
-                    SetupRenderer(value.transform);
+                    SetupRenderer(value.Transform);
             }
         }
 
-        private int m_ShowLayer = 0;
+        private string m_ShowLayer = "Default";
 
-        internal int ShowLayer
+        internal string ShowLayer
         {
             get => m_ShowLayer;
             set
@@ -35,48 +35,44 @@ namespace YIUIFramework
                 {
                     m_ShowLayer = value;
                     if (ShowObject != null)
-                        SetupRenderer(ShowObject.transform);
+                        SetupRenderer(ShowObject.Transform);
                 }
             }
         }
 
         private static void ResetRenderer(Transform transform)
         {
-            var renderers = ListPool<Renderer>.Get();
-            transform.GetComponentsInChildren(true, renderers);
+            var renderers = transform.GameObject.GetComponentsInChildren<MeshRenderer>(true);
             foreach (var renderer in renderers)
             {
-                renderer.gameObject.layer = 0;
+                renderer.GameObject.Layer = "Default";
             }
-            ListPool<Renderer>.Put(renderers);
         }
 
         public void SetupRenderer(Transform transform)
         {
             if (ShowObject == null) return;
 
-            var renderers = ListPool<Renderer>.Get();
-            transform.GetComponentsInChildren(true, renderers);
+            var renderers = transform.GameObject.GetComponentsInChildren<MeshRenderer>(true);
             foreach (var renderer in renderers)
             {
-                renderer.gameObject.layer = ShowLayer;
-            }
-            ListPool<Renderer>.Put(renderers);
-        }
-
-        private void OnEnable()
-        {
-            if (ShowObject != null)
-            {
-                SetupRenderer(ShowObject.transform);
+                renderer.GameObject.Layer = ShowLayer;
             }
         }
 
-        private void OnDisable()
+        public override void OnEnable()
         {
             if (ShowObject != null)
             {
-                ResetRenderer(ShowObject.transform);
+                SetupRenderer(ShowObject.Transform);
+            }
+        }
+
+        public override void OnDisable()
+        {
+            if (ShowObject != null)
+            {
+                ResetRenderer(ShowObject.Transform);
             }
         }
     }

@@ -1,4 +1,4 @@
-﻿//------------------------------------------------------------
+//------------------------------------------------------------
 // Author: 亦亦
 // Mail: 379338943@qq.com
 // Data: 2023年2月12日
@@ -6,7 +6,7 @@
 
 using System;
 using System.Collections.Generic;
-using UnityEngine;
+using XEngine.Runtime;
 
 namespace ET.Client
 {
@@ -22,7 +22,7 @@ namespace ET.Client
         public int StartLine => m_Owner.u_StartLine; //可见的第一行
         public int CurrentLines => m_Owner.u_CurrentLines; //滚动中的当前行数
         public int TotalLines => m_Owner.u_TotalLines; //总数
-        public int EndLine => Mathf.Min(StartLine + CurrentLines, TotalLines); //可见的最后一行
+        public int EndLine => Maths.Min(StartLine + CurrentLines, TotalLines); //可见的最后一行
         public int ContentConstraintCount => m_Owner.u_ContentConstraintCount; //限制 行/列 数
         public float ContentSpacing => m_Owner.u_ContentSpacing; //间隔
         public int ItemStart => m_Owner.u_ItemStart; //当前显示的第一个的Index                

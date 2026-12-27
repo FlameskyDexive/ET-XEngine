@@ -27,19 +27,19 @@ namespace YIUIFramework
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            if (m_Selectable != null && !m_Selectable.interactable)
+            if (m_Selectable != null && !m_Selectable.Interactable)
             {
                 return;
             }
 
-            if (m_SkipWhenDrag && eventData.dragging)
+            if (m_SkipWhenDrag && eventData.IsDragging)
             {
                 return;
             }
 
             try
             {
-                float timeSinceLastClick = Time.time - m_LastClickTime;
+                float timeSinceLastClick = Time.TimeSinceStartup - m_LastClickTime;
 
                 if (timeSinceLastClick <= m_DoubleClickInterval)
                 {
@@ -48,7 +48,7 @@ namespace YIUIFramework
                     return;
                 }
 
-                m_LastClickTime = Time.time;
+                m_LastClickTime = Time.TimeSinceStartup;
             }
             catch (Exception e)
             {

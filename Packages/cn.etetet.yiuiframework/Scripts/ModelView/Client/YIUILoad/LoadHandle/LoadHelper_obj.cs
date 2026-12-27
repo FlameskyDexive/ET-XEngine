@@ -1,6 +1,6 @@
-﻿using System.Collections.Generic;
-using UnityEngine;
-using UnityObject = UnityEngine.Object;
+using System.Collections.Generic;
+using XEngine.Runtime;
+using UnityObject = XEngine.Runtime.EngineObject;
 
 namespace ET.Client
 {
@@ -15,7 +15,7 @@ namespace ET.Client
             {
                 if (value != handle)
                 {
-                    Debug.LogError($"此obj {obj.name} Handle 已存在 且前后不一致 请检查 请勿创建多个");
+                    Debug.LogError($"此obj {obj.Name} Handle 已存在 且前后不一致 请检查 请勿创建多个");
                     return false;
                 }
 
@@ -41,7 +41,7 @@ namespace ET.Client
         {
             if (!m_ObjLoadHandle.ContainsKey(obj))
             {
-                Debug.LogError($"此obj {obj.name} Handle 不存在 请检查 请先创建设置");
+                Debug.LogError($"此obj {obj.Name} Handle 不存在 请检查 请先创建设置");
                 return false;
             }
 
@@ -52,7 +52,7 @@ namespace ET.Client
         {
             if (!m_ObjLoadHandle.TryGetValue(obj, out LoadHandle handle))
             {
-                Debug.LogError($"此obj {obj.name} Handle 不存在 请检查 请先创建设置");
+                Debug.LogError($"此obj {obj.Name} Handle 不存在 请检查 请先创建设置");
                 return null;
             }
 

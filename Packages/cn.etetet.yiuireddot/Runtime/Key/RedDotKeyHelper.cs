@@ -1,8 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Reflection;
-using Sirenix.OdinInspector;
-using Sirenix.Utilities;
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {
@@ -32,8 +31,7 @@ namespace YIUIFramework
         {
             if (m_HashAllRedDotKey == null)
             {
-                m_HashAllRedDotKey = new();
-                m_HashAllRedDotKey.AddRange(AllRedDotKey);
+                m_HashAllRedDotKey = new(AllRedDotKey);
             }
 
             return m_HashAllRedDotKey.Contains(key);
@@ -53,7 +51,7 @@ namespace YIUIFramework
 
             m_AllRedDotKey     = new();
             m_HashAllRedDotKey = null;
-            #if UNITY_EDITOR
+            #if XENGINE_EDITOR
             m_RedDotKeyDesc = new();
             #endif
 
@@ -80,7 +78,7 @@ namespace YIUIFramework
                     int key = (int)field.GetValue(null);
                     m_AllRedDotKey.Add(key);
 
-                    #if UNITY_EDITOR
+                    #if XENGINE_EDITOR
                     var keyDesc            = "";
                     var labelTextAttribute = field.GetCustomAttribute<LabelTextAttribute>();
                     if (labelTextAttribute != null)
@@ -96,7 +94,7 @@ namespace YIUIFramework
             return m_AllRedDotKey;
         }
 
-        #if UNITY_EDITOR
+        #if XENGINE_EDITOR
         private static Dictionary<int, string> m_RedDotKeyDesc;
 
         // 获取红点描述

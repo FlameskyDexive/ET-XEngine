@@ -1,5 +1,5 @@
-﻿using System;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
 
 namespace ET.Client
 {
@@ -17,11 +17,9 @@ namespace ET.Client
         /// 横屏设置时，界面左边离屏幕的距离
         /// </summary>
         [StaticField]
-        public static float SafeAreaLeft => Screen.orientation == ScreenOrientation.LandscapeRight
-                ? Screen.width - g_SafeArea.xMax
-                : g_SafeArea.x;
+        public static float SafeAreaLeft => g_SafeArea.Min.X;
 
         [StaticField]
-        internal static ScreenOrientation ScreenOrientation = Screen.orientation;
+        internal static ScreenOrientation ScreenOrientation = ScreenOrientation.LandscapeLeft;
     }
 }

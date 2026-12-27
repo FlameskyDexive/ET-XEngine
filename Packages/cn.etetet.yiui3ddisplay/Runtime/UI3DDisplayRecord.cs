@@ -1,57 +1,38 @@
-﻿using UnityEngine;
+using XEngine.Runtime;
 
 namespace YIUIFramework
 {
     /// <summary>
-    /// 用于记录原始层，并在渲染器中可见。
+    /// 用于记录原始层与渲染器可见性（适配 XEngine MeshRenderer）。
     /// </summary>
     public sealed class UI3DDisplayRecord : MonoBehaviour
     {
-        private int               m_Layer;
-        private bool              m_Visible;
-        private Renderer          m_AttachRenderer;
+        private string m_Layer;
+        private bool m_Visible;
+        private MeshRenderer m_AttachRenderer;
         private UI3DDisplayCamera m_ShowCamera;
 
-        internal void Initialize(Renderer renderer, UI3DDisplayCamera camera)
+        internal void Initialize(MeshRenderer renderer, UI3DDisplayCamera camera)
         {
-            m_AttachRenderer = renderer;
-            m_ShowCamera     = camera;
-            m_Layer          = renderer.gameObject.layer;
-            m_Visible        = renderer.enabled;
+            this.m_AttachRenderer = renderer;
+            this.m_ShowCamera = camera;
+            this.m_Layer = renderer.GameObject.Layer;
+            this.m_Visible = renderer.Enabled;
         }
 
-        private static bool IsParentOf(Transform obj, Transform parent)
+        public override void OnDispose()
         {
-            if (obj == parent)
+            if (this.m_AttachRenderer != null)
             {
-                return true;
+                this.m_AttachRenderer.Enabled = this.m_Visible;
             }
 
-            if (obj.parent == null)
+            if (this.GameObject != null)
             {
-                return false;
+                this.GameObject.Layer = this.m_Layer;
             }
 
-            return IsParentOf(obj.parent, parent);
-        }
-
-        private void OnTransformParentChanged()
-        {
-            if (m_ShowCamera == null ||
-                !IsParentOf(transform, m_ShowCamera.transform))
-            {
-                this.SafeDestroySelf();
-            }
-        }
-
-        private void OnDestroy()
-        {
-            if (m_AttachRenderer != null)
-            {
-                m_AttachRenderer.enabled = m_Visible;
-            }
-
-            gameObject.layer = m_Layer;
+            base.OnDispose();
         }
     }
 }

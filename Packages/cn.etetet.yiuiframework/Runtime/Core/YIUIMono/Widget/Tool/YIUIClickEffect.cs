@@ -23,10 +23,10 @@ namespace YIUIFramework
         public float popTime = 0;
 
         private Button m_button;
-        private Float3 targetScale;
-        private Float3 atScale;
+        private Float2 targetScale;
+        private Float2 atScale;
 
-        public UIEase ease = UIEase.OutElastic;
+        public UIEase ease = UIEase.OutBack;
 
         public override void Start()
         {
@@ -38,34 +38,22 @@ namespace YIUIFramework
 
             if (this.targetTsf != null)
             {
-                this.atScale = this.targetTsf.LocalScale;
+                this.atScale = new Float2(this.targetTsf.LocalScale.X, this.targetTsf.LocalScale.Y);
                 this.targetScale = this.atScale * this.scaleValue;
             }
         }
 
         public void OnPointerDown(PointerEventData eventData)
         {
-            if (this.targetTsf == null)
-            {
-                return;
-            }
-
-            if (this.m_button != null && (!this.m_button.Enabled || !this.m_button.Interactable))
-            {
-                return;
-            }
-
-            UITween.ScaleTo(this.targetTsf.GameObject, this.targetScale, this.scaleTime, this.ease);
+            if (this.targetTsf == null) return;
+            if (this.m_button != null && (!this.m_button.Enabled || !this.m_button.Interactable)) return;
+            UITween.ScaleTo(this.targetTsf, this.targetScale, this.scaleTime, this.ease);
         }
 
         public void OnPointerUp(PointerEventData eventData)
         {
-            if (this.targetTsf == null)
-            {
-                return;
-            }
-
-            UITween.ScaleTo(this.targetTsf.GameObject, this.atScale, this.popTime, this.ease);
+            if (this.targetTsf == null) return;
+            UITween.ScaleTo(this.targetTsf, this.atScale, this.popTime, this.ease);
         }
     }
 }

@@ -38,7 +38,7 @@ namespace YIUIFramework
 
             var dataValue = GetFirstValue<Vector3>();
 
-            m_RectTransform.rotation = Quaternion.Euler(dataValue);
+            m_RectTransform.Transform.Rotation = Quaternion.FromEuler(dataValue);
         }
     }
 }

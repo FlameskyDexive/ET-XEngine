@@ -1,5 +1,5 @@
-﻿using System;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
 using YIUIFramework;
 using System.Collections.Generic;
 
@@ -18,7 +18,7 @@ namespace ET.Client
 
         public EntityRef<YIUIChild> u_UIBase;
         public YIUIChild UIBase => u_UIBase;
-        public UnityEngine.UI.Text u_ComStackText;
+        public XEngine.Runtime.UI.Text u_ComStackText;
         public YIUIFramework.UIDataValueBool u_DataShowStack;
         public YIUIFramework.UIDataValueInt u_DataId;
         public YIUIFramework.UIDataValueString u_DataTime;

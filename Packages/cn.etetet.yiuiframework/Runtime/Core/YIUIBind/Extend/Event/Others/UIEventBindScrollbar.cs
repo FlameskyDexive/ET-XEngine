@@ -36,13 +36,13 @@ namespace YIUIFramework
         private void OnEnable()
         {
             if (m_Scrollbar == null) return;
-            m_Scrollbar.onValueChanged.AddListener(OnValueChanged);
+            m_Scrollbar.OnValueChanged += OnValueChanged;
         }
 
         private void OnDisable()
         {
             if (m_Scrollbar == null) return;
-            m_Scrollbar.onValueChanged.RemoveListener(OnValueChanged);
+            m_Scrollbar.OnValueChanged -= OnValueChanged;
         }
 
         private void OnValueChanged(float value)

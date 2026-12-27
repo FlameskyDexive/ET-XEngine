@@ -192,7 +192,7 @@ namespace YIUIFramework
                             result = valueFloat <= referenceFloat;
                             break;
                         case UICompareModeEnum.Equal:
-                            result = Mathf.Approximately(valueFloat, referenceFloat);
+                            result = (Maths.Abs(valueFloat - referenceFloat) < 1e-5f);
                             break;
                         case UICompareModeEnum.Great:
                             result = valueFloat > referenceFloat;

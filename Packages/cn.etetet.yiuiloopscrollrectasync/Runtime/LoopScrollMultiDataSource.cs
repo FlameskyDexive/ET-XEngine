@@ -1,7 +1,7 @@
-﻿using UnityEngine;
+using XEngine.Runtime;
 using System.Collections;
 
-namespace UnityEngine.UI
+namespace XEngine.Runtime.UI
 {
     public interface LoopScrollMultiDataSource
     {

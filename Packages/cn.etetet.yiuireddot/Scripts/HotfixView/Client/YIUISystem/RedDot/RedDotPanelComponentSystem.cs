@@ -1,7 +1,7 @@
-﻿using System;
+using System;
 using YIUIFramework;
-using UnityEngine;
-using UnityEngine.UI;
+using XEngine.Runtime;
+using XEngine.Runtime.UI;
 
 namespace ET.Client
 {
@@ -76,12 +76,12 @@ namespace ET.Client
                 var des = RedDotMgr.Inst.GetKeyDes(key);
                 if (string.IsNullOrEmpty(des)) continue;
 
-                self.m_DropdownOptionData.Add(new Dropdown.OptionData(des));
+                self.m_DropdownOptionData.Add(new string(des));
                 self.m_AllDropdownSearchDic.Add(index, key);
                 index++;
             }
 
-            self.u_ComDropdownSearch.AddOptions(self.m_DropdownOptionData);
+            self.u_ComDropdownSearch.SetOptions(self.m_DropdownOptionData);
         }
 
         private static void RefreshSearchKey(this RedDotPanelComponent self, int key)
@@ -138,7 +138,7 @@ namespace ET.Client
         private static void InitInfo(this RedDotPanelComponent self)
         {
             self.u_DataInfoName.SetValue("");
-            self.u_ComInputChangeCount.text = "";
+            self.u_ComInputChangeCount.Text = "";
             self.m_StackScroll = self.AddChild<YIUILoopScrollChild, LoopScrollRect, Type>(self.u_ComStackScroll, typeof(RedDotStackItemComponent));
             self.u_DataToggleUnityEngine.SetValue(RedDotStackHelper.StackHideUnityEngine);
             self.u_DataToggleYIUIFramework.SetValue(RedDotStackHelper.StackHideYIUIFramework);
@@ -170,7 +170,7 @@ namespace ET.Client
             self.m_InfoData = data;
             RedDotMgr.Inst.AddChanged(self.m_InfoData.Key, self.OnInfoChangeCount);
             self.u_DataInfoName.SetValue($"{(int)data.Key} {RedDotMgr.Inst.GetKeyDes(data.Key)}");
-            self.u_ComInputChangeCount.text = self.m_InfoData.Count.ToString();
+            self.u_ComInputChangeCount.Text = self.m_InfoData.Count.ToString();
             self.RefreshInfoScroll();
         }
 

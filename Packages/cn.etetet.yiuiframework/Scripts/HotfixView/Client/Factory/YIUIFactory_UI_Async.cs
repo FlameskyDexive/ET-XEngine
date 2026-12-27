@@ -1,11 +1,11 @@
-﻿//------------------------------------------------------------
+//------------------------------------------------------------
 // Author: 亦亦
 // Mail: 379338943@qq.com
 // Data: 2023年2月12日
 //------------------------------------------------------------
 
 using System;
-using UnityEngine;
+using XEngine.Runtime;
 using YIUIFramework;
 
 namespace ET.Client
@@ -26,7 +26,7 @@ namespace ET.Client
             EntityRef<Scene> sceneRef = scene;
             var uiCom = await CreateAsync(scene, vo, parentEntity);
             scene = sceneRef;
-            SetParent(uiCom.GetParent<YIUIChild>().OwnerRectTransform, parent ? parent : scene.YIUIMgr().UICache);
+            SetParent(uiCom.GetParent<YIUIChild>().OwnerRectTransform, parent != null ? parent : scene.YIUIMgr().UICache.Transform);
             return (T)uiCom;
         }
 
@@ -35,7 +35,7 @@ namespace ET.Client
             EntityRef<Scene> sceneRef = scene;
             var uiCom = await CreateAsync(scene, vo, parentEntity);
             scene = sceneRef;
-            SetParent(uiCom.GetParent<YIUIChild>().OwnerRectTransform, parent ? parent : scene.YIUIMgr().UICache);
+            SetParent(uiCom.GetParent<YIUIChild>().OwnerRectTransform, parent != null ? parent : scene.YIUIMgr().UICache.Transform);
             return uiCom;
         }
 

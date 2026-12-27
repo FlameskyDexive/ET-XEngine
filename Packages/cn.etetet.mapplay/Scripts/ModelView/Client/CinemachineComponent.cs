@@ -1,15 +1,15 @@
-﻿using UnityEngine;
+using XEngine.CameraRig;
+using XEngine.Vector;
 
 namespace ET.Client
 {
     [ComponentOf(typeof(Unit))]
-    public class CinemachineComponent: Entity, IAwake
+    public class CinemachineComponent : Entity, IAwake
     {
-        public Cinemachine.CinemachineFreeLook FreeLook;
-        public Cinemachine.CinemachineVirtualCamera VirtualCamera;
+        public CameraRigFreeLook FreeLook;
+        public CameraRigVirtualCamera VirtualCamera;
 
         public Transform Follow { get; set; }
-
         public Transform Head { get; set; }
     }
 }

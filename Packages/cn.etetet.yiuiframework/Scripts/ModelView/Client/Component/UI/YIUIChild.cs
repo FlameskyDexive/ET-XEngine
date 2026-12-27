@@ -1,11 +1,11 @@
-﻿//------------------------------------------------------------
+//------------------------------------------------------------
 // Author: 亦亦
 // Mail: 379338943@qq.com
 // Data: 2023年2月12日
 //------------------------------------------------------------
 
-using Sirenix.OdinInspector;
-using UnityEngine;
+using XEngine.Runtime;
+using XEngine.Runtime;
 using YIUIFramework;
 
 namespace ET.Client
@@ -40,7 +40,6 @@ namespace ET.Client
         /// <summary>
         /// 当前UI的Tsf
         /// </summary>
-        [HideInInspector]
         public RectTransform OwnerRectTransform { get; set; }
 
         /// <summary>
@@ -78,7 +77,7 @@ namespace ET.Client
             get
             {
                 if (OwnerGameObject == null) return false;
-                return OwnerGameObject.activeSelf;
+                return OwnerGameObject.Enabled;
             }
         }
 
@@ -90,7 +89,7 @@ namespace ET.Client
             get
             {
                 if (OwnerGameObject == null) return false;
-                return OwnerGameObject.activeInHierarchy;
+                return OwnerGameObject.EnabledInHierarchy;
             }
         }
         

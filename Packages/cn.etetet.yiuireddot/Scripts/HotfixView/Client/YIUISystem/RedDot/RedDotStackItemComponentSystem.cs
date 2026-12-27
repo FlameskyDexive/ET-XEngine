@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using YIUIFramework;
 using System.Collections.Generic;
 
@@ -22,7 +22,7 @@ namespace ET.Client
         [YIUIInvoke(RedDotStackItemComponent.OnEventShowStackInvoke)]
         private static void OnEventShowStackInvoke(this RedDotStackItemComponent self)
         {
-            self.u_ComStackText.text = self.RedDotStackData?.GetStackContent() ?? "";
+            self.u_ComStackText.Text = self.RedDotStackData?.GetStackContent() ?? "";
         }
 
         #endregion YIUIEvent结束

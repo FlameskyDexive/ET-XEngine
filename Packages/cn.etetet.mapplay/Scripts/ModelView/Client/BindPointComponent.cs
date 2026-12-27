@@ -1,9 +1,7 @@
-﻿using System;
-using System.Collections;
+using System;
 using System.Collections.Generic;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
-using UnityEngine;
+using XEngine.Runtime;
+using XEngine.Vector;
 
 namespace ET.Client
 {
@@ -11,22 +9,17 @@ namespace ET.Client
     public class BindPointComparer : IEqualityComparer<BindPoint>
     {
         public bool Equals(BindPoint x, BindPoint y) => x == y;
-
         public int GetHashCode(BindPoint obj) => ((int)obj).GetHashCode();
     }
 
-    
     [EnableClass]
     [Serializable]
-    public class BindPointComponent : SerializedMonoBehaviour
+    public class BindPointComponent : MonoBehaviour
     {
         [ShowInInspector]
-        [NonSerialized, OdinSerialize]
+        [NonSerialized]
         public Dictionary<BindPoint, Transform> BindPoints = new(new BindPointComparer());
 
-        public Dictionary<BindPoint, Transform> GetBindPoints()
-        {
-            return BindPoints;
-        }
+        public Dictionary<BindPoint, Transform> GetBindPoints() => BindPoints;
     }
 }

@@ -28,7 +28,7 @@ namespace YIUIFramework
         {
             if (m_Selectable == null) return;
 
-            m_Selectable.interactable = GetResult();
+            m_Selectable.Interactable = GetResult();
         }
     }
 }

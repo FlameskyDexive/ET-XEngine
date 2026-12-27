@@ -37,13 +37,13 @@ namespace YIUIFramework
         private void OnEnable()
         {
             if (m_Dropdown == null) return;
-            m_Dropdown.onValueChanged.AddListener(OnValueChanged);
+            m_Dropdown.OnValueChanged += OnValueChanged;
         }
 
         private void OnDisable()
         {
             if (m_Dropdown == null) return;
-            m_Dropdown.onValueChanged.RemoveListener(OnValueChanged);
+            m_Dropdown.OnValueChanged -= OnValueChanged;
         }
 
         private void OnValueChanged(int value)

@@ -62,7 +62,7 @@ namespace YIUIFramework
             {
                 UnityTipsHelper.CallBackOk(
                     $" {name} 对象上的 {component.GetType()} 这个组件已经存在了 重复对象 {component.name} 相同组件只能有一个",
-                    () => { Selection.activeGameObject = this.gameObject; });
+                    () => { Selection.activeGameObject = this.GameObject; });
                 return;
             }
 
@@ -70,7 +70,7 @@ namespace YIUIFramework
             {
                 UnityTipsHelper.CallBackOk(
                     $"{setName} 这个命名已经存在了 重复添加 必须命名唯一的名称",
-                    () => { Selection.activeGameObject = this.gameObject; });
+                    () => { Selection.activeGameObject = this.GameObject; });
                 return;
             }
 
