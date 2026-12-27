@@ -1,5 +1,5 @@
-﻿using UnityEditor;
-using System.Diagnostics;
+﻿using XEngine.Editor;
+using XEngine.Runtime;
 
 namespace ET
 {
@@ -9,11 +9,9 @@ namespace ET
         public static void Run()
         {
             ProcessHelper.DotNet("./Bin/ET.Proto2CS.dll", "./", true);
+            Debug.Log("[ProtoEditor] Executed ET.Proto2CS.dll");
         }
-        
-        public static void Init()
-        {
-            Run();
-        }
+
+        public static void Init() => Run();
     }
 }

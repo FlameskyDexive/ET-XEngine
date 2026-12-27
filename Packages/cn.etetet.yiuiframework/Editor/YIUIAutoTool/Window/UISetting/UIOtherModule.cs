@@ -1,5 +1,4 @@
-﻿#if UNITY_EDITOR
-using Sirenix.OdinInspector;
+#if UNITY_EDITOR
 
 namespace YIUIFramework.Editor
 {
@@ -7,16 +6,14 @@ namespace YIUIFramework.Editor
     /// 其他设置
     /// </summary>
     [HideReferenceObjectPicker]
-    [HideLabel]
-    public class UIOtherModule : BaseCreateModule
+        public class UIOtherModule : BaseCreateModule
     {
         private EnumPrefs<UIBindEventTable.EUITaskEventType> m_UITaskEventTypePrefs;
 
         [ShowInInspector]
         [BoxGroup("EventTable 默认事件类型")]
         [EnumToggleButtons]
-        [HideLabel]
-        private UIBindEventTable.EUITaskEventType m_UITaskEventType;
+                private UIBindEventTable.EUITaskEventType m_UITaskEventType;
 
         public override void Initialize()
         {

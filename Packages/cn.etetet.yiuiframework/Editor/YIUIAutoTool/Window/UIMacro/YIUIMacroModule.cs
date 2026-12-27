@@ -1,11 +1,10 @@
-﻿#if UNITY_EDITOR
+#if UNITY_EDITOR
 
 using System;
 using System.Collections.Generic;
 using System.Reflection;
-using Sirenix.OdinInspector;
-using UnityEditor;
-using UnityEngine;
+using XEngine.Editor;
+using XEngine.Runtime;
 
 namespace YIUIFramework.Editor
 {
@@ -15,7 +14,7 @@ namespace YIUIFramework.Editor
     [YIUIAutoMenu("宏设置", 200100)]
     public class YIUIMacroModule : BaseYIUIToolModule
     {
-        [Button("文档", 30, Icon = SdfIconType.Link45deg, IconAlignment = IconAlignment.LeftOfText)]
+        [Button("文档", 30)]
         [PropertyOrder(-99999)]
         public void OpenDocument()
         {
@@ -23,16 +22,13 @@ namespace YIUIFramework.Editor
         }
 
         [BoxGroup("宏", centerLabel: true)]
-        [HideLabel]
-        [EnumToggleButtons]
+                [EnumToggleButtons]
         [OnValueChanged("OnMacroTypeChanged")]
         public YIUIMacroType MacroType = YIUIMacroType.ET;
 
-        [HideLabel]
-        public BaseYIUIToolModule CurrentMacroModule;
+                public BaseYIUIToolModule CurrentMacroModule;
 
-        [HideLabel]
-        private EnumPrefs<YIUIMacroType> YIUIMacroPrefs = new("YIUIAutoTool_YIUIMacroModule_MacroType", null, YIUIMacroType.Unity);
+                private EnumPrefs<YIUIMacroType> YIUIMacroPrefs = new("YIUIAutoTool_YIUIMacroModule_MacroType", null, YIUIMacroType.Unity);
 
         private void OnMacroTypeChanged()
         {

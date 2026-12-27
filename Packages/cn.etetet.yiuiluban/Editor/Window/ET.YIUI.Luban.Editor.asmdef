@@ -3,18 +3,16 @@
     "rootNamespace": "",
     "references": [
         "ET.Core",
-        "ET.Core.Editor",
         "ET.Model",
         "ET.Hotfix",
         "ET.ModelView",
         "ET.HotfixView",
-        "UnityEngine.UI",
-        "DamageNumbersPro",
-        "ET.HybridCLR",
         "ET.Loader",
         "ET.YIUIFramework",
-        "ET.YooAssets",
-        "ET.Init"
+        "ET.XAssets",
+        "ET.HotfixRuntime",
+        "ET.Init",
+        "XEngine.XGUI.Runtime"
     ],
     "includePlatforms": [
         "Editor"

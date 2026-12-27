@@ -1,5 +1,5 @@
-﻿using System.IO;
-using UnityEditor;
+using System.IO;
+using XEngine.Editor;
 
 namespace YIUIFramework.Editor
 {
@@ -30,8 +30,6 @@ namespace YIUIFramework.Editor
                 Directory.CreateDirectory(targetFolder);
                 CopyAll(sourceDir, targetDir);
                 UnityTipsHelper.Show("创建完毕");
-                EditorApplication.ExecuteMenuItem("ET/Loader/ReGenerateProjectAssemblyReference");
-                YIUIAutoTool.CloseWindowRefresh();
             }
         }
 

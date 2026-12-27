@@ -1,7 +1,5 @@
-﻿#if ODIN_INSPECTOR
-using Sirenix.OdinInspector;
-using Sirenix.OdinInspector.Editor;
-using UnityEngine;
+#if ODIN_INSPECTOR
+using XEngine.Runtime;
 
 namespace ET.PackageManager.Editor
 {

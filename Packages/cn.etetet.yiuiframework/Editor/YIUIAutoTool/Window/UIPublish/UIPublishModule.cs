@@ -1,22 +1,17 @@
-﻿#if UNITY_EDITOR
+#if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
 using System.IO;
 using ET;
-using Sirenix.OdinInspector;
-using Sirenix.OdinInspector.Editor;
-using Sirenix.Utilities;
-using Sirenix.Utilities.Editor;
-using UnityEditor;
-using UnityEngine;
-using UnityEngine.U2D;
+using XEngine.Editor;
+using XEngine.Runtime;
 
 namespace YIUIFramework.Editor
 {
     public class UIPublishModule : BaseYIUIToolModule
     {
         [ButtonGroup("文档")]
-        [Button("YIUI文档", 50, Icon = SdfIconType.Link45deg, IconAlignment = IconAlignment.LeftOfText)]
+        [Button("YIUI文档", 50)]
         [PropertyOrder(-99999)]
         public void OpenDocument1()
         {
@@ -133,7 +128,7 @@ namespace YIUIFramework.Editor
         }
 
         [GUIColor(0.4f, 0.8f, 1)]
-        [Button("全部发布", 50, Icon = SdfIconType.LayerForward, IconAlignment = IconAlignment.LeftOfText)]
+        [Button("全部发布", 50)]
         [PropertyOrder(-99)]
         public void PublishAll()
         {
@@ -179,7 +174,7 @@ namespace YIUIFramework.Editor
 
         [ButtonGroup("Atlas")]
         [GUIColor(0f, 1f, 0.8f)]
-        [Button("更新图集数据", 40, Icon = SdfIconType.Images, IconAlignment = IconAlignment.LeftOfText)]
+        [Button("更新图集数据", 40)]
         [PropertyOrder(-98)]
         public void RefreshAtlasData()
         {
@@ -201,7 +196,7 @@ namespace YIUIFramework.Editor
 
         [ButtonGroup("Atlas")]
         [GUIColor(1f, 1f, 0.5f)]
-        [Button("全部发布图集", 40, Icon = SdfIconType.Images, IconAlignment = IconAlignment.LeftOfText)]
+        [Button("全部发布图集", 40)]
         [PropertyOrder(-98)]
         public void PublishAllAtlas()
         {

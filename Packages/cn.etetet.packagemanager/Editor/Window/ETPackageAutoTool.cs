@@ -1,10 +1,9 @@
-﻿#if ODIN_INSPECTOR
+#if ODIN_INSPECTOR
 using System;
 using System.Collections.Generic;
 using System.Reflection;
-using Sirenix.OdinInspector.Editor;
-using UnityEditor;
-using UnityEngine;
+using XEngine.Editor;
+using XEngine.Runtime;
 using Type = System.Type;
 
 namespace ET.PackageManager.Editor
@@ -33,9 +32,9 @@ namespace ET.PackageManager.Editor
         public static void CloseWindowRefresh()
         {
             CloseWindow();
-            AssetDatabase.SaveAssets();
+            
 
-            //AssetDatabase.Refresh();//下面的刷新更NB
+            ////下面的刷新更NB
             EditorApplication.ExecuteMenuItem("Assets/Refresh");
         }
 

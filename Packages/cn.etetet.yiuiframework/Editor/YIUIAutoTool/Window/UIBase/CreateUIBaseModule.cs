@@ -1,8 +1,7 @@
 #if UNITY_EDITOR
 using System.IO;
-using Sirenix.OdinInspector;
-using UnityEditor;
-using UnityEngine;
+using XEngine.Editor;
+using XEngine.Runtime;
 
 namespace YIUIFramework.Editor
 {
@@ -35,8 +34,7 @@ namespace YIUIFramework.Editor
         [ReadOnly]
         private readonly string UICodeScriptsPath = YIUIConstHelper.Const.UIETSystemGenPath;
 
-        [HideLabel]
-        [ShowInInspector]
+                [ShowInInspector]
         private CreateUIBaseEditorData UIBaseData = new CreateUIBaseEditorData();
 
         public override void Initialize()

@@ -1,11 +1,9 @@
-﻿#if ODIN_INSPECTOR
+#if ODIN_INSPECTOR
 using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
-using UnityEditor;
-using UnityEngine;
+using XEngine.Editor;
+using XEngine.Runtime;
 
 namespace ET.PackageManager.Editor
 {
@@ -291,7 +289,7 @@ namespace ET.PackageManager.Editor
                 ETPackageAutoTool.UnloadAllAssets();
                 EditorUtility.ClearProgressBar();
                 PackageExecuteMenuItemHelper.ETAll();
-                AssetDatabase.SaveAssets();
+                
                 EditorApplication.ExecuteMenuItem("Assets/Refresh");
             });
         }

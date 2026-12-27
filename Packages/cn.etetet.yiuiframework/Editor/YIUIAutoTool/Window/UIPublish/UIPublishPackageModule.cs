@@ -1,14 +1,10 @@
-﻿#if UNITY_EDITOR
+#if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Sirenix.OdinInspector;
-using Sirenix.OdinInspector.Editor;
-using UnityEditor;
-using UnityEditor.U2D;
-using UnityEngine;
-using UnityEngine.U2D;
+using XEngine.Editor;
+using XEngine.Runtime;
 
 namespace YIUIFramework.Editor
 {
@@ -63,8 +59,7 @@ namespace YIUIFramework.Editor
         [PropertyOrder(1000)]
         [BoxGroup("基础信息", centerLabel: true)]
         [EnumToggleButtons]
-        [HideLabel]
-        public EUIPublishPackageData m_UIPublishPackageData = EUIPublishPackageData.CDETable;
+                public EUIPublishPackageData m_UIPublishPackageData = EUIPublishPackageData.CDETable;
 
         [PropertyOrder(1000)]
         [BoxGroup("基础信息", centerLabel: true)]
@@ -105,7 +100,7 @@ namespace YIUIFramework.Editor
 
         [GUIColor(0.4f, 0.8f, 1)]
         [PropertyOrder(-999)]
-        [Button("发布当前模块", 50, Icon = SdfIconType.Upload, IconAlignment = IconAlignment.LeftOfText)]
+        [Button("发布当前模块", 50)]
         private void PublishCurrent()
         {
             PublishCurrent(true);
@@ -347,7 +342,7 @@ namespace YIUIFramework.Editor
             }
 
             SpriteAtlasAsset.Save(spriteAtlasAsset, atlasFillName);
-            AssetDatabase.Refresh();
+            
 
             SpriteAtlasImporter sai = (SpriteAtlasImporter)AssetImporter.GetAtPath(atlasFillName);
             if (sai != null)

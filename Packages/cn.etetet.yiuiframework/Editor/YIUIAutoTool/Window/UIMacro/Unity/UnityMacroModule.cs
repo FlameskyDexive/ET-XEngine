@@ -1,11 +1,10 @@
-﻿#if UNITY_EDITOR
+#if UNITY_EDITOR
 
 using System;
 using System.Collections.Generic;
 using System.Reflection;
-using Sirenix.OdinInspector;
-using UnityEditor;
-using UnityEngine;
+using XEngine.Editor;
+using XEngine.Runtime;
 
 namespace YIUIFramework.Editor
 {
@@ -18,8 +17,7 @@ namespace YIUIFramework.Editor
         [BoxGroup("目标平台切换", centerLabel: true)]
         [OnValueChanged("OnBuildTargetGroupChange")]
         [ShowInInspector]
-        [HideLabel]
-        public static BuildTargetGroup BuildTargetGroup = BuildTargetGroup.Standalone;
+                public static BuildTargetGroup BuildTargetGroup = BuildTargetGroup.Standalone;
 
         private void OnBuildTargetGroupChange()
         {
@@ -27,8 +25,7 @@ namespace YIUIFramework.Editor
         }
 
         [BoxGroup("当前平台所有宏", centerLabel: true)]
-        [HideLabel]
-        public MacroCurrentData MacroStaticData;
+                public MacroCurrentData MacroStaticData;
 
         [BoxGroup("自定义宏数据", centerLabel: true)]
         [LabelText(" ")]

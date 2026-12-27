@@ -1,60 +1,26 @@
-﻿using System.IO;
-using System.Linq;
-using UnityEditor;
-using UnityEngine;
+using XEngine.Editor;
+using XEngine.OrigamiUI;
+using XEngine.PaperUI;
+using XEngine.Runtime;
 
 namespace ET
 {
-    public enum DevelopMode
+    public class ServerCommandLineEditor : DockPanel
     {
-        正式 = 0,
-        开发 = 1,
-        压测 = 2,
-    }
+        public override string Title => "Server Command Line";
 
-    public class ServerCommandLineEditor: EditorWindow
-    {
-        [MenuItem("ET/Loader/ServerTools", false)]
+        [MenuItem("ET/Server Command Line")]
         public static void ShowWindow()
         {
-            GetWindow<ServerCommandLineEditor>();
+            Debug.Log("[ServerCommandLineEditor] Use Bin/ET.App.dll --SceneName=StateSync --StartConfig=Localhost --Process=1");
         }
 
-        private int selectStartConfigIndex = 1;
-        private string[] startConfigs;
-        private string startConfig;
-        private DevelopMode developMode;
-
-        public void OnEnable()
+        [MenuItem("ET/Server/Start StateSync Localhost")]
+        public static void StartStateSync()
         {
-            DirectoryInfo directoryInfo = new DirectoryInfo("Packages/cn.etetet.startconfig/Luban");
-            this.startConfigs = directoryInfo.GetDirectories().Select(x => x.Name).OrderBy(x => x).ToArray();
-            this.selectStartConfigIndex = Mathf.Clamp(this.selectStartConfigIndex, 0, Mathf.Max(this.startConfigs.Length - 1, 0));
+            ProcessHelper.DotNet("Bin/ET.App.dll --SceneName=StateSync --StartConfig=Localhost --Process=1", ".", false);
         }
 
-        public void OnGUI()
-        {
-            GlobalConfig globalConfig = Resources.Load<GlobalConfig>("GlobalConfig");
-            selectStartConfigIndex = EditorGUILayout.Popup(selectStartConfigIndex, this.startConfigs);
-            this.startConfig = this.startConfigs[this.selectStartConfigIndex];
-            this.developMode = (DevelopMode)EditorGUILayout.EnumPopup("起服模式：", this.developMode);
-
-            if (GUILayout.Button("Start Server(Single Process)"))
-            {
-                string arguments = $"Bin/ET.App.dll --SceneName={globalConfig.SceneName} --Process=1 --StartConfig={this.startConfig} --Console=1";
-                ProcessHelper.DotNet(arguments, "./");
-            }
-
-            if (GUILayout.Button("Start Watcher"))
-            {
-                string arguments = $"Bin/ET.App.dll --SceneName=Watcher --StartConfig={this.startConfig} --Console=1";
-                ProcessHelper.DotNet(arguments, "./");
-            }
-
-            if (GUILayout.Button("Start Mongo"))
-            {
-                ProcessHelper.Run("mongod", @"--dbpath=db", "../Database/bin/");
-            }
-        }
+        public override void OnGUI(Paper paper, float width, float height) { }
     }
 }

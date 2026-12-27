@@ -1,13 +1,11 @@
-﻿#if UNITY_EDITOR
+#if UNITY_EDITOR
 
-using Sirenix.OdinInspector;
-using UnityEngine;
+using XEngine.Runtime;
 
 namespace YIUIFramework.Editor
 {
     [HideReferenceObjectPicker]
-    [HideLabel]
-    public class UICreateResModule : BaseCreateModule
+        public class UICreateResModule : BaseCreateModule
     {
         [InfoBox("UI所在的ET分包中的包名[cn.etetet.{0}]，可以没有 没有时生成在Unity/Assets/下")]
         [LabelText("新增模块指定分包名")]

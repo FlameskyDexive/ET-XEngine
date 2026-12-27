@@ -3,8 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
-using UnityEditor;
-using UnityEngine;
+using XEngine.Runtime;
 
 namespace Hibzz.DependencyResolver
 {
@@ -57,9 +56,6 @@ namespace Hibzz.DependencyResolver
 
             // 写入文件
             WriteMainPackageFile(resolvedPackageName, allDependencies);
-
-            AssetDatabase.Refresh();
-
             return true;
         }
 
@@ -191,7 +187,7 @@ namespace Hibzz.DependencyResolver
             lines.AddRange(dependencies.OrderBy(x => x));
 
             // 写入文件
-            string outputPath = Path.Combine(Application.dataPath, "..", OutputFileName);
+            string outputPath = Path.Combine(System.IO.Path.Combine(System.IO.Directory.GetCurrentDirectory(), "Assets"), "..", OutputFileName);
             outputPath = Path.GetFullPath(outputPath);
 
             File.WriteAllLines(outputPath, lines);

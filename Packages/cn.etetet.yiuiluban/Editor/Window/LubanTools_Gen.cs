@@ -1,7 +1,7 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using ET;
-using UnityEditor;
-using UnityEngine;
+using XEngine.Editor;
+using XEngine.Runtime;
 
 namespace YIUI.Luban.Editor
 {
@@ -12,7 +12,7 @@ namespace YIUI.Luban.Editor
         [MenuItem("ET/Excel/ExcelExporter")]
         public static void MenuLubanGen()
         {
-            GlobalConfig globalConfig = Resources.Load<GlobalConfig>("GlobalConfig");
+            GlobalConfig globalConfig = GameResources.Load<GlobalConfig>("GlobalConfig");
 
             string configType = globalConfig.EditorScripts ? "Json" : "Luban";
             
@@ -20,7 +20,7 @@ namespace YIUI.Luban.Editor
             //process.WaitForExit();
             //if (process.ExitCode != 0)
             //{
-            //    UnityEngine.Debug.LogError($"ExcelExporter 导出失败，ExitCode={process.ExitCode}");
+            //    XEngine.Runtime.Debug.LogError($"ExcelExporter 导出失败，ExitCode={process.ExitCode}");
             //    return;
             //}
         }        

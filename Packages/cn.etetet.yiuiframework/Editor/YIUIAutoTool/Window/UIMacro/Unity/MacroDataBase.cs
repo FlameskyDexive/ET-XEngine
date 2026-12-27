@@ -1,13 +1,11 @@
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
-using Sirenix.OdinInspector;
-using UnityEngine;
+using XEngine.Runtime;
 
 namespace YIUIFramework.Editor
 {
-    [HideLabel]
-    [Serializable]
+        [Serializable]
     [HideReferenceObjectPicker]
     public abstract class MacroDataBase
     {
@@ -19,8 +17,7 @@ namespace YIUIFramework.Editor
     /// <summary>
     /// 宏数据基类
     /// </summary>
-    [HideLabel]
-    [HideReferenceObjectPicker]
+        [HideReferenceObjectPicker]
     [Serializable]
     public class MacroDataBase<T> : MacroDataBase where T : struct
     {

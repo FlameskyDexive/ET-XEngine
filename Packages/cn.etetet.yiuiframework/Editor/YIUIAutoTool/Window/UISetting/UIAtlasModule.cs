@@ -1,9 +1,7 @@
 #if UNITY_EDITOR
 using System.Collections.Generic;
-using Sirenix.OdinInspector;
-using UnityEditor;
-using UnityEditor.U2D;
-using UnityEngine;
+using XEngine.Editor;
+using XEngine.Runtime;
 
 namespace YIUIFramework.Editor
 {
@@ -32,22 +30,19 @@ namespace YIUIFramework.Editor
     /// 全局设置
     /// </summary>
     [HideReferenceObjectPicker]
-    [HideLabel]
-    public class UIAtlasModule : BaseCreateModule
+        public class UIAtlasModule : BaseCreateModule
     {
-        [Button("图集文档", 30, Icon = SdfIconType.Link45deg, IconAlignment = IconAlignment.LeftOfText)]
+        [Button("图集文档", 30)]
         [PropertyOrder(-99999)]
         public void OpenDocument()
         {
             Application.OpenURL("https://lib9kmxvq7k.feishu.cn/wiki/LDFqwjaljiMSg3kh3rVcSyesn0f");
         }
 
-        [HideLabel]
-        public UISpriteAtlasSettings SpriteAtlasSettings = new();
+                public UISpriteAtlasSettings SpriteAtlasSettings = new();
 
         [EnumToggleButtons]
-        [HideLabel]
-        [BoxGroup("平台设置", centerLabel: true)]
+                [BoxGroup("平台设置", centerLabel: true)]
         public EPlatformType m_UIPublishPackageData = EPlatformType.Default;
 
         [HideInInspector]
@@ -168,8 +163,7 @@ namespace YIUIFramework.Editor
     }
 
     [HideReferenceObjectPicker]
-    [HideLabel]
-    public class UISpriteAtlasSettings
+        public class UISpriteAtlasSettings
     {
         [ReadOnly]
         public EAtlasType AtlasType = EAtlasType.Master;
@@ -192,8 +186,7 @@ namespace YIUIFramework.Editor
     }
 
     [HideReferenceObjectPicker]
-    [HideLabel]
-    public class UIPlatformSettings
+        public class UIPlatformSettings
     {
         [HideInInspector]
         public EPlatformType PlatformType;

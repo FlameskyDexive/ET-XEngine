@@ -1,15 +1,13 @@
-﻿#if ODIN_INSPECTOR
+#if ODIN_INSPECTOR
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
-using Sirenix.OdinInspector;
-using Sirenix.Serialization;
 using SerializationUtility = Sirenix.Serialization.SerializationUtility;
-using UnityEditor;
-using UnityEngine;
+using XEngine.Editor;
+using XEngine.Runtime;
 
 namespace ET.PackageManager.Editor
 {

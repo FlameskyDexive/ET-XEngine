@@ -1,10 +1,10 @@
-﻿#if UNITY_EDITOR
+#if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.RegularExpressions;
-using UnityEditor;
-using UnityEngine;
+using XEngine.Editor;
+using XEngine.Runtime;
 
 namespace YIUIFramework.Editor
 {
@@ -159,7 +159,7 @@ namespace YIUIFramework.Editor
             }
 
             if (refresh)
-                AssetDatabase.Refresh();
+                
         }
 
         public static string GetRegionEvent(UIBindCDETable cdeTable)

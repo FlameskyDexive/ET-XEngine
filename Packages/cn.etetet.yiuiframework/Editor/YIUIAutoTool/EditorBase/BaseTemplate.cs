@@ -1,8 +1,8 @@
-﻿#if UNITY_EDITOR
+#if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
-using UnityEditor;
-using UnityEngine;
+using XEngine.Editor;
+using XEngine.Runtime;
 
 namespace YIUIFramework.Editor
 {
@@ -109,7 +109,7 @@ namespace YIUIFramework.Editor
 
             if (AutoRefresh)
             {
-                AssetDatabase.Refresh();
+                
             }
 
             return true;
@@ -148,7 +148,7 @@ namespace YIUIFramework.Editor
 
             if (AutoRefresh)
             {
-                AssetDatabase.Refresh();
+                
             }
 
             return true;
@@ -199,7 +199,7 @@ namespace YIUIFramework.Editor
 
             if (AutoRefresh)
             {
-                AssetDatabase.Refresh();
+                
             }
 
             return true;

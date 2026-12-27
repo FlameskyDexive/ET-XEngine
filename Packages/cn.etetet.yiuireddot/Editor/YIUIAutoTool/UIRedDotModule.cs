@@ -1,4 +1,4 @@
-﻿//------------------------------------------------------------
+//------------------------------------------------------------
 // Author: 亦亦
 // Mail: 379338943@qq.com
 // Data: 2023年2月12日
@@ -7,9 +7,8 @@
 #if UNITY_EDITOR
 using System;
 using System.IO;
-using Sirenix.OdinInspector;
-using UnityEditor;
-using UnityEngine;
+using XEngine.Editor;
+using XEngine.Runtime;
 
 namespace YIUIFramework.Editor
 {
@@ -100,7 +99,7 @@ namespace YIUIFramework.Editor
         {
             m_KeyView.OnDestroy();
             m_ConfigView.OnDestroy();
-            AssetDatabase.SaveAssets();
+            
         }
 
         #region Key

@@ -1,4 +1,4 @@
-﻿//------------------------------------------------------------
+//------------------------------------------------------------
 // Author: 亦亦
 // Mail: 379338943@qq.com
 // Data: 2023年2月12日
@@ -8,11 +8,8 @@
 
 using System;
 using System.Collections.Generic;
-using Sirenix.OdinInspector;
-using Sirenix.OdinInspector.Editor;
-using Sirenix.Utilities.Editor;
-using UnityEditor;
-using UnityEngine;
+using XEngine.Editor;
+using XEngine.Runtime;
 using Type = System.Type;
 
 namespace YIUIFramework.Editor
@@ -43,9 +40,9 @@ namespace YIUIFramework.Editor
         public static void CloseWindowRefresh()
         {
             CloseWindow();
-            AssetDatabase.SaveAssets();
+            
 
-            //AssetDatabase.Refresh();//下面的刷新更NB
+            ////下面的刷新更NB
             EditorApplication.ExecuteMenuItem("Assets/Refresh");
         }
 
@@ -358,8 +355,7 @@ namespace YIUIFramework.Editor
             }
         }
 
-        [HideLabel]
-        [HideReferenceObjectPicker]
+                [HideReferenceObjectPicker]
         [ShowInInspector]
         private BaseCreateModule m_UIBaseModule;
 

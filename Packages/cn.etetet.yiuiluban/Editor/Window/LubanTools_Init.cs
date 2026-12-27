@@ -1,11 +1,11 @@
-﻿using System.IO;
-using UnityEngine;
+using System.IO;
+using XEngine.Runtime;
 
 namespace YIUI.Luban.Editor
 {
     public partial class LubanTools
     {
-        private static readonly string PackagesPath            = $"{Application.dataPath}/../Packages";
+        private static readonly string PackagesPath            = $"{System.IO.Path.Combine(System.IO.Directory.GetCurrentDirectory(), "Assets")}/../Packages";
         private static readonly string LubanTemplate           = $"{PackagesPath}/cn.etetet.yiuiluban/.Template";
         private static readonly string yiuilubangenName        = "cn.etetet.yiuilubangen";
         private static readonly string yiuilubangenPackagePath = $"{PackagesPath}/{yiuilubangenName}";

@@ -1,7 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using UnityEditor;
-using UnityEngine;
+using XEngine.Editor;
+using XEngine.Runtime;
 
 namespace ET.PackageManager.Editor
 {
@@ -108,7 +108,7 @@ namespace ET.PackageManager.Editor
 
             if (AutoRefresh)
             {
-                AssetDatabase.Refresh();
+                
             }
 
             return true;
@@ -147,7 +147,7 @@ namespace ET.PackageManager.Editor
 
             if (AutoRefresh)
             {
-                AssetDatabase.Refresh();
+                
             }
 
             return true;
@@ -198,7 +198,7 @@ namespace ET.PackageManager.Editor
 
             if (AutoRefresh)
             {
-                AssetDatabase.Refresh();
+                
             }
 
             return true;

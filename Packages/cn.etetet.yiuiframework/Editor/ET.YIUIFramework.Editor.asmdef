@@ -3,9 +3,8 @@
     "rootNamespace": "",
     "references": [
         "ET.Core",
-        "ET.Core.Editor",
         "ET.YIUIFramework",
-        "Unity.TextMeshPro"
+        "XEngine.XGUI.Runtime"
     ],
     "includePlatforms": [
         "Editor"

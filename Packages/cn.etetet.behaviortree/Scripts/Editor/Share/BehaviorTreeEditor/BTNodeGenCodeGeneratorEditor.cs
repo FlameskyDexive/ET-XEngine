@@ -5,8 +5,8 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
-using UnityEditor;
-using UnityEngine;
+using XEngine.Editor;
+using XEngine.Runtime;
 
 namespace ET
 {
@@ -82,13 +82,13 @@ namespace ET
                     }
                 }
 
-                AssetDatabase.Refresh();
-                EditorUtility.DisplayDialog("BT生成完成", $"节点: {generatedNodes}\nHandler: {generatedHandlers}", "确定");
+                
+                
             }
             catch (Exception e)
             {
                 Debug.LogError(e);
-                EditorUtility.DisplayDialog("BT生成失败", e.Message, "确定");
+                
             }
         }
 
@@ -629,7 +629,7 @@ namespace ET
 
         private static string GetProjectRoot()
         {
-            string assetsPath = Application.dataPath;
+            string assetsPath = System.IO.Path.Combine(System.IO.Directory.GetCurrentDirectory(), "Assets");
             return Path.GetFullPath(Path.Combine(assetsPath, ".."));
         }
 

@@ -1,10 +1,9 @@
-﻿#if UNITY_EDITOR
+#if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Sirenix.OdinInspector.Editor;
-using UnityEditor;
+using XEngine.Editor;
 
 namespace YIUIFramework.Editor
 {

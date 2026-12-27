@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
-using UnityEditor;
-using UnityEngine;
+using XEngine.Editor;
+using XEngine.Runtime;
 
 namespace YIUI.Luban.Editor
 {
@@ -172,7 +172,7 @@ namespace YIUI.Luban.Editor
             Debug.Log($"GlobalConfig.asset文件读取设置CodeMode: {codeMode} {codeModeStr}");
 
             ChangeToCodeMode(codeModeStr);
-            AssetDatabase.Refresh();
+            // XEngine AssetDatabase auto-watches file changes
         }
     }
 }

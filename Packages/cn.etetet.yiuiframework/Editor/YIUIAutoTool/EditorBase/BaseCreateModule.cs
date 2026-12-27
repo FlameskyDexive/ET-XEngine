@@ -1,6 +1,5 @@
 #if UNITY_EDITOR
 
-using Sirenix.OdinInspector;
 
 namespace YIUIFramework.Editor
 {

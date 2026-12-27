@@ -1,5 +1,6 @@
 using System.Diagnostics;
-using UnityEditor;
+using XEngine.Editor;
+using Debug = XEngine.Runtime.Debug;
 
 namespace ET
 {
@@ -8,10 +9,11 @@ namespace ET
         [MenuItem("ET/Init/CodeMode")]
         public static void Init()
         {
-            var globalConfig = UnityEngine.Resources.Load<GlobalConfig>("GlobalConfig");
-            Process process = ProcessHelper.DotNet($"Bin/ET.CodeMode.dll --CodeMode={globalConfig.CodeMode}", ".", true);
+            var globalConfig = XEngine.Runtime.GameResources.Load<GlobalConfig>("GlobalConfig");
+            string mode = globalConfig != null ? globalConfig.CodeMode.ToString() : "ClientServer";
+            Process process = ProcessHelper.DotNet($"Bin/ET.CodeMode.dll --CodeMode={mode}", ".", true);
             process.WaitForExit();
-            AssetDatabase.Refresh();
+            Debug.Log($"[CodeModeEditor] Refreshed CodeMode={mode}, exit={process.ExitCode}");
         }
     }
 }

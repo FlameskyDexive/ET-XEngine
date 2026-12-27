@@ -1,13 +1,11 @@
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
-using Sirenix.OdinInspector;
 
 namespace YIUIFramework.Editor
 {
     [Serializable]
-    [HideLabel]
-    [HideReferenceObjectPicker]
+        [HideReferenceObjectPicker]
     public class MacroCurrentData
     {
         [LabelText("当前已存在宏数量")]

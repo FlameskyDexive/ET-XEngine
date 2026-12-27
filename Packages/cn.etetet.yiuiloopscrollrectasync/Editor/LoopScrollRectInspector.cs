@@ -1,7 +1,7 @@
-﻿#if UNITY_EDITOR
-using UnityEngine;
-using UnityEngine.UI;
-using UnityEditor;
+#if UNITY_EDITOR
+using XEngine.Runtime;
+using XEngine.Runtime.UI;
+using XEngine.Editor;
 
 [CustomEditor(typeof(LoopScrollRect), true)]
 public class LoopScrollRectInspector : Editor

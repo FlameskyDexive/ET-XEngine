@@ -1,6 +1,6 @@
-﻿using System.IO;
-using UnityEditor;
-using UnityEngine;
+using System.IO;
+using XEngine.Editor;
+using XEngine.Runtime;
 
 namespace YIUI.Luban.Editor
 {
@@ -48,7 +48,7 @@ namespace YIUI.Luban.Editor
 
         private static string GetPackagesName(string folderPath)
         {
-            var basePath = $"{Application.dataPath.Replace("Assets", "Packages")}/";
+            var basePath = $"{System.IO.Path.Combine(System.IO.Directory.GetCurrentDirectory(), "Assets").Replace("Assets", "Packages")}/";
             if (!folderPath.Contains(basePath))
             {
                 UnityTipsHelper.Show($"不是Packages目录 无法创建:  {folderPath}");

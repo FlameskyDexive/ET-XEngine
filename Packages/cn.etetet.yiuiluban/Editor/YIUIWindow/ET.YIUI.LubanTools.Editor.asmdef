@@ -3,7 +3,6 @@
     "rootNamespace": "",
     "references": [
         "ET.Core",
-        "ET.Core.Editor",
         "ET.YIUIFramework",
         "ET.YIUIFramework.Editor",
         "ET.YIUI.Luban.Editor",
@@ -11,7 +10,7 @@
         "ET.ModelView",
         "ET.Hotfix",
         "ET.HotfixView",
-        "UnityEngine.UI"
+        "XEngine.XGUI.Runtime"
     ],
     "includePlatforms": [
         "Editor"
@@ -22,8 +21,7 @@
     "precompiledReferences": [],
     "autoReferenced": true,
     "defineConstraints": [
-        "YIUI",
-        "ODIN_INSPECTOR"
+        "YIUI"
     ],
     "versionDefines": [],
     "noEngineReferences": false

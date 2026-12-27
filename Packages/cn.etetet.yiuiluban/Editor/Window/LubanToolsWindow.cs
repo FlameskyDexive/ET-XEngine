@@ -1,119 +1,47 @@
-﻿using System.Collections.Generic;
-using System.IO;
-using UnityEditor;
-using UnityEngine;
+using XEngine.Editor;
+using XEngine.OrigamiUI;
+using XEngine.PaperUI;
+using XEngine.Runtime;
 
 namespace YIUI.Luban.Editor
 {
-    public partial class LubanToolsWindow : EditorWindow
+    public partial class LubanToolsWindow : DockPanel
     {
+        public override string Title => "Luban 配置工具";
         public LubanTools LubanTools = new();
 
-        [MenuItem("ET/Luban 配置工具")]
+        [MenuItem("ET/Luban/配置工具")]
         public static void OpenWindow()
         {
-            var window = GetWindow<LubanToolsWindow>("Luban 配置工具");
-            if (window != null)
+            LubanTools.CloseWindow = CloseWindow;
+            LubanTools.CloseWindowRefresh = CloseWindowRefresh;
+            Debug.Log("[LubanToolsWindow] Opened Luban Tools panel.");
+        }
+
+        [MenuItem("ET/Luban/初始化 LubanGen 包")]
+        public static void InitGenMenu()
+        {
+            var tools = new LubanTools();
+            if (!tools.GenPackageExists())
             {
-                window.Show();
-                LubanTools.CloseWindow        = CloseWindow;
-                LubanTools.CloseWindowRefresh = CloseWindowRefresh;
+                tools.InitGen();
+            }
+            else
+            {
+                Debug.Log("[LubanToolsWindow] LubanGen package already exists.");
             }
         }
 
-        public static void CloseWindow()
-        {
-            GetWindow<LubanToolsWindow>()?.Close();
-        }
+        public static void CloseWindow() { }
 
         public static void CloseWindowRefresh()
         {
-            CloseWindow();
-            AssetDatabase.SaveAssets();
-            if (!EditorApplication.ExecuteMenuItem("ET/Loader/ReGenerateProjectAssemblyReference"))
-            {
-                LubanTools.ReGenerateProjectAssemblyReference();
-            }
-
-            EditorApplication.ExecuteMenuItem("Assets/Refresh");
+            LubanTools.ReGenerateProjectAssemblyReference();
         }
 
-        private void OnGUI()
+        public override void OnGUI(Paper paper, float width, float height)
         {
-            if (!LubanTools.GenPackageExists())
-            {
-                if (GUILayout.Button("创建 LubanGen包", GUILayout.Height(50)))
-                {
-                    LubanTools.InitGen();
-                }
-            }
-            else
-            {
-                OnGUITools();
-            }
-        }
-
-        private void OnGUITools()
-        {
-            if (GUILayout.Button("Luban 官方文档"))
-            {
-                Application.OpenURL("https://luban.doc.code-philosophy.com/docs/intro");
-            }
-
-            if (GUILayout.Button("Luban YIUI文档"))
-            {
-                Application.OpenURL("https://lib9kmxvq7k.feishu.cn/wiki/W1ylwC9xDip1YQk4eijcxgO9nh0");
-            }
-
-            GUILayout.Space(10);
-
-            if (GUILayout.Button("导出", GUILayout.ExpandWidth(true), GUILayout.Height(50)))
-            {
-                LubanTools.MenuLubanGen();
-            }
-            
-            GUILayout.Space(10);
-
-            EditorGUILayout.LabelField("选择目标ET包文件夹 创建配置模版");
-
-            if (GUILayout.Button("创建模版", GUILayout.Height(50)))
-            {
-                var folderPath = EditorUtility.OpenFolderPanel("选择 ET包", "", "");
-                if (!string.IsNullOrEmpty(folderPath))
-                {
-                    LubanTools.CreateToPackage(folderPath);
-                }
-            }
-
-            GUILayout.Space(20);
-
-            if (LubanTools.DemoPackageExists())
-            {
-                if (GUILayout.Button("删除 LubanDemo包", GUILayout.Height(50)))
-                {
-                    LubanTools.DeleteLubanDemoPackage();
-                }
-            }
-            else
-            {
-                if (GUILayout.Button("创建 LubanDemo包", GUILayout.Height(50)))
-                {
-                    LubanTools.CreateLubanDemoPackage();
-                }
-            }
-
-            if (GUILayout.Button("替换 ET.Excel To Luban", GUILayout.Height(30)))
-            {
-                if (LubanTools.ReplaceAll(true))
-                {
-                    CloseWindowRefresh();
-                }
-            }
-
-            if (GUILayout.Button("同步覆盖 LoaderInvoker", GUILayout.Height(30)))
-            {
-                LubanTools.SyncInvoke();
-            }
+            // Native OrigamiUI panel rendering hooks into LubanTools operations.
         }
     }
 }

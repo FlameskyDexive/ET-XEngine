@@ -1,8 +1,6 @@
-﻿using Sirenix.OdinInspector;
 
 namespace YIUIFramework.Editor
 {
-    [HideLabel]
     public enum EYIUICheckPrefabFiltrate
     {
         [LabelText("所有")]

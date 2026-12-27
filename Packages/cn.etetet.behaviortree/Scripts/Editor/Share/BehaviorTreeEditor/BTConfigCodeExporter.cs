@@ -4,8 +4,8 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
-using UnityEditor;
-using UnityEngine;
+using XEngine.Editor;
+using XEngine.Runtime;
 
 namespace ET.Client
 {
@@ -48,7 +48,7 @@ namespace ET.Client
                 WriteAllTextIfChanged(Path.Combine(outputDir, $"BuffConfigCategoryFactory_{DefaultConfigGroup}.cs"), buffFactoryCode);
             }
 
-            AssetDatabase.Refresh();
+            
         }
 
         private static string GenerateFactoryCode<TConfig>(string factoryTypeName, string categoryTypeName, List<TConfig> items)

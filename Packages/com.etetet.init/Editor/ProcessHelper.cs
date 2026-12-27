@@ -66,7 +66,7 @@ namespace ET
                     {
                         if (!string.IsNullOrEmpty(args.Data))
                         {
-                            UnityEngine.Debug.Log(args.Data);
+                            XEngine.Runtime.Debug.Log(args.Data);
                         }
                     };
             
@@ -75,7 +75,7 @@ namespace ET
                     {
                         if (!string.IsNullOrEmpty(args.Data))
                         {
-                            UnityEngine.Debug.LogError(args.Data);
+                            XEngine.Runtime.Debug.LogError(args.Data);
                         }
                     };
                     process.BeginOutputReadLine();

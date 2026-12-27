@@ -1,6 +1,5 @@
-﻿using System;
-using UnityEditor;
-using UnityEngine;
+using System;
+using XEngine.Runtime;
 
 namespace YIUI.Luban.Editor
 {
@@ -8,49 +7,20 @@ namespace YIUI.Luban.Editor
     {
         public static void CallBack(string content, Action okCallBack, Action cancelCallBack = null)
         {
-            var selectIndex = EditorUtility.DisplayDialogComplex("提示", content, "确认", "取消", null);
-            if (selectIndex == 0)
+            Debug.Log($"[Luban] {content}");
+            try
             {
-                try
-                {
-                    okCallBack?.Invoke();
-                }
-                catch (Exception e)
-                {
-                    Debug.LogError(e);
-                    throw;
-                }
+                okCallBack?.Invoke();
             }
-            else
+            catch (Exception e)
             {
-                try
-                {
-                    cancelCallBack?.Invoke();
-                }
-                catch (Exception e)
-                {
-                    Debug.LogError(e);
-                    throw;
-                }
+                Debug.LogError(e);
+                throw;
             }
         }
 
-        public static void Show(string content)
-        {
-            EditorUtility.DisplayDialog("提示", content, "确认");
-        }
-
-        public static void ShowError(string message)
-        {
-            Show(message);
-            Debug.LogError(message);
-        }
-
-        public static void SelectLubanFolder(string packageName)
-        {
-            var obj = AssetDatabase.LoadAssetAtPath<UnityEngine.Object>($"Packages/{packageName}/Assets/Editor/Luban");
-            EditorGUIUtility.PingObject(obj);
-            Selection.activeObject = obj;
-        }
+        public static void Show(string content) => Debug.Log($"[Luban] {content}");
+        public static void ShowError(string message) => Debug.LogError($"[Luban] {message}");
+        public static void SelectLubanFolder(string packageName) => Debug.Log($"[Luban] Packages/{packageName}/Assets/Editor/Luban");
     }
 }

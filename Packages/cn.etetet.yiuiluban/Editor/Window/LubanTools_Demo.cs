@@ -1,13 +1,13 @@
-﻿using System.IO;
-using UnityEditor;
-using UnityEngine;
+using System.IO;
+using XEngine.Editor;
+using XEngine.Runtime;
 
 namespace YIUI.Luban.Editor
 {
     public partial class LubanTools
     {
         private static readonly string yiuilubandemoName        = "cn.etetet.yiuilubandemo";
-        private static readonly string yiuilubandemoPackagePath = $"{Application.dataPath}/../Packages/{yiuilubandemoName}";
+        private static readonly string yiuilubandemoPackagePath = $"{System.IO.Path.Combine(System.IO.Directory.GetCurrentDirectory(), "Assets")}/../Packages/{yiuilubandemoName}";
 
         public bool DemoPackageExists()
         {

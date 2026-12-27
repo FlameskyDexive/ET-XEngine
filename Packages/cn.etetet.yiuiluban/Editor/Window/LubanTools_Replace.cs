@@ -3,7 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
-using UnityEngine;
+using XEngine.Runtime;
 
 namespace YIUI.Luban.Editor
 {
@@ -31,7 +31,7 @@ namespace YIUI.Luban.Editor
         {
             if (!DeleteExcelEditor()) return false;
 
-            string   directoryPath = $"{Application.dataPath}/../Packages/cn.etetet.config";
+            string   directoryPath = $"{System.IO.Path.Combine(System.IO.Directory.GetCurrentDirectory(), "Assets")}/../Packages/cn.etetet.config";
             string[] filesToKeep   = { "package.json", "packagegit.json" };
 
             return DeleteFilesRecursively(directoryPath, filesToKeep);
@@ -75,7 +75,7 @@ namespace YIUI.Luban.Editor
 
         static bool DeleteExcelEditor()
         {
-            string filePath = $"{Application.dataPath}/../ET.Excel.Editor.csproj";
+            string filePath = $"{System.IO.Path.Combine(System.IO.Directory.GetCurrentDirectory(), "Assets")}/../ET.Excel.Editor.csproj";
 
             if (File.Exists(filePath))
             {
@@ -95,13 +95,13 @@ namespace YIUI.Luban.Editor
 
         static bool ReplaceExcelInit()
         {
-            string filePath = $"{Application.dataPath}/../Packages/cn.etetet.statesync/Editor/InitHelper.cs";
+            string filePath = $"{System.IO.Path.Combine(System.IO.Directory.GetCurrentDirectory(), "Assets")}/../Packages/cn.etetet.statesync/Editor/InitHelper.cs";
             return ReplaceFile(filePath, @"ExcelEditor.Init\(\);", @"EditorApplication.ExecuteMenuItem(""ET/Excel/ExcelExporter"");", "ExcelEditor.Init");
         }
 
         static bool ReplaceServerCommand()
         {
-            string filePath = $"{Application.dataPath}/../Packages/cn.etetet.loader/Editor/ServerCommandLineEditor/ServerCommandLineEditor.cs";
+            string filePath = $"{System.IO.Path.Combine(System.IO.Directory.GetCurrentDirectory(), "Assets")}/../Packages/cn.etetet.loader/Editor/ServerCommandLineEditor/ServerCommandLineEditor.cs";
             return ReplaceFile(filePath, "Packages/cn.etetet.config/Config/Bytes/cs/StartConfig", "Packages/cn.etetet.yiuilubangen/Assets/Config/Binary/Server/StartConfig");
         }
 
@@ -137,7 +137,7 @@ namespace YIUI.Luban.Editor
 
         public static bool SyncInvoke()
         {
-            var packagePath = $"{Application.dataPath}/../Packages";
+            var packagePath = $"{System.IO.Path.Combine(System.IO.Directory.GetCurrentDirectory(), "Assets")}/../Packages";
             var sourcePath  = $"{packagePath}/cn.etetet.yiuiluban/.Template/cn.etetet.yiuilubangen/Scripts";
             var targetPath  = $"{packagePath}/cn.etetet.yiuilubangen/Scripts";
             var clientFile  = $"/HotfixView/Client/LubanClientLoaderInvoker.cs";

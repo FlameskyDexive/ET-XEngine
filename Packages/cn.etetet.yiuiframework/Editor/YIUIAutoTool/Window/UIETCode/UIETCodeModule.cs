@@ -1,9 +1,8 @@
-﻿#if UNITY_EDITOR
+#if UNITY_EDITOR
 
 using System;
-using Sirenix.OdinInspector;
-using UnityEditor;
-using UnityEngine;
+using XEngine.Editor;
+using XEngine.Runtime;
 
 namespace YIUIFramework.Editor
 {
@@ -41,19 +40,17 @@ namespace YIUIFramework.Editor
     [YIUIAutoMenu("ET生成", 200000)]
     public class UIETScriptModule : BaseYIUIToolModule
     {
-        [Button("文档", 30, Icon = SdfIconType.Link45deg, IconAlignment = IconAlignment.LeftOfText)]
+        [Button("文档", 30)]
         [PropertyOrder(-99999)]
         public void OpenDocument()
         {
             Application.OpenURL("https://lib9kmxvq7k.feishu.cn/wiki/XKHYwD7Ppi95f6kqz7IcijmKnQg");
         }
 
-        [HideLabel]
-        [BoxGroup("名称")]
+                [BoxGroup("名称")]
         public string ComponentName;
 
-        [HideLabel]
-        [BoxGroup("描述")]
+                [BoxGroup("描述")]
         public string ComponentDesc;
 
         [EnumToggleButtons, HideLabel]
@@ -67,15 +64,13 @@ namespace YIUIFramework.Editor
         private const string ParentFolderPath = "Assets/";
 
         [BoxGroup("Component路径")]
-        [HideLabel]
-        [FolderPath(ParentFolder = ParentFolderPath)]
+                [FolderPath(ParentFolder = ParentFolderPath)]
         public string ComponentPath;
 
         private StringPrefs ComponentPathPrefs = new StringPrefs("UIETScriptModule_ComponentPath", null, "Assets/Scripts/Codes/Model");
 
         [BoxGroup("System路径")]
-        [HideLabel]
-        [FolderPath(ParentFolder = ParentFolderPath)]
+                [FolderPath(ParentFolder = ParentFolderPath)]
         public string SystemPath;
 
         private StringPrefs SystemPathPrefs = new StringPrefs("UIETScriptModule_SystemPath", null, "Assets/Scripts/Codes/Hotfix");
