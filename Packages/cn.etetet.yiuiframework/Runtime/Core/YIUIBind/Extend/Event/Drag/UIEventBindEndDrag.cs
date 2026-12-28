@@ -27,7 +27,7 @@ namespace YIUIFramework
 
         protected override List<EUIEventParamType> GetFilterParamType => m_FilterParamType;
 
-        private void Awake()
+        public override void OnAddedToScene()
         {
             m_Selectable ??= GetComponent<Selectable>();
         }

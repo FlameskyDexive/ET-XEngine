@@ -1,5 +1,6 @@
 using System;
 using XEngine.Runtime;
+using XEngine.Runtime.Resources;
 using UnityObject = XEngine.Runtime.EngineObject;
 
 namespace ET.Client
@@ -17,10 +18,11 @@ namespace ET.Client
         /// </summary>
         public static GameObject LoadAssetInstantiate(this YIUILoadComponent self, string pkgName, string resName)
         {
-            var asset = self.LoadAsset<GameObject>(pkgName, resName);
+            var asset = self.LoadAsset<UnityObject>(pkgName, resName);
             if (asset == null) return null;
-            var obj = asset;
-            YIUILoadHelperStatic.g_ObjectMap.Add(obj, asset);
+            GameObject obj = asset is PrefabAsset prefab ? prefab.Instantiate() : asset as GameObject;
+            if (obj == null) return null;
+            YIUILoadHelperStatic.g_ObjectMap[obj] = asset;
             return obj;
         }
         #endif
@@ -30,10 +32,11 @@ namespace ET.Client
         /// </summary>
         public static async ETTask<GameObject> LoadAssetAsyncInstantiate(this YIUILoadComponent self, string pkgName, string resName)
         {
-            var asset = await self.LoadAssetAsync<GameObject>(pkgName, resName);
+            var asset = await self.LoadAssetAsync<UnityObject>(pkgName, resName);
             if (asset == null) return null;
-            var obj = asset;
-            YIUILoadHelperStatic.g_ObjectMap.Add(obj, asset);
+            GameObject obj = asset is PrefabAsset prefab ? prefab.Instantiate() : asset as GameObject;
+            if (obj == null) return null;
+            YIUILoadHelperStatic.g_ObjectMap[obj] = asset;
             return obj;
         }
 

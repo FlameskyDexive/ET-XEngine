@@ -66,10 +66,11 @@ namespace YIUIFramework
             OnRefreshData();
         }
 
-        protected void OnDestroy()
+        public override void OnDispose()
         {
             UnBindData();
             m_Binded = false;
+            base.OnDispose();
         }
 
         /// <summary>

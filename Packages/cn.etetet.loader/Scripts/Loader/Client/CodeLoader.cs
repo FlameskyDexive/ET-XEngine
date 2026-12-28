@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
+using XEngine.Runtime;
 using XEngine.Runtime.Resources;
 
 namespace ET
@@ -20,9 +21,12 @@ namespace ET
         {
             try
             {
-#if XENGINE_EDITOR
-                await ETTask.CompletedTask;
-#else
+                if (Application.IsEditor)
+                {
+                    await ETTask.CompletedTask;
+                    return;
+                }
+
                 this.dlls = new Dictionary<string, TextAsset>
                 {
                     ["ET.Model.dll"] = await ResourcesComponent.Instance.LoadAssetAsync<TextAsset>("ET.Model.dll"),
@@ -34,7 +38,6 @@ namespace ET
                     ["ET.HotfixView.dll"] = await ResourcesComponent.Instance.LoadAssetAsync<TextAsset>("ET.HotfixView.dll"),
                     ["ET.HotfixView.pdb"] = await ResourcesComponent.Instance.LoadAssetAsync<TextAsset>("ET.HotfixView.pdb"),
                 };
-#endif
             }
             catch (Exception e)
             {
@@ -50,12 +53,14 @@ namespace ET
             {
                 "ET.Core",
                 "ET.Loader",
-#if XENGINE_EDITOR
-                "ET.Model",
-                "ET.ModelView",
-                "ET.Editor",
-#endif
             };
+
+            if (Application.IsEditor)
+            {
+                assemblyNames.Add("ET.Model");
+                assemblyNames.Add("ET.ModelView");
+                assemblyNames.Add("ET.Editor");
+            }
 
             Assembly[] domainAssemblies = AppDomain.CurrentDomain.GetAssemblies();
             foreach (Assembly assembly in domainAssemblies)
@@ -69,17 +74,18 @@ namespace ET
 
             List<Assembly> list = new(this.assemblies);
 
-#if !XENGINE_EDITOR
-            byte[] modelAssBytes = this.dlls["ET.Model.dll"].Bytes;
-            byte[] modelPdbBytes = this.dlls["ET.Model.pdb"].Bytes;
-            byte[] modelViewAssBytes = this.dlls["ET.ModelView.dll"].Bytes;
-            byte[] modelViewPdbBytes = this.dlls["ET.ModelView.pdb"].Bytes;
+            if (!Application.IsEditor)
+            {
+                byte[] modelAssBytes = this.dlls["ET.Model.dll"].Bytes;
+                byte[] modelPdbBytes = this.dlls["ET.Model.pdb"].Bytes;
+                byte[] modelViewAssBytes = this.dlls["ET.ModelView.dll"].Bytes;
+                byte[] modelViewPdbBytes = this.dlls["ET.ModelView.pdb"].Bytes;
 
-            Assembly modelAssembly = Assembly.Load(modelAssBytes, modelPdbBytes);
-            Assembly modelViewAssembly = Assembly.Load(modelViewAssBytes, modelViewPdbBytes);
-            list.Add(modelAssembly);
-            list.Add(modelViewAssembly);
-#endif
+                Assembly modelAssembly = Assembly.Load(modelAssBytes, modelPdbBytes);
+                Assembly modelViewAssembly = Assembly.Load(modelViewAssBytes, modelViewPdbBytes);
+                list.Add(modelAssembly);
+                list.Add(modelViewAssembly);
+            }
 
             (Assembly hotfixAssembly, Assembly hotfixViewAssembly) = this.LoadHotfix();
 
@@ -96,52 +102,57 @@ namespace ET
 
         private (Assembly, Assembly) LoadHotfix(bool isReload = false)
         {
-#if XENGINE_EDITOR
-            Assembly hotfixAssembly = null;
-            Assembly hotfixViewAssembly = null;
-
-            if (isReload)
+            if (Application.IsEditor)
             {
-                byte[] hotfixAssBytes = File.ReadAllBytes(Path.Combine(Define.CodeDir, "ET.Hotfix.dll.bytes"));
-                byte[] hotfixPdbBytes = File.ReadAllBytes(Path.Combine(Define.CodeDir, "ET.Hotfix.pdb.bytes"));
-                byte[] hotfixViewAssBytes = File.ReadAllBytes(Path.Combine(Define.CodeDir, "ET.HotfixView.dll.bytes"));
-                byte[] hotfixViewPdbBytes = File.ReadAllBytes(Path.Combine(Define.CodeDir, "ET.HotfixView.pdb.bytes"));
-                (hotfixAssembly, hotfixViewAssembly) = HotfixRuntimeLoader.LoadHotfixPair(
-                    hotfixAssBytes, hotfixPdbBytes, hotfixViewAssBytes, hotfixViewPdbBytes);
+                Assembly hotfixAssembly = null;
+                Assembly hotfixViewAssembly = null;
+
+                if (isReload)
+                {
+                    byte[] hotfixAssBytes = File.ReadAllBytes(Path.Combine(Define.CodeDir, "ET.Hotfix.dll.bytes"));
+                    byte[] hotfixPdbBytes = File.ReadAllBytes(Path.Combine(Define.CodeDir, "ET.Hotfix.pdb.bytes"));
+                    byte[] hotfixViewAssBytes = File.ReadAllBytes(Path.Combine(Define.CodeDir, "ET.HotfixView.dll.bytes"));
+                    byte[] hotfixViewPdbBytes = File.ReadAllBytes(Path.Combine(Define.CodeDir, "ET.HotfixView.pdb.bytes"));
+                    (hotfixAssembly, hotfixViewAssembly) = HotfixRuntimeLoader.LoadHotfixPair(
+                        hotfixAssBytes, hotfixPdbBytes, hotfixViewAssBytes, hotfixViewPdbBytes);
+                }
+                else
+                {
+                    Assembly[] domainAssemblies = AppDomain.CurrentDomain.GetAssemblies();
+                    foreach (Assembly assembly in domainAssemblies)
+                    {
+                        string name = assembly.GetName().Name;
+                        if (name == "ET.Hotfix")
+                        {
+                            hotfixAssembly = assembly;
+                            continue;
+                        }
+
+                        if (name == "ET.HotfixView")
+                        {
+                            hotfixViewAssembly = assembly;
+                            continue;
+                        }
+
+                        if (hotfixAssembly != null && hotfixViewAssembly != null)
+                        {
+                            break;
+                        }
+                    }
+                }
+
+                return (hotfixAssembly, hotfixViewAssembly);
             }
             else
             {
-                Assembly[] domainAssemblies = AppDomain.CurrentDomain.GetAssemblies();
-                foreach (Assembly assembly in domainAssemblies)
-                {
-                    string name = assembly.GetName().Name;
-                    if (name == "ET.Hotfix")
-                    {
-                        hotfixAssembly = assembly;
-                        continue;
-                    }
-
-                    if (name == "ET.HotfixView")
-                    {
-                        hotfixViewAssembly = assembly;
-                        continue;
-                    }
-
-                    if (hotfixAssembly != null && hotfixViewAssembly != null)
-                    {
-                        break;
-                    }
-                }
+                byte[] hotfixAssBytes = this.dlls["ET.Hotfix.dll"].Bytes;
+                byte[] hotfixPdbBytes = this.dlls["ET.Hotfix.pdb"].Bytes;
+                byte[] hotfixViewAssBytes = this.dlls["ET.HotfixView.dll"].Bytes;
+                byte[] hotfixViewPdbBytes = this.dlls["ET.HotfixView.pdb"].Bytes;
+                (Assembly hotfixAssembly, Assembly hotfixViewAssembly) = HotfixRuntimeLoader.LoadHotfixPair(
+                    hotfixAssBytes, hotfixPdbBytes, hotfixViewAssBytes, hotfixViewPdbBytes);
+                return (hotfixAssembly, hotfixViewAssembly);
             }
-#else
-            byte[] hotfixAssBytes = this.dlls["ET.Hotfix.dll"].Bytes;
-            byte[] hotfixPdbBytes = this.dlls["ET.Hotfix.pdb"].Bytes;
-            byte[] hotfixViewAssBytes = this.dlls["ET.HotfixView.dll"].Bytes;
-            byte[] hotfixViewPdbBytes = this.dlls["ET.HotfixView.pdb"].Bytes;
-            (Assembly hotfixAssembly, Assembly hotfixViewAssembly) = HotfixRuntimeLoader.LoadHotfixPair(
-                hotfixAssBytes, hotfixPdbBytes, hotfixViewAssBytes, hotfixViewPdbBytes);
-#endif
-            return (hotfixAssembly, hotfixViewAssembly);
         }
 
         public void Reload()

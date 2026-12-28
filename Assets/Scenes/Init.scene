@@ -25,7 +25,7 @@
         "Components": [
           {
             "$id": 5,
-            "$type": "ET.Init, ET.Loader"
+            "$type": "ET.Client.Init, ET.Loader"
           }
         ],
         "Children": [

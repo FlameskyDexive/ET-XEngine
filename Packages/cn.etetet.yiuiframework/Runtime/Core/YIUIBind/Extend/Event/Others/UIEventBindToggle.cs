@@ -28,18 +28,18 @@ namespace YIUIFramework
 
         protected override List<EUIEventParamType> GetFilterParamType => m_FilterParamType;
 
-        private void Awake()
+        public override void OnAddedToScene()
         {
             m_Toggle ??= GetComponent<Toggle>();
         }
 
-        private void OnEnable()
+        public override void OnEnable()
         {
             if (m_Toggle == null) return;
             m_Toggle.OnValueChanged += OnValueChanged;
         }
 
-        private void OnDisable()
+        public override void OnDisable()
         {
             if (m_Toggle == null) return;
             m_Toggle.OnValueChanged -= OnValueChanged;

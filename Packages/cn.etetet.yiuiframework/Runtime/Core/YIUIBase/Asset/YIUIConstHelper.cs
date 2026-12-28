@@ -21,13 +21,21 @@ namespace YIUIFramework
         };
 
 #if !XENGINE_EDITOR
-        public static YIUIConstAsset Const => m_YIUIConstAsset;
+        public static YIUIConstAsset Const => m_YIUIConstAsset ??= new YIUIConstAsset();
 #endif
 
         public static async ETTask<bool> LoadAsset(ET.Scene scene)
         {
+            if (Application.IsEditor)
+            {
+                m_YIUIConstAsset ??= new YIUIConstAsset();
+                await ETTask.CompletedTask;
+                return true;
+            }
+
             m_YIUIConstAsset = await OdinSerializationHelper.RuntimeLoad<YIUIConstAsset>(scene, YIUIConstAssetName);
-            return m_YIUIConstAsset != null;
+            m_YIUIConstAsset ??= new YIUIConstAsset();
+            return true;
         }
 
 #if XENGINE_EDITOR

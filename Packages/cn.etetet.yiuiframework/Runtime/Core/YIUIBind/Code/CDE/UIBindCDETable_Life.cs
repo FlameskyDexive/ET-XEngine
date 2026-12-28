@@ -8,7 +8,7 @@ namespace YIUIFramework
     {
         internal Action UIBaseOnEnable;
 
-        private void OnEnable()
+        public override void OnEnable()
         {
             try
             {
@@ -23,7 +23,7 @@ namespace YIUIFramework
 
         internal Action UIBaseStart;
 
-        private void Start()
+        public override void Start()
         {
             try
             {
@@ -38,7 +38,7 @@ namespace YIUIFramework
 
         internal Action UIBaseOnDisable;
 
-        private void OnDisable()
+        public override void OnDisable()
         {
             try
             {
@@ -53,7 +53,7 @@ namespace YIUIFramework
 
         internal Action UIBaseOnDestroy;
 
-        private void OnDestroy()
+        public override void OnDispose()
         {
             try
             {
@@ -63,6 +63,7 @@ namespace YIUIFramework
             {
                 Debug.LogError(e);
             }
+            base.OnDispose();
         }
     }
 }

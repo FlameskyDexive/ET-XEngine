@@ -78,6 +78,7 @@
         <ProjectReference Include="$(ETRootDir)Packages/cn.etetet.memorypack/DotNet~/ET.MemoryPack/ET.MemoryPack.csproj" />
         <ProjectReference Include="$(ETRootDir)Packages/cn.etetet.mathematics/DotNet~/ET.Mathematics.csproj" />
         <PackageReference Include="CommandLineParser" Version="2.9.1" />
+        <PackageReference Include="DotRecast.Detour" Version="2026.3.1" />
         <PackageReference Include="MongoDB.Driver" Version="3.5.0" />
         <PackageReference Include="NLog" Version="6.0.6" />
     </ItemGroup>

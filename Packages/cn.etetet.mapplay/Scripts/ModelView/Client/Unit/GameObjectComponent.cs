@@ -11,12 +11,12 @@ namespace ET.Client
         {
             get
             {
-                return this.GameObject;
+                return this.gameObject;
             }
             set
             {
-                this.GameObject = value;
-                this.Transform = value.Transform;
+                this.gameObject = value;
+                this.Transform = value?.Transform;
             }
         }
 

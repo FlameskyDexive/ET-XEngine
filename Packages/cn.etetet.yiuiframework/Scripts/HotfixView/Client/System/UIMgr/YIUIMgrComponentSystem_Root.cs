@@ -39,6 +39,7 @@ namespace ET.Client
             }
 
             self.UICanvasRoot = self.UICanvas.GameObject;
+            self.UICanvasRoot.Transform.LocalScale = Float3.One;
 
             self.UILayerRoot = self.UICanvasRoot.Transform.FindChildByName(YIUIConstHelper.Const.UILayerRootName)?.GetComponent<RectTransform>();
             if (self.UILayerRoot == null)
@@ -61,7 +62,7 @@ namespace ET.Client
                 return false;
             }
 
-            canvas.RenderMode = RenderMode.ScreenSpaceCamera;
+            canvas.RenderMode = RenderMode.ScreenSpaceOverlay;
             canvas.ReferenceResolution = new Float2(YIUIConstHelper.Const.DesignScreenWidth, YIUIConstHelper.Const.DesignScreenHeight);
 
             #endregion

@@ -29,18 +29,18 @@ namespace YIUIFramework
 
         protected override List<EUIEventParamType> GetFilterParamType => m_FilterParamType;
 
-        private void Awake()
+        public override void OnAddedToScene()
         {
             m_InputField ??= GetComponent<TMP_InputField>();
         }
 
-        private void OnEnable()
+        public override void OnEnable()
         {
             if (m_InputField == null) return;
             m_InputField.OnValueChanged += OnValueChanged;
         }
 
-        private void OnDisable()
+        public override void OnDisable()
         {
             if (m_InputField == null) return;
             m_InputField.OnValueChanged -= OnValueChanged;

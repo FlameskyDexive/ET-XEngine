@@ -16,10 +16,15 @@ namespace YIUIFramework
     {
         public EntityRef<Entity> m_EntityRef;
 
-        private void OnDestroy()
+        public override void OnDispose()
         {
-            if (YIUISingletonHelper.IsQuitting) return;
+            if (YIUISingletonHelper.IsQuitting)
+            {
+                base.OnDispose();
+                return;
+            }
             ET.EventSystem.Instance?.YIUIInvokeEntitySyncSafety(m_EntityRef, new YIUIInvokeEntity_ReleaseInstantiate { obj = GameObject });
+            base.OnDispose();
         }
     }
 }

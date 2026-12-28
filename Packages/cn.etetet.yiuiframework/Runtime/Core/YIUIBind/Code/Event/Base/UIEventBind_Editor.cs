@@ -192,9 +192,10 @@ namespace YIUIFramework
             }
         }
 
-        protected void OnDestroy()
+        public override void OnDispose()
         {
             UnbindEvent();
+            base.OnDispose();
         }
 
         protected void OnValidate()

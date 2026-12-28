@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using DotRecast.Core;
+using DotRecast.Core.Numerics;
 using DotRecast.Detour;
 using DotRecast.Detour.Io;
 using XEngine.Vector;
@@ -52,30 +53,30 @@ namespace ET
             self.query.FindNearestPoly(startPos, self.extents, self.filter, out startRef, out startPt, out _);
             self.query.FindNearestPoly(endPos, self.extents, self.filter, out endRef, out endPt, out _);
             
-            self.query.FindPath(startRef, endRef, startPt, endPt, self.filter, ref self.polys, new DtFindPathOption(0, float.MaxValue));
+            self.query.FindPath(startRef, endRef, startPt, endPt, self.filter, self.polys, out int polyCount, PathfindingComponent.MAX_POLYS);
 
-            if (0 >= self.polys.Count)
+            if (polyCount <= 0)
             {
                 return;
             }
             
             // In case of partial path, make sure the end point is clamped to the last polygon.
-            RcVec3f epos = RcVec3f.Of(endPt.x, endPt.y, endPt.z);
-            if (self.polys[^1] != endRef)
+            RcVec3f epos = new(endPt.X, endPt.Y, endPt.Z);
+            if (self.polys[polyCount - 1] != endRef)
             {
-                DtStatus dtStatus = self.query.ClosestPointOnPoly(self.polys[^1], endPt, out RcVec3f closest, out bool _);
+                DtStatus dtStatus = self.query.ClosestPointOnPoly(self.polys[polyCount - 1], endPt, out RcVec3f closest, out bool _);
                 if (dtStatus.Succeeded())
                 {
                     epos = closest;
                 }
             }
 
-            self.query.FindStraightPath(startPt, epos, self.polys, ref self.straightPath, PathfindingComponent.MAX_POLYS, DtNavMeshQuery.DT_STRAIGHTPATH_ALL_CROSSINGS);
+            self.query.FindStraightPath(startPt, epos, self.polys, polyCount, self.straightPath, out int straightCount, PathfindingComponent.MAX_POLYS, DtStraightPathOptions.DT_STRAIGHTPATH_ALL_CROSSINGS);
 
-            for (int i = 0; i < self.straightPath.Count; ++i)
+            for (int i = 0; i < straightCount; ++i)
             {
                 RcVec3f pos = self.straightPath[i].pos;
-                result.Add(new Float3(-pos.x, pos.y, pos.z));
+                result.Add(new Float3(-pos.X, pos.Y, pos.Z));
             }
         }
         
@@ -97,7 +98,7 @@ namespace ET
                 startPos = centerPos;
             }
 
-            return new Float3(-endPt.x, endPt.y, endPt.z);
+            return new Float3(-endPt.X, endPt.Y, endPt.Z);
         }
         
         public static Float3 FindRandomPointWithRaduis(this PathfindingComponent self, Float3 pos, float minRadius, float maxRadius)
@@ -128,7 +129,7 @@ namespace ET
             RcVec3f startPos = new(-pos.X, pos.Y, pos.Z);
             self.query.FindNearestPoly(startPos, self.extents, self.filter, out long startRef, out RcVec3f startPt, out _);
             
-            return new Float3(-startPt[0], startPt[1], startPt[2]);
+            return new Float3(-startPt.X, startPt.Y, startPt.Z);
         }
     }
 }

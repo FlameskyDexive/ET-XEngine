@@ -32,7 +32,7 @@ namespace YIUIFramework
 
         public IReadOnlyDictionary<string, UIData> DataDic => m_DataDic;
 
-        private void Awake()
+        public override void OnAddedToScene()
         {
             InitDataTable();
         }

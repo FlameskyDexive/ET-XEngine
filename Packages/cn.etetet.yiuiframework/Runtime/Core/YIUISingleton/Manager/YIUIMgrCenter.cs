@@ -58,17 +58,17 @@ namespace YIUIFramework
             return list;
         }
 
-        private void Update()
+        public override void Update()
         {
             g_MgrCore?.Update();
         }
 
-        private void LateUpdate()
+        public override void LateUpdate()
         {
             g_MgrCore?.LateUpdate();
         }
 
-        private void FixedUpdate()
+        public override void FixedUpdate()
         {
             g_MgrCore?.FixedUpdate();
         }

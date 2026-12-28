@@ -56,7 +56,7 @@ namespace YIUIFramework
     }
 
     [AttributeUsage(AttributeTargets.Field | AttributeTargets.Property)]
-    public sealed class OdinSerializeAttribute : Attribute { }
+    public sealed class OdinSerializeAttribute : XEngine.Echo.SerializeFieldAttribute { }
 
     [AttributeUsage(AttributeTargets.Method)]
     public sealed class OnInspectorInitAttribute : Attribute

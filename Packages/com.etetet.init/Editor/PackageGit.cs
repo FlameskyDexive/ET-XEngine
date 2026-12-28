@@ -1,12 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using MongoDB.Bson.Serialization;
-using MongoDB.Bson.Serialization.Attributes;
+using System.Text.Json;
 
 namespace ET
 {
-    [BsonIgnoreExtraElements]
     public class PackageGit
     {
         public int Id;
@@ -17,16 +15,24 @@ namespace ET
 
     public static class PackageGitHelper
     {
+        private static readonly JsonSerializerOptions s_jsonOptions = new()
+        {
+            IncludeFields = true,
+            PropertyNameCaseInsensitive = true,
+            ReadCommentHandling = JsonCommentHandling.Skip,
+            AllowTrailingCommas = true,
+        };
+
         public static PackageGit Load(string packageJsonPath)
         {
             if (!File.Exists(packageJsonPath))
             {
                 throw new Exception($"not found packagegit.json: {packageJsonPath}, retry refresh unity!");
             }
-            
+
             string packageJsonContent = File.ReadAllText(packageJsonPath);
 
-            PackageGit packageGit = BsonSerializer.Deserialize<PackageGit>(packageJsonContent);
+            PackageGit packageGit = JsonSerializer.Deserialize<PackageGit>(packageJsonContent, s_jsonOptions);
             return packageGit;
         }
     }

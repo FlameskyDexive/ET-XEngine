@@ -28,7 +28,7 @@ namespace YIUIFramework
 
         protected override List<EUIEventParamType> GetFilterParamType => m_FilterParamType;
 
-        private void Start()
+        public override void Start()
         {
             InitBindChange();
         }
@@ -55,7 +55,7 @@ namespace YIUIFramework
             }
         }
 
-        private new void OnDestroy()
+        public override void OnDispose()
         {
             if (m_UIDataBindChange != null)
             {

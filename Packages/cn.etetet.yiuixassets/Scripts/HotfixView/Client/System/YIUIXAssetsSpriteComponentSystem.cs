@@ -17,6 +17,16 @@ namespace ET.Client
 
         public static async ETTask LoadAtlasAsync(this YIUIXAssetsSpriteComponent self)
         {
+            if (Application.IsEditor)
+            {
+                AssetPackage pkg = ResourcesComponent.Instance?.GetPackage();
+                if ((pkg == null || pkg.ActiveManifest == null) &&
+                    (ResourcesComponent.Instance == null || !ResourcesComponent.Instance.TryResolveEditorAssetGuid(YIUIConstAsset.AtlasDataName, null, out _)))
+                {
+                    return;
+                }
+            }
+
             EntityRef<YIUIXAssetsSpriteComponent> selfRef = self;
             YIUIAtlasData atlasData = await ResourcesComponent.Instance.LoadAssetAsync<YIUIAtlasData>(YIUIConstAsset.AtlasDataName);
             if (atlasData == null || atlasData.Infos == null)

@@ -1,3 +1,5 @@
+using System;
+using XEngine.Async;
 using XEngine.Runtime;
 using XEngine.Vector;
 
@@ -29,6 +31,11 @@ namespace ET.Client
                 }
             }
 
+            if (effect != null && duration > 0)
+            {
+                DestroyAfterDelayAsync(effect, duration).Forget();
+            }
+
             return effect;
         }
 
@@ -40,9 +47,22 @@ namespace ET.Client
                 gameObject.Transform.Rotation = quaternion;
                 var unitRoot = SceneFindHelper.Find("/Global/Unit");
                 if (unitRoot != null) gameObject.Transform.SetParent(unitRoot.Transform);
+                if (duration > 0)
+                {
+                    DestroyAfterDelayAsync(gameObject, duration).Forget();
+                }
             }
 
             return gameObject;
+        }
+
+        private static async XTaskVoid DestroyAfterDelayAsync(GameObject target, int durationMs)
+        {
+            await XTask.Delay(TimeSpan.FromMilliseconds(durationMs));
+            if (target != null && !target.IsDisposed)
+            {
+                EngineObject.Destroy(target);
+            }
         }
     }
 }

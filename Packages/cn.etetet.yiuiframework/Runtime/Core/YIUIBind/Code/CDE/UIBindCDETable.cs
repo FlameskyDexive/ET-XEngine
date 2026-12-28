@@ -55,7 +55,6 @@ namespace YIUIFramework
 
         #region 关联
 
-        [NonSerialized]
         [OdinSerialize]
         [LabelText("编辑时所有公共组件")]
         [ReadOnly]

@@ -10,7 +10,7 @@ namespace XEngine.Runtime.UI
     [DisallowMultipleComponent]
     public class LoopVerticalScrollRect : LoopScrollRect
     {
-        LoopVerticalScrollRect()
+        public LoopVerticalScrollRect()
         {
             direction = LoopScrollRectDirection.Vertical;
         }

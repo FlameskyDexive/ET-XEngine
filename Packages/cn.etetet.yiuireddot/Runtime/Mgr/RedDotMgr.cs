@@ -57,6 +57,15 @@ namespace YIUIFramework
         /// </summary>
         private async ETTask<bool> LoadConfigAsset()
         {
+            if (Application.IsEditor)
+            {
+                m_RedDotConfigAsset = new RedDotConfigAsset();
+                InitNewAllData();
+                InitLinkData();
+                await ETTask.CompletedTask;
+                return true;
+            }
+
             var loadResult = await ET.EventSystem.Instance?.YIUIInvokeEntityAsyncSafety<YIUIInvokeEntity_Load, ETTask<UnityObject>>(Entity, new YIUIInvokeEntity_Load
             {
                 LoadType = typeof(RedDotConfigAsset),

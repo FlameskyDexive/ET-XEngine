@@ -12,10 +12,12 @@ namespace YIUIFramework
     [HideReferenceObjectPicker]
     public class UIDataSelect
     {
+        [SerializeField]
         [LabelText("名称")]
         [ReadOnly]
         private string m_DataName;
 
+        [SerializeField]
         [ShowInInspector]
         [LabelText("类型")]
         [ReadOnly]
@@ -40,7 +42,7 @@ namespace YIUIFramework
 
         public UIData Data => m_Data;
 
-        private UIDataSelect()
+        public UIDataSelect()
         {
         }
 

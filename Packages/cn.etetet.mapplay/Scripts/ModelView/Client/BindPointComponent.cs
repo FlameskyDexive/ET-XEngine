@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using XEngine.Echo;
 using XEngine.Runtime;
 using XEngine.Vector;
 
@@ -17,7 +18,7 @@ namespace ET.Client
     public class BindPointComponent : MonoBehaviour
     {
         [ShowInInspector]
-        [NonSerialized]
+        [SerializeField]
         public Dictionary<BindPoint, Transform> BindPoints = new(new BindPointComparer());
 
         public Dictionary<BindPoint, Transform> GetBindPoints() => BindPoints;

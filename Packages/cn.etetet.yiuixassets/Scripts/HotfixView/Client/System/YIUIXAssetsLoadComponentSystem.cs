@@ -65,6 +65,15 @@ namespace ET.Client
         {
             if (self.m_Package == null || self.m_Package.ActiveManifest == null)
             {
+                if (Application.IsEditor)
+                {
+                    EngineObject editorAsset = ResourcesComponent.Instance?.TryLoadEditorAssetObject(arg2, arg3, arg1);
+                    if (editorAsset != null)
+                    {
+                        return (editorAsset, 0);
+                    }
+                }
+
                 EngineObject fallback = GameResources.Load<EngineObject>(arg2);
                 return (fallback, 0);
             }
@@ -90,6 +99,15 @@ namespace ET.Client
         {
             if (self.m_Package == null || self.m_Package.ActiveManifest == null)
             {
+                if (Application.IsEditor)
+                {
+                    EngineObject editorAsset = ResourcesComponent.Instance?.TryLoadEditorAssetObject(arg2, arg3, arg1);
+                    if (editorAsset != null)
+                    {
+                        return (editorAsset, 0);
+                    }
+                }
+
                 EngineObject fallback = GameResources.Load<EngineObject>(arg2);
                 return (fallback, 0);
             }
@@ -125,6 +143,11 @@ namespace ET.Client
         {
             if (self.m_Package?.ActiveManifest == null)
             {
+                if (Application.IsEditor && ResourcesComponent.Instance != null && ResourcesComponent.Instance.TryResolveEditorAssetGuid(arg2, arg1, out _))
+                {
+                    return true;
+                }
+
                 return GameResources.Exists(arg2);
             }
 

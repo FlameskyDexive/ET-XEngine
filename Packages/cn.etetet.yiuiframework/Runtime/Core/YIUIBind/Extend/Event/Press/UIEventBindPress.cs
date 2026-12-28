@@ -41,17 +41,17 @@ namespace YIUIFramework
 
         protected override List<EUIEventParamType> GetFilterParamType => m_FilterParamType;
 
-        private void Awake()
+        public override void OnAddedToScene()
         {
             m_Selectable ??= GetComponent<Selectable>();
         }
 
-        private new void OnDestroy()
+        public override void OnDispose()
         {
             RemoveCountDown();
         }
 
-        private void OnDisable()
+        public override void OnDisable()
         {
             RemoveCountDown();
         }

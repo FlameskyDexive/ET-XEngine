@@ -16,6 +16,7 @@ namespace YIUIFramework
 
         public UIData Data => m_Data;
 
+        [SerializeField]
         [ShowInInspector]
         [LabelText("名称")]
         [ReadOnly]
@@ -60,7 +61,7 @@ namespace YIUIFramework
         [ShowInInspector]
         private bool m_Reverse;
 
-        private UIDataBoolRef()
+        public UIDataBoolRef()
         {
         }
 

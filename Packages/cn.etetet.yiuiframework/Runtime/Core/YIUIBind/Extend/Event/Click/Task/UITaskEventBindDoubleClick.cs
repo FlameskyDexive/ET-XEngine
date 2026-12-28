@@ -73,7 +73,7 @@ namespace YIUIFramework
         [NonSerialized]
         protected bool ClickTasking; //异步中
 
-        private void Awake()
+        public override void OnAddedToScene()
         {
             m_Selectable ??= GetComponent<Selectable>();
             ClickTasking = false;

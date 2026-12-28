@@ -48,7 +48,7 @@ namespace YIUIFramework
 
         public UIDataValue DataValue => m_DataValue;
 
-        private UIData()
+        public UIData()
         {
         }
 

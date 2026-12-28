@@ -34,7 +34,7 @@ namespace YIUIFramework
 
         public IReadOnlyDictionary<string, UIEventBase> EventDic => m_EventDic;
 
-        private void Awake()
+        public override void OnAddedToScene()
         {
             InitEventTable();
         }
@@ -83,9 +83,10 @@ namespace YIUIFramework
             m_EventDic.Clear();
         }
 
-        private void OnDestroy()
+        public override void OnDispose()
         {
             ClearAllEvents();
+            base.OnDispose();
         }
 
         #region 递归初始化所有绑定数据

@@ -60,6 +60,14 @@ namespace ET.Client
                 return ah.GetAssetObject<T>();
             }
 
+            if (Application.IsEditor)
+            {
+                T editorAsset = ResourcesComponent.Instance?.TryLoadEditorAssetObject(location, typeof(T)) as T;
+                if (editorAsset != null)
+                {
+                    return editorAsset;
+                }
+            }
             return GameResources.Load<T>(location);
         }
 
@@ -87,6 +95,11 @@ namespace ET.Client
                 await handle;
                 self = selfRef;
                 self.handlers[location] = handle;
+            }
+            else if (Application.IsEditor)
+            {
+                await ResourcesComponent.Instance.LoadEditorSceneAsync(location, progress);
+                return;
             }
 
             progress?.Invoke(1f);

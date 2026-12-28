@@ -87,7 +87,7 @@ namespace YIUIFramework
         }
         #endif
 
-        private void Update()
+        public override void Update()
         {
             if (m_PlayingTween &&
                 m_TweenSpeed > 0.0f &&

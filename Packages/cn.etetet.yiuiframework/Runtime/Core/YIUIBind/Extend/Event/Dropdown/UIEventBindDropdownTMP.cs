@@ -29,18 +29,18 @@ namespace YIUIFramework
 
         protected override List<EUIEventParamType> GetFilterParamType => m_FilterParamType;
 
-        private void Awake()
+        public override void OnAddedToScene()
         {
             m_Dropdown ??= GetComponent<TMP_Dropdown>();
         }
 
-        private void OnEnable()
+        public override void OnEnable()
         {
             if (m_Dropdown == null) return;
             m_Dropdown.OnValueChanged += OnValueChanged;
         }
 
-        private void OnDisable()
+        public override void OnDisable()
         {
             if (m_Dropdown == null) return;
             m_Dropdown.OnValueChanged -= OnValueChanged;

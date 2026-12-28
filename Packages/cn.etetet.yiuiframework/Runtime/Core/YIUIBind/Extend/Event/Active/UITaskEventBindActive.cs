@@ -21,7 +21,7 @@ namespace YIUIFramework
 
         protected override List<EUIEventParamType> GetFilterParamType => m_FilterParamType;
 
-        private void OnEnable()
+        public override void OnEnable()
         {
             try
             {
@@ -34,7 +34,7 @@ namespace YIUIFramework
             }
         }
 
-        private void OnDisable()
+        public override void OnDisable()
         {
             try
             {
