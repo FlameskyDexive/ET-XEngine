@@ -6,23 +6,43 @@ OutputDirectory: "Builds"
 PackagingMode: 1
 AssetMode: 1
 MaxPakSizeMB: 2048
-ActiveProfileGuid: "00000000-0000-0000-0000-000000000000"
+ActiveProfileGuid: "07c92562-ec91-4123-bece-bf84523d97b1"
 ActivePipelineId: "xengine.desktop"
 PlatformProfiles:
-  $id: 4
+  $id: 3
   $values:
     - Platform: 0
+      OutputName: ""
+      RuntimeBackend: 0
       SelfContained: false
+      PublishSingleFile: true
       PublishTrimmed: false
+      InvariantGlobalization: true
+      VideoCodecs: 0
+      GraphicsBackends: 0
+      StripDebugSymbolsInRelease: true
       WindowWidth: 1280
       WindowHeight: 720
+      MacOSArch: 0
       ScriptingDefineSymbols:
-        $id: 6
+        $id: 5
         $values:
           - "INITED"
           - "ENABLE_VIEW"
           - "ET10"
-      $id: 5
+      $id: 4
       $type: "XEngine.Editor.Build.DesktopBuildProfile, XEngine.Editor"
+PlatformCache:
+  CachedProfileGuids:
+    $id: 7
+    $values: []
+  CachedTargets:
+    $id: 8
+    $values: []
+  AutoUpdateOnImport: true
+  PrecacheShaders: true
+  MaxParallelism: 0
+  MaxCacheSizeMB: 0
+  $id: 6
 $id: 1
 $type: "XEngine.Editor.Projects.Settings.BuildSettings, XEngine.Editor"

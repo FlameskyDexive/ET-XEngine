@@ -1,0 +1,35 @@
+{
+  "$type": "XEngine.Animation.AnimatorController, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "Name": "Ice Lance Controller",
+  "DefaultStateName": "Flying",
+  "Parameters": [
+
+  ],
+  "States": [
+    {
+      "$type": "XEngine.Animation.AnimatorController+State, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "Flying",
+      "Tag": "",
+      "Speed": 1F,
+      "CycleOffset": 0F,
+      "WriteDefaults": true,
+      "Mirror": false,
+      "IKOnFeet": false,
+      "PosX": 400F,
+      "PosY": 100F,
+      "IsLooping": true,
+      "Motion": {
+        "AssetID": "de627954-8030-4b7c-b148-75961f450339"
+      },
+      "TransitionNames": [
+
+      ]
+    }
+  ],
+  "Transitions": [
+
+  ],
+  "AnyStateTransitions": [
+
+  ]
+}

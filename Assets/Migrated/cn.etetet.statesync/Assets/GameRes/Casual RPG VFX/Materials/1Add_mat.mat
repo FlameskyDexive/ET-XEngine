@@ -1,0 +1,82 @@
+{
+  "$type": "XEngine.Runtime.Resources.Material, XEngine.Runtime",
+  "Name": "1Add_mat",
+  "_shader": {
+    "AssetID": "ef989fb1-f1ef-5e55-9c2c-d342ef352b13"
+  },
+  "_properties": {
+    "_colors": {
+      "entries": [
+        {
+          "key": "_MainColor",
+          "value": {
+            "R": 0.55F,
+            "G": 0.9F,
+            "B": 1F,
+            "A": 0.38F
+          }
+        }
+      ]
+    },
+    "_floats": {
+      "entries": [
+        {
+          "key": "_Cull",
+          "value": 0F
+        },
+        {
+          "key": "_AlphaClip",
+          "value": 0F
+        },
+        {
+          "key": "_Cutoff",
+          "value": 0.5F
+        },
+        {
+          "key": "_SoftParticlesFactor",
+          "value": 0F
+        }
+      ]
+    },
+    "_textures": {
+      "entries": [
+        {
+          "key": "_MainTex",
+          "value": {
+            "AssetID": "7327fde6-5dd6-4402-a11f-895aae340073"
+          }
+        }
+      ]
+    },
+    "_vectors2": {
+      "entries": [
+
+      ]
+    },
+    "_vectors3": {
+      "entries": [
+
+      ]
+    },
+    "_vectors4": {
+      "entries": [
+
+      ]
+    },
+    "_ints": {
+      "entries": [
+
+      ]
+    },
+    "_matrices": {
+      "entries": [
+
+      ]
+    },
+    "_matrixArr": {
+      "entries": [
+
+      ]
+    }
+  }
+}

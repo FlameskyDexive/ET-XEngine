@@ -1,0 +1,15 @@
+{
+  "$type": "XEngine.Terrain.TerrainLayer, XEngine.Terrain.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "Name": "Rocks_1",
+  "Albedo": {
+    "$type": "XEngine.Runtime.AssetRef`1[[XEngine.Runtime.Resources.Texture2D, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "AssetID": "a40b2f94-bd69-4c9f-8a49-1953e82f0923"
+  },
+  "NormalMap": {
+    "$type": "XEngine.Runtime.AssetRef`1[[XEngine.Runtime.Resources.Texture2D, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "AssetID": "72d87293-d94e-4d3b-bb7c-833f8ee7416e"
+  },
+  "Tiling": 23.333F,
+  "Roughness": 0.9F,
+  "Metallic": 0F
+}

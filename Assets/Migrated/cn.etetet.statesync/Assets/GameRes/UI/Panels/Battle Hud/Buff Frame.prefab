@@ -1,0 +1,90 @@
+{
+  "$id": 1,
+  "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "Name": "Buff Frame",
+  "AssetPath": "",
+  "Identifier": "4777728f-1cab-44a9-8bf4-12e37c630a00",
+  "Static": 0B,
+  "Enabled": 1B,
+  "EnabledInHierarchy": 1B,
+  "TagIndex": 0,
+  "LayerIndex": 5,
+  "HideFlags": 0,
+  "Transform": {
+    "$id": 2,
+    "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "_localPosition": {
+      "X": 0F,
+      "Y": 0F,
+      "Z": 0F
+    },
+    "_localScale": {
+      "X": 1F,
+      "Y": 1F,
+      "Z": 1F
+    },
+    "_localRotation": {
+      "X": 0F,
+      "Y": 0F,
+      "Z": 0F,
+      "W": 1F
+    }
+  },
+  "Components": [
+    {
+      "$type": "XEngine.Vector.RectTransform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "_identifier": {
+        "$t": "g",
+        "$v": "bee272d7-478a-43e2-91db-3701c9fcdf8c"
+      },
+      "_enabled": true,
+      "_enabledInHierarchy": true,
+      "HideFlags": 0L,
+      "AssetPath": "",
+      "AssetID": {
+        "$t": "g",
+        "$v": "00000000-0000-0000-0000-000000000000"
+      },
+      "Name": "",
+      "_anchorMin": {
+        "X": 0.5F,
+        "Y": 0.5F
+      },
+      "_anchorMax": {
+        "X": 0.5F,
+        "Y": 0.5F
+      },
+      "_pivot": {
+        "X": 0.5F,
+        "Y": 0.5F
+      },
+      "_sizeDelta": {
+        "X": 224.7F,
+        "Y": 128.9F
+      },
+      "_anchoredPosition": {
+        "X": -607.4F,
+        "Y": -10.5F
+      }
+    },
+    {
+      "$type": "XEngine.Runtime.UI.GridLayoutGroup, XEngine.XGUI.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "_identifier": {
+        "$t": "g",
+        "$v": "075f43f9-d201-4e72-b010-f56d34e649f5"
+      },
+      "_enabled": true,
+      "_enabledInHierarchy": true,
+      "HideFlags": 0L,
+      "AssetPath": "",
+      "AssetID": {
+        "$t": "g",
+        "$v": "00000000-0000-0000-0000-000000000000"
+      },
+      "Name": ""
+    }
+  ],
+  "Children": [
+
+  ]
+}

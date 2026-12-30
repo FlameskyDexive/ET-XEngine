@@ -1,0 +1,114 @@
+{
+  "$id": 1,
+  "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "Name": "Chat Item",
+  "AssetPath": "",
+  "Identifier": "5a5c684a-5cbf-4d71-8bca-e1937d97fcb5",
+  "Static": 0B,
+  "Enabled": 1B,
+  "EnabledInHierarchy": 1B,
+  "TagIndex": 0,
+  "LayerIndex": 5,
+  "HideFlags": 0,
+  "Transform": {
+    "$id": 2,
+    "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "_localPosition": {
+      "X": 0F,
+      "Y": 0F,
+      "Z": 100F
+    },
+    "_localScale": {
+      "X": 1F,
+      "Y": 1F,
+      "Z": 1F
+    },
+    "_localRotation": {
+      "X": 0F,
+      "Y": 0F,
+      "Z": 0F,
+      "W": 1F
+    }
+  },
+  "Components": [
+    {
+      "$type": "XEngine.Vector.RectTransform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "_identifier": {
+        "$t": "g",
+        "$v": "a02585db-1fcc-47d3-96a3-04011b629d84"
+      },
+      "_enabled": true,
+      "_enabledInHierarchy": true,
+      "HideFlags": 0L,
+      "AssetPath": "",
+      "AssetID": {
+        "$t": "g",
+        "$v": "00000000-0000-0000-0000-000000000000"
+      },
+      "Name": "",
+      "_anchorMin": {
+        "X": 0F,
+        "Y": 0F
+      },
+      "_anchorMax": {
+        "X": 1F,
+        "Y": 1F
+      },
+      "_pivot": {
+        "X": 0.5F,
+        "Y": 0.5F
+      },
+      "_sizeDelta": {
+        "X": 0F,
+        "Y": 0F
+      },
+      "_anchoredPosition": {
+        "X": 0F,
+        "Y": 0F
+      }
+    },
+    {
+      "$type": "XEngine.Runtime.UI.LayoutElement, XEngine.XGUI.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "_identifier": {
+        "$t": "g",
+        "$v": "9a2adf14-0c46-4a9a-8174-5dd1ee275557"
+      },
+      "_enabled": true,
+      "_enabledInHierarchy": true,
+      "HideFlags": 0L,
+      "AssetPath": "",
+      "AssetID": {
+        "$t": "g",
+        "$v": "00000000-0000-0000-0000-000000000000"
+      },
+      "Name": ""
+    },
+    {
+      "$type": "XEngine.Runtime.UI.Text, XEngine.XGUI.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "_identifier": {
+        "$t": "g",
+        "$v": "490d2136-7002-4dae-88d8-db0fb401ba6c"
+      },
+      "_enabled": true,
+      "_enabledInHierarchy": true,
+      "HideFlags": 0L,
+      "AssetPath": "",
+      "AssetID": {
+        "$t": "g",
+        "$v": "00000000-0000-0000-0000-000000000000"
+      },
+      "Name": "",
+      "_text": "",
+      "_fontSize": 16F,
+      "color": {
+        "R": 1F,
+        "G": 1F,
+        "B": 1F,
+        "A": 1F
+      }
+    }
+  ],
+  "Children": [
+
+  ]
+}

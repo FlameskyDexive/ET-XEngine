@@ -1,0 +1,15 @@
+{
+  "$type": "XEngine.Terrain.TerrainLayer, XEngine.Terrain.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "Name": "Mud_1",
+  "Albedo": {
+    "$type": "XEngine.Runtime.AssetRef`1[[XEngine.Runtime.Resources.Texture2D, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "AssetID": "e01dfefe-f0ec-4cc5-b702-beaa354f6567"
+  },
+  "NormalMap": {
+    "$type": "XEngine.Runtime.AssetRef`1[[XEngine.Runtime.Resources.Texture2D, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "AssetID": "c606c95e-d930-4d69-8d71-b10549f748e6"
+  },
+  "Tiling": 70F,
+  "Roughness": 0.9F,
+  "Metallic": 0F
+}

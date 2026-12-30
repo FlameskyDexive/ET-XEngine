@@ -1,0 +1,977 @@
+{
+  "$id": 13,
+  "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "Name": "Class Selector Dropdown",
+  "AssetPath": "",
+  "Identifier": "948ea786-86df-4d1e-b5d3-bfe236bc00b0",
+  "Static": 0B,
+  "Enabled": 1B,
+  "EnabledInHierarchy": 1B,
+  "TagIndex": 0,
+  "LayerIndex": 5,
+  "HideFlags": 0,
+  "Transform": {
+    "$id": 14,
+    "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "_localPosition": {
+      "X": 0F,
+      "Y": 0F,
+      "Z": 0F
+    },
+    "_localScale": {
+      "X": 1F,
+      "Y": 1F,
+      "Z": 1F
+    },
+    "_localRotation": {
+      "X": -0F,
+      "Y": -0F,
+      "Z": -0F,
+      "W": 1F
+    }
+  },
+  "Components": [
+    {
+      "$type": "XEngine.Vector.RectTransform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "_identifier": {
+        "$t": "g",
+        "$v": "7ca968bf-c741-459c-afeb-b4141fc41443"
+      },
+      "_enabled": true,
+      "_enabledInHierarchy": true,
+      "HideFlags": 0L,
+      "AssetPath": "",
+      "AssetID": {
+        "$t": "g",
+        "$v": "00000000-0000-0000-0000-000000000000"
+      },
+      "Name": "",
+      "_anchorMin": {
+        "X": 0F,
+        "Y": 0.5F
+      },
+      "_anchorMax": {
+        "X": 0F,
+        "Y": 0.5F
+      },
+      "_pivot": {
+        "X": 0.5F,
+        "Y": 0.5F
+      },
+      "_sizeDelta": {
+        "X": 32F,
+        "Y": 64F
+      },
+      "_anchoredPosition": {
+        "X": 15F,
+        "Y": -69F
+      }
+    },
+    {
+      "$type": "XEngine.Runtime.UI.Image, XEngine.XGUI.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "_identifier": {
+        "$t": "g",
+        "$v": "96e0bcd5-71da-4ec6-98b7-bbafab984e52"
+      },
+      "_enabled": true,
+      "_enabledInHierarchy": true,
+      "HideFlags": 0L,
+      "AssetPath": "",
+      "AssetID": {
+        "$t": "g",
+        "$v": "00000000-0000-0000-0000-000000000000"
+      },
+      "Name": "",
+      "_sprite": {
+        "AssetID": "89ab0c3f03ea40a4b9294fb0be0bc948"
+      },
+      "color": {
+        "R": 1F,
+        "G": 1F,
+        "B": 1F,
+        "A": 1F
+      },
+      "_type": 0,
+      "_preserveAspect": false,
+      "_fillAmount": 1F
+    }
+  ],
+  "Children": [
+    {
+      "$id": 15,
+      "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "Template",
+      "AssetPath": "",
+      "Identifier": "a19d6c7d-b511-43cb-a1de-a1de1ed5d436",
+      "Static": 0B,
+      "Enabled": 1B,
+      "EnabledInHierarchy": 1B,
+      "TagIndex": 0,
+      "LayerIndex": 5,
+      "HideFlags": 0,
+      "Transform": {
+        "$id": 16,
+        "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "_localPosition": {
+          "X": 0F,
+          "Y": 0F,
+          "Z": 0F
+        },
+        "_localScale": {
+          "X": 1F,
+          "Y": 1F,
+          "Z": 1F
+        },
+        "_localRotation": {
+          "X": -0F,
+          "Y": -0F,
+          "Z": -0F,
+          "W": 1F
+        }
+      },
+      "Components": [
+        {
+          "$type": "XEngine.Vector.RectTransform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "_identifier": {
+            "$t": "g",
+            "$v": "1329c2ce-b92c-4371-b024-f84cf77d3595"
+          },
+          "_enabled": true,
+          "_enabledInHierarchy": true,
+          "HideFlags": 0L,
+          "AssetPath": "",
+          "AssetID": {
+            "$t": "g",
+            "$v": "00000000-0000-0000-0000-000000000000"
+          },
+          "Name": "",
+          "_anchorMin": {
+            "X": 0.5F,
+            "Y": 0F
+          },
+          "_anchorMax": {
+            "X": 0.5F,
+            "Y": 0F
+          },
+          "_pivot": {
+            "X": 0.5F,
+            "Y": 0F
+          },
+          "_sizeDelta": {
+            "X": 124.4F,
+            "Y": 49.3F
+          },
+          "_anchoredPosition": {
+            "X": -46.20001F,
+            "Y": 35F
+          }
+        },
+        {
+          "$type": "XEngine.Runtime.UI.Image, XEngine.XGUI.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "_identifier": {
+            "$t": "g",
+            "$v": "8c7feb3a-62a4-48b4-b2d3-2ad3efd65c0a"
+          },
+          "_enabled": true,
+          "_enabledInHierarchy": true,
+          "HideFlags": 0L,
+          "AssetPath": "",
+          "AssetID": {
+            "$t": "g",
+            "$v": "00000000-0000-0000-0000-000000000000"
+          },
+          "Name": "",
+          "color": {
+            "R": 1F,
+            "G": 1F,
+            "B": 1F,
+            "A": 0F
+          },
+          "_type": 3,
+          "_preserveAspect": false,
+          "_fillAmount": 1F
+        },
+        {
+          "$type": "XEngine.Runtime.UI.ScrollRect, XEngine.XGUI.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "_identifier": {
+            "$t": "g",
+            "$v": "51676ce5-3f22-40b0-88e4-17dfce615b3c"
+          },
+          "_enabled": true,
+          "_enabledInHierarchy": true,
+          "HideFlags": 0L,
+          "AssetPath": "",
+          "AssetID": {
+            "$t": "g",
+            "$v": "00000000-0000-0000-0000-000000000000"
+          },
+          "Name": ""
+        }
+      ],
+      "Children": [
+        {
+          "$id": 1,
+          "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "Name": "Viewport",
+          "AssetPath": "",
+          "Identifier": "b4c47d91-a149-4549-ac97-15c851297a1b",
+          "Static": 0B,
+          "Enabled": 1B,
+          "EnabledInHierarchy": 1B,
+          "TagIndex": 0,
+          "LayerIndex": 5,
+          "HideFlags": 0,
+          "Transform": {
+            "$id": 2,
+            "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "_localPosition": {
+              "X": 0F,
+              "Y": 0F,
+              "Z": 0F
+            },
+            "_localScale": {
+              "X": 1F,
+              "Y": 1F,
+              "Z": 1F
+            },
+            "_localRotation": {
+              "X": 0F,
+              "Y": 0F,
+              "Z": 0F,
+              "W": 1F
+            }
+          },
+          "Components": [
+            {
+              "$type": "XEngine.Vector.RectTransform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "_identifier": {
+                "$t": "g",
+                "$v": "42c9d39f-7770-4a99-a47a-6ae995afb6a7"
+              },
+              "_enabled": true,
+              "_enabledInHierarchy": true,
+              "HideFlags": 0L,
+              "AssetPath": "",
+              "AssetID": {
+                "$t": "g",
+                "$v": "00000000-0000-0000-0000-000000000000"
+              },
+              "Name": "",
+              "_anchorMin": {
+                "X": 0F,
+                "Y": 0F
+              },
+              "_anchorMax": {
+                "X": 0F,
+                "Y": 0F
+              },
+              "_pivot": {
+                "X": 0F,
+                "Y": 1F
+              },
+              "_sizeDelta": {
+                "X": 0F,
+                "Y": 0F
+              },
+              "_anchoredPosition": {
+                "X": 0F,
+                "Y": 0F
+              }
+            },
+            {
+              "$type": "XEngine.Runtime.UI.Mask, XEngine.XGUI.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "_identifier": {
+                "$t": "g",
+                "$v": "d3c77c9f-7e74-4166-a30c-07e9f3dbf222"
+              },
+              "_enabled": true,
+              "_enabledInHierarchy": true,
+              "HideFlags": 0L,
+              "AssetPath": "",
+              "AssetID": {
+                "$t": "g",
+                "$v": "00000000-0000-0000-0000-000000000000"
+              },
+              "Name": ""
+            },
+            {
+              "$type": "XEngine.Runtime.UI.Image, XEngine.XGUI.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "_identifier": {
+                "$t": "g",
+                "$v": "ad91708f-b894-4049-9640-5b52d75b625f"
+              },
+              "_enabled": true,
+              "_enabledInHierarchy": true,
+              "HideFlags": 0L,
+              "AssetPath": "",
+              "AssetID": {
+                "$t": "g",
+                "$v": "00000000-0000-0000-0000-000000000000"
+              },
+              "Name": "",
+              "color": {
+                "R": 1F,
+                "G": 1F,
+                "B": 1F,
+                "A": 1F
+              },
+              "_type": 1,
+              "_preserveAspect": false,
+              "_fillAmount": 1F
+            }
+          ],
+          "Children": [
+            {
+              "$id": 3,
+              "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "Name": "Content",
+              "AssetPath": "",
+              "Identifier": "8754706b-ee3d-42d6-bbc1-b28ff81b4ca6",
+              "Static": 0B,
+              "Enabled": 1B,
+              "EnabledInHierarchy": 1B,
+              "TagIndex": 0,
+              "LayerIndex": 5,
+              "HideFlags": 0,
+              "Transform": {
+                "$id": 4,
+                "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "_localPosition": {
+                  "X": 0F,
+                  "Y": 0F,
+                  "Z": 0F
+                },
+                "_localScale": {
+                  "X": 1F,
+                  "Y": 1F,
+                  "Z": 1F
+                },
+                "_localRotation": {
+                  "X": 0F,
+                  "Y": 0F,
+                  "Z": 0F,
+                  "W": 1F
+                }
+              },
+              "Components": [
+                {
+                  "$type": "XEngine.Vector.RectTransform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                  "_identifier": {
+                    "$t": "g",
+                    "$v": "8b7e4b3f-b6f3-44af-a67c-e84db333a2f1"
+                  },
+                  "_enabled": true,
+                  "_enabledInHierarchy": true,
+                  "HideFlags": 0L,
+                  "AssetPath": "",
+                  "AssetID": {
+                    "$t": "g",
+                    "$v": "00000000-0000-0000-0000-000000000000"
+                  },
+                  "Name": "",
+                  "_anchorMin": {
+                    "X": 0F,
+                    "Y": 1F
+                  },
+                  "_anchorMax": {
+                    "X": 1F,
+                    "Y": 1F
+                  },
+                  "_pivot": {
+                    "X": 0.5F,
+                    "Y": 1F
+                  },
+                  "_sizeDelta": {
+                    "X": 15.72F,
+                    "Y": 28F
+                  },
+                  "_anchoredPosition": {
+                    "X": 7.8599854F,
+                    "Y": 5.722046E-06F
+                  }
+                }
+              ],
+              "Children": [
+                {
+                  "$id": 17,
+                  "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                  "Name": "Item",
+                  "AssetPath": "",
+                  "Identifier": "5e5f31aa-1422-4a8f-9874-cf5bb71dff67",
+                  "Static": 0B,
+                  "Enabled": 1B,
+                  "EnabledInHierarchy": 1B,
+                  "TagIndex": 0,
+                  "LayerIndex": 5,
+                  "HideFlags": 0,
+                  "Transform": {
+                    "$id": 18,
+                    "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                    "_localPosition": {
+                      "X": 0F,
+                      "Y": 0F,
+                      "Z": 0F
+                    },
+                    "_localScale": {
+                      "X": 1F,
+                      "Y": 1F,
+                      "Z": 1F
+                    },
+                    "_localRotation": {
+                      "X": 0F,
+                      "Y": 0F,
+                      "Z": 0F,
+                      "W": 1F
+                    }
+                  },
+                  "Components": [
+                    {
+                      "$type": "XEngine.Vector.RectTransform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                      "_identifier": {
+                        "$t": "g",
+                        "$v": "1705b1c8-6671-4a7a-9e1b-8241cf78f425"
+                      },
+                      "_enabled": true,
+                      "_enabledInHierarchy": true,
+                      "HideFlags": 0L,
+                      "AssetPath": "",
+                      "AssetID": {
+                        "$t": "g",
+                        "$v": "00000000-0000-0000-0000-000000000000"
+                      },
+                      "Name": "",
+                      "_anchorMin": {
+                        "X": 0F,
+                        "Y": 0.5F
+                      },
+                      "_anchorMax": {
+                        "X": 1F,
+                        "Y": 0.5F
+                      },
+                      "_pivot": {
+                        "X": 0.5F,
+                        "Y": 0.5F
+                      },
+                      "_sizeDelta": {
+                        "X": 0F,
+                        "Y": 16F
+                      },
+                      "_anchoredPosition": {
+                        "X": 0F,
+                        "Y": 0F
+                      }
+                    },
+                    {
+                      "$type": "XEngine.Runtime.UI.Toggle, XEngine.XGUI.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                      "_identifier": {
+                        "$t": "g",
+                        "$v": "210c5986-17bb-47c2-928e-ebe427178426"
+                      },
+                      "_enabled": true,
+                      "_enabledInHierarchy": true,
+                      "HideFlags": 0L,
+                      "AssetPath": "",
+                      "AssetID": {
+                        "$t": "g",
+                        "$v": "00000000-0000-0000-0000-000000000000"
+                      },
+                      "Name": ""
+                    }
+                  ],
+                  "Children": [
+                    {
+                      "$id": 19,
+                      "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                      "Name": "Item Background",
+                      "AssetPath": "",
+                      "Identifier": "36d229c9-6726-4cbb-8b70-eec7b2e18722",
+                      "Static": 0B,
+                      "Enabled": 1B,
+                      "EnabledInHierarchy": 1B,
+                      "TagIndex": 0,
+                      "LayerIndex": 5,
+                      "HideFlags": 0,
+                      "Transform": {
+                        "$id": 20,
+                        "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                        "_localPosition": {
+                          "X": 0F,
+                          "Y": 0F,
+                          "Z": 0F
+                        },
+                        "_localScale": {
+                          "X": 1F,
+                          "Y": 1F,
+                          "Z": 1F
+                        },
+                        "_localRotation": {
+                          "X": 0F,
+                          "Y": 0F,
+                          "Z": 0F,
+                          "W": 1F
+                        }
+                      },
+                      "Components": [
+                        {
+                          "$type": "XEngine.Vector.RectTransform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                          "_identifier": {
+                            "$t": "g",
+                            "$v": "1c39dd8b-d1c7-4c98-afc4-c6997bf099d2"
+                          },
+                          "_enabled": true,
+                          "_enabledInHierarchy": true,
+                          "HideFlags": 0L,
+                          "AssetPath": "",
+                          "AssetID": {
+                            "$t": "g",
+                            "$v": "00000000-0000-0000-0000-000000000000"
+                          },
+                          "Name": "",
+                          "_anchorMin": {
+                            "X": 0F,
+                            "Y": 0F
+                          },
+                          "_anchorMax": {
+                            "X": 0F,
+                            "Y": 0F
+                          },
+                          "_pivot": {
+                            "X": 0.5F,
+                            "Y": 0.5F
+                          },
+                          "_sizeDelta": {
+                            "X": 96.82F,
+                            "Y": 16F
+                          },
+                          "_anchoredPosition": {
+                            "X": 62.469994F,
+                            "Y": 8F
+                          }
+                        },
+                        {
+                          "$type": "XEngine.Runtime.UI.Image, XEngine.XGUI.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                          "_identifier": {
+                            "$t": "g",
+                            "$v": "5e0e9810-873e-4c34-9e74-3f768e280701"
+                          },
+                          "_enabled": true,
+                          "_enabledInHierarchy": true,
+                          "HideFlags": 0L,
+                          "AssetPath": "",
+                          "AssetID": {
+                            "$t": "g",
+                            "$v": "00000000-0000-0000-0000-000000000000"
+                          },
+                          "Name": "",
+                          "_sprite": {
+                            "AssetID": "d5f5c4ccaf3b45698e22068f44722dbf"
+                          },
+                          "color": {
+                            "R": 1F,
+                            "G": 1F,
+                            "B": 1F,
+                            "A": 1F
+                          },
+                          "_type": 0,
+                          "_preserveAspect": false,
+                          "_fillAmount": 1F
+                        }
+                      ],
+                      "Children": [
+
+                      ]
+                    },
+                    {
+                      "$id": 5,
+                      "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                      "Name": "Item Label",
+                      "AssetPath": "",
+                      "Identifier": "e3624c44-79f2-4045-9072-99e560b35697",
+                      "Static": 0B,
+                      "Enabled": 1B,
+                      "EnabledInHierarchy": 1B,
+                      "TagIndex": 0,
+                      "LayerIndex": 5,
+                      "HideFlags": 0,
+                      "Transform": {
+                        "$id": 6,
+                        "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                        "_localPosition": {
+                          "X": 0F,
+                          "Y": 0F,
+                          "Z": 0F
+                        },
+                        "_localScale": {
+                          "X": 1F,
+                          "Y": 1F,
+                          "Z": 1F
+                        },
+                        "_localRotation": {
+                          "X": 0F,
+                          "Y": 0F,
+                          "Z": 0F,
+                          "W": 1F
+                        }
+                      },
+                      "Components": [
+                        {
+                          "$type": "XEngine.Vector.RectTransform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                          "_identifier": {
+                            "$t": "g",
+                            "$v": "8ca6ca06-96a0-45d0-8f28-bc875d27da4c"
+                          },
+                          "_enabled": true,
+                          "_enabledInHierarchy": true,
+                          "HideFlags": 0L,
+                          "AssetPath": "",
+                          "AssetID": {
+                            "$t": "g",
+                            "$v": "00000000-0000-0000-0000-000000000000"
+                          },
+                          "Name": "",
+                          "_anchorMin": {
+                            "X": 0F,
+                            "Y": 0F
+                          },
+                          "_anchorMax": {
+                            "X": 1F,
+                            "Y": 1F
+                          },
+                          "_pivot": {
+                            "X": 0.5F,
+                            "Y": 0.5F
+                          },
+                          "_sizeDelta": {
+                            "X": -49.26F,
+                            "Y": -1F
+                          },
+                          "_anchoredPosition": {
+                            "X": -4.630005F,
+                            "Y": 0.5F
+                          }
+                        },
+                        {
+                          "$type": "XEngine.Runtime.UI.Text, XEngine.XGUI.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                          "_identifier": {
+                            "$t": "g",
+                            "$v": "7443c0cb-d24f-48e6-a00d-4cf60439cd4f"
+                          },
+                          "_enabled": true,
+                          "_enabledInHierarchy": true,
+                          "HideFlags": 0L,
+                          "AssetPath": "",
+                          "AssetID": {
+                            "$t": "g",
+                            "$v": "00000000-0000-0000-0000-000000000000"
+                          },
+                          "Name": "",
+                          "_text": "Option A",
+                          "_fontSize": 10F,
+                          "color": {
+                            "R": 1F,
+                            "G": 1F,
+                            "B": 1F,
+                            "A": 1F
+                          }
+                        }
+                      ],
+                      "Children": [
+
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "$id": 11,
+          "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "Name": "Scrollbar",
+          "AssetPath": "",
+          "Identifier": "06389c2c-bdf3-4f6b-8319-1654802eadf3",
+          "Static": 0B,
+          "Enabled": 1B,
+          "EnabledInHierarchy": 1B,
+          "TagIndex": 0,
+          "LayerIndex": 5,
+          "HideFlags": 0,
+          "Transform": {
+            "$id": 12,
+            "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "_localPosition": {
+              "X": 0F,
+              "Y": 0F,
+              "Z": 0F
+            },
+            "_localScale": {
+              "X": 1F,
+              "Y": 1F,
+              "Z": 1F
+            },
+            "_localRotation": {
+              "X": 0F,
+              "Y": 0F,
+              "Z": 0F,
+              "W": 1F
+            }
+          },
+          "Components": [
+            {
+              "$type": "XEngine.Vector.RectTransform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "_identifier": {
+                "$t": "g",
+                "$v": "89edc0f8-2982-48b4-ab76-34a022522ebd"
+              },
+              "_enabled": true,
+              "_enabledInHierarchy": true,
+              "HideFlags": 0L,
+              "AssetPath": "",
+              "AssetID": {
+                "$t": "g",
+                "$v": "00000000-0000-0000-0000-000000000000"
+              },
+              "Name": "",
+              "_anchorMin": {
+                "X": 1F,
+                "Y": 0F
+              },
+              "_anchorMax": {
+                "X": 1F,
+                "Y": 1F
+              },
+              "_pivot": {
+                "X": 1F,
+                "Y": 1F
+              },
+              "_sizeDelta": {
+                "X": 20F,
+                "Y": 0F
+              },
+              "_anchoredPosition": {
+                "X": 0F,
+                "Y": 0F
+              }
+            },
+            {
+              "$type": "XEngine.Runtime.UI.Image, XEngine.XGUI.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "_identifier": {
+                "$t": "g",
+                "$v": "d0df261c-cacc-40d9-be6b-17d652275056"
+              },
+              "_enabled": false,
+              "_enabledInHierarchy": false,
+              "HideFlags": 0L,
+              "AssetPath": "",
+              "AssetID": {
+                "$t": "g",
+                "$v": "00000000-0000-0000-0000-000000000000"
+              },
+              "Name": "",
+              "color": {
+                "R": 1F,
+                "G": 1F,
+                "B": 1F,
+                "A": 1F
+              },
+              "_type": 1,
+              "_preserveAspect": false,
+              "_fillAmount": 1F
+            },
+            {
+              "$type": "XEngine.Runtime.UI.Scrollbar, XEngine.XGUI.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "_identifier": {
+                "$t": "g",
+                "$v": "d02fa235-5155-42c3-8c6c-25c567e56f84"
+              },
+              "_enabled": false,
+              "_enabledInHierarchy": false,
+              "HideFlags": 0L,
+              "AssetPath": "",
+              "AssetID": {
+                "$t": "g",
+                "$v": "00000000-0000-0000-0000-000000000000"
+              },
+              "Name": ""
+            }
+          ],
+          "Children": [
+            {
+              "$id": 9,
+              "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+              "Name": "Sliding Area",
+              "AssetPath": "",
+              "Identifier": "75256ba3-3626-4fdc-a3ea-7fd6ab809589",
+              "Static": 0B,
+              "Enabled": 1B,
+              "EnabledInHierarchy": 1B,
+              "TagIndex": 0,
+              "LayerIndex": 5,
+              "HideFlags": 0,
+              "Transform": {
+                "$id": 10,
+                "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                "_localPosition": {
+                  "X": 0F,
+                  "Y": 0F,
+                  "Z": 0F
+                },
+                "_localScale": {
+                  "X": 1F,
+                  "Y": 1F,
+                  "Z": 1F
+                },
+                "_localRotation": {
+                  "X": 0F,
+                  "Y": 0F,
+                  "Z": 0F,
+                  "W": 1F
+                }
+              },
+              "Components": [
+                {
+                  "$type": "XEngine.Vector.RectTransform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                  "_identifier": {
+                    "$t": "g",
+                    "$v": "ac00bb5a-6a56-4951-b9e0-64a8a8d476ab"
+                  },
+                  "_enabled": true,
+                  "_enabledInHierarchy": true,
+                  "HideFlags": 0L,
+                  "AssetPath": "",
+                  "AssetID": {
+                    "$t": "g",
+                    "$v": "00000000-0000-0000-0000-000000000000"
+                  },
+                  "Name": "",
+                  "_anchorMin": {
+                    "X": 0F,
+                    "Y": 0F
+                  },
+                  "_anchorMax": {
+                    "X": 1F,
+                    "Y": 1F
+                  },
+                  "_pivot": {
+                    "X": 0.5F,
+                    "Y": 0.5F
+                  },
+                  "_sizeDelta": {
+                    "X": -20F,
+                    "Y": -20F
+                  },
+                  "_anchoredPosition": {
+                    "X": 0F,
+                    "Y": 0F
+                  }
+                }
+              ],
+              "Children": [
+                {
+                  "$id": 7,
+                  "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                  "Name": "Handle",
+                  "AssetPath": "",
+                  "Identifier": "aa0bd8ba-2fed-4749-95c3-a5f91ff19c4c",
+                  "Static": 0B,
+                  "Enabled": 1B,
+                  "EnabledInHierarchy": 1B,
+                  "TagIndex": 0,
+                  "LayerIndex": 5,
+                  "HideFlags": 0,
+                  "Transform": {
+                    "$id": 8,
+                    "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                    "_localPosition": {
+                      "X": 0F,
+                      "Y": 0F,
+                      "Z": 0F
+                    },
+                    "_localScale": {
+                      "X": 1F,
+                      "Y": 1F,
+                      "Z": 1F
+                    },
+                    "_localRotation": {
+                      "X": 0F,
+                      "Y": 0F,
+                      "Z": 0F,
+                      "W": 1F
+                    }
+                  },
+                  "Components": [
+                    {
+                      "$type": "XEngine.Vector.RectTransform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+                      "_identifier": {
+                        "$t": "g",
+                        "$v": "40d7c8c1-2aad-45c9-b89c-5ee8c1caf6eb"
+                      },
+                      "_enabled": true,
+                      "_enabledInHierarchy": true,
+                      "HideFlags": 0L,
+                      "AssetPath": "",
+                      "AssetID": {
+                        "$t": "g",
+                        "$v": "00000000-0000-0000-0000-000000000000"
+                      },
+                      "Name": "",
+                      "_anchorMin": {
+                        "X": 0F,
+                        "Y": 0F
+                      },
+                      "_anchorMax": {
+                        "X": 0F,
+                        "Y": 0F
+                      },
+                      "_pivot": {
+                        "X": 0.5F,
+                        "Y": 0.5F
+                      },
+                      "_sizeDelta": {
+                        "X": 20F,
+                        "Y": 20F
+                      },
+                      "_anchoredPosition": {
+                        "X": 0F,
+                        "Y": 65F
+                      }
+                    },
+                    {
+                      "$type": "XEngine.Runtime.UI.Image, XEngine.XGUI.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+                      "_identifier": {
+                        "$t": "g",
+                        "$v": "d3c20b7e-290b-4c69-8600-d0af7c09879a"
+                      },
+                      "_enabled": true,
+                      "_enabledInHierarchy": true,
+                      "HideFlags": 0L,
+                      "AssetPath": "",
+                      "AssetID": {
+                        "$t": "g",
+                        "$v": "00000000-0000-0000-0000-000000000000"
+                      },
+                      "Name": "",
+                      "color": {
+                        "R": 0.9333334F,
+                        "G": 0.8705883F,
+                        "B": 0.5647059F,
+                        "A": 0F
+                      },
+                      "_type": 1,
+                      "_preserveAspect": false,
+                      "_fillAmount": 1F
+                    }
+                  ],
+                  "Children": [
+
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

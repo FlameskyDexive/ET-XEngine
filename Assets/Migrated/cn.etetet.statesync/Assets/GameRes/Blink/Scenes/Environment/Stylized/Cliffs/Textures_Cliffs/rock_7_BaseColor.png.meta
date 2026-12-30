@@ -1,0 +1,16 @@
+{
+  "guid": "eab2e4abfdff4ef6947d7efd02e36b1c",
+  "importer": "TextureImporter",
+  "importerVersion": 3,
+  "settings": {
+    "textureType": 0,
+    "textureShape": 0,
+    "sRGB": true,
+    "generateMipmaps": true,
+    "minFilter": 3,
+    "magFilter": 1,
+    "wrapMode": 0,
+    "alphaSource": 1,
+    "maxSize": 2048
+  }
+}

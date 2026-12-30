@@ -18,14 +18,66 @@ namespace ET.Client
         [EntitySystem]
         private static void Awake(this AnimatorComponent self)
         {
-            Animator animator = self.GetParent<Unit>()?.GetComponent<GameObjectComponent>()?.GameObject?.GetComponent<Animator>();
-            if (animator == null) return;
+            var goComp = self.GetParent<Unit>()?.GetComponent<GameObjectComponent>();
+            var go = goComp?.GameObject;
+            Animator animator = go != null && go.IsValid() ? go.GetComponent<Animator>() : null;
+            if (animator == null || !animator.IsValid()) return;
             self.Animator = animator;
 
-            var clip = animator.CurrentClip ?? animator.Clip.Res;
-            if (clip != null && !string.IsNullOrEmpty(clip.Name))
+            var clip = animator.CurrentClip;
+            if (clip == null || !clip.IsValid()) clip = animator.Clip.Res;
+            if (clip != null && clip.IsValid() && !string.IsNullOrEmpty(clip.Name))
             {
                 self.animationClips[clip.Name] = clip;
+            }
+
+            var controller = animator.Controller.Res;
+            if (controller != null)
+            {
+                if (controller.Parameters != null)
+                {
+                    foreach (var p in controller.Parameters)
+                    {
+                        if (!string.IsNullOrEmpty(p.Name))
+                        {
+                            self.Parameter.Add(p.Name);
+                        }
+                    }
+                }
+
+                void CollectStates(System.Collections.Generic.List<XEngine.Animation.AnimatorController.State> states)
+                {
+                    if (states == null) return;
+                    foreach (var st in states)
+                    {
+                        if (st == null) continue;
+                        var m = st.Motion.Res;
+                        if (m != null && !string.IsNullOrEmpty(m.Name))
+                        {
+                            self.animationClips[m.Name] = m;
+                        }
+                        if (st.Motions != null)
+                        {
+                            foreach (var mr in st.Motions)
+                            {
+                                var mc = mr.Res;
+                                if (mc != null && !string.IsNullOrEmpty(mc.Name))
+                                {
+                                    self.animationClips[mc.Name] = mc;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                CollectStates(controller.States);
+                if (controller.Layers != null)
+                {
+                    foreach (var layer in controller.Layers)
+                    {
+                        CollectStates(layer?.States);
+                    }
+                }
             }
         }
 

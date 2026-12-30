@@ -1,0 +1,379 @@
+{
+  "$type": "XEngine.Runtime.AnimationClip, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "Name": "Frost Bolt Flying",
+  "Duration": 1F,
+  "TicksPerSecond": 28F,
+  "FrameRate": 28F,
+  "DurationInTicks": 28F,
+  "Wrap": 1,
+  "LoopTime": true,
+  "Bones": [
+    {
+      "BoneName": "frostbolt 1/frostbolt_bone_0",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1F,
+            "Value": 0F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1F,
+            "Value": 0F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1F,
+            "Value": 0F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 1F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1F,
+            "Value": 1F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "frostbolt 1/frostbolt_bone_0/frostbolt_bone_3",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -1.6292071E-07F,
+            "TangentIn": -0F,
+            "TangentOut": 5.119887E-07F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.25F,
+            "Value": -1.4210855E-14F,
+            "TangentIn": 7.2378725E-07F,
+            "TangentOut": 7.238157E-07F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.5F,
+            "Value": 1.6292068E-07F,
+            "TangentIn": 5.119887E-07F,
+            "TangentOut": 5.116476E-07F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.75F,
+            "Value": 2.3040465E-07F,
+            "TangentIn": 2.842171E-10F,
+            "TangentOut": -3.410605E-10F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1F,
+            "Value": 1.6292066E-07F,
+            "TangentIn": -5.1170446E-07F,
+            "TangentOut": -0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -1.6292066E-07F,
+            "TangentIn": -0F,
+            "TangentOut": 3.141403F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.25F,
+            "Value": 0.7071067F,
+            "TangentIn": 2.2220612F,
+            "TangentOut": 2.2206306F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.5F,
+            "Value": 1F,
+            "TangentIn": 0.0011920929F,
+            "TangentOut": -0.0011920929F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.75F,
+            "Value": 0.70710665F,
+            "TangentIn": -2.2201538F,
+            "TangentOut": -2.2222996F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1F,
+            "Value": -1.6292071E-07F,
+            "TangentIn": -3.1418798F,
+            "TangentOut": -0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 1.6292071E-07F,
+            "TangentIn": -0F,
+            "TangentOut": -5.119887E-07F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.25F,
+            "Value": 1.4210855E-14F,
+            "TangentIn": -7.2378725E-07F,
+            "TangentOut": -7.238157E-07F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.5F,
+            "Value": -1.6292068E-07F,
+            "TangentIn": -5.119887E-07F,
+            "TangentOut": -5.116476E-07F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.75F,
+            "Value": -2.3040465E-07F,
+            "TangentIn": -2.842171E-10F,
+            "TangentOut": 3.410605E-10F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1F,
+            "Value": -1.6292066E-07F,
+            "TangentIn": 5.1170446E-07F,
+            "TangentOut": -0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -1F,
+            "TangentIn": -0F,
+            "TangentOut": 0.0011920929F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.25F,
+            "Value": -0.7071068F,
+            "TangentIn": 2.2203922F,
+            "TangentOut": 2.2222996F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.5F,
+            "Value": -2.654315E-14F,
+            "TangentIn": 3.141465F,
+            "TangentOut": 3.1413655F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.75F,
+            "Value": 0.70710695F,
+            "TangentIn": 2.2218227F,
+            "TangentOut": 2.2203922F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1F,
+            "Value": 1F,
+            "TangentIn": 0.0011920929F,
+            "TangentOut": -0F,
+            "Continuity": 0
+          }
+        ]
+      }
+    }
+  ],
+  "BlendShapes": [
+
+  ],
+  "GenericCurves": [
+    {
+      "Path": "frostbolt",
+      "TypeName": "XEngine.Runtime.SkinnedMeshRenderer",
+      "Property": "material._TintColor.r",
+      "Curve": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.49264705F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1F,
+            "Value": 0.49264705F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "Path": "frostbolt",
+      "TypeName": "XEngine.Runtime.SkinnedMeshRenderer",
+      "Property": "material._TintColor.g",
+      "Curve": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.47815743F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1F,
+            "Value": 0.47815743F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "Path": "frostbolt",
+      "TypeName": "XEngine.Runtime.SkinnedMeshRenderer",
+      "Property": "material._TintColor.b",
+      "Curve": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.47815743F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1F,
+            "Value": 0.47815743F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "Path": "frostbolt",
+      "TypeName": "XEngine.Runtime.SkinnedMeshRenderer",
+      "Property": "material._TintColor.a",
+      "Curve": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 1F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1F,
+            "Value": 1F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      }
+    }
+  ]
+}

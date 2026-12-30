@@ -81,17 +81,9 @@ namespace YIUIFramework
         {
             using var _ = await ET.EventSystem.Instance?.YIUIInvokeEntityAsyncSafety<YIUIInvokeEntity_CoroutineLock, ETTask<Entity>>(YIUISingletonHelper.YIUIMgr, new YIUIInvokeEntity_CoroutineLock { Lock = this.GetHashCode() });
 
-            if (m_LastSpriteName == resName)
+            if (m_LastSpriteName == resName && m_Image != null && m_Image.OverrideSprite != null)
             {
-                if (m_Image != null && m_Image.Sprite.Res != null)
-                {
-                    SetEnabled(true);
-                }
-                else
-                {
-                    SetEnabled(false);
-                }
-
+                SetEnabled(true);
                 return;
             }
 
@@ -100,7 +92,11 @@ namespace YIUIFramework
             if (sprite == null)
             {
                 m_LastSpriteName = "";
-                SetEnabled(false);
+                // Preserve prefab default sprite if one is already assigned (e.g. Mage portrait)
+                if (m_Image == null || m_Image.Sprite.IsExplicitNull)
+                {
+                    SetEnabled(false);
+                }
                 return;
             }
 
@@ -120,7 +116,9 @@ namespace YIUIFramework
             }
 
             m_LastSprite = sprite;
-            m_Image.Sprite = sprite;
+            m_Image.OverrideSprite = sprite;
+            m_Image.Enabled = true;
+            m_Image.MarkDirty(UIDirtyFlags.Vertices | UIDirtyFlags.Material);
             if (m_SetNativeSize)
             {
                 m_Image.SetNativeSize();
@@ -147,9 +145,14 @@ namespace YIUIFramework
         {
             if (m_LastSprite != null)
             {
+                if (m_Image != null && ReferenceEquals(m_Image.OverrideSprite, m_LastSprite))
+                {
+                    m_Image.OverrideSprite = null;
+                }
                 ET.EventSystem.Instance?.YIUIInvokeEntitySyncSafety(YIUISingletonHelper.YIUIMgr, new YIUIInvokeEntity_ReleaseSprite { obj = m_LastSprite });
                 m_LastSprite = null;
             }
+            m_LastSpriteName = null;
         }
     }
 }

@@ -1,0 +1,83 @@
+{
+  "$id": 1,
+  "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "Name": "SectorIndicator",
+  "AssetPath": "",
+  "Identifier": "a45115a9-52ce-4b05-b540-c3c649da3ecc",
+  "Static": 0B,
+  "Enabled": 1B,
+  "EnabledInHierarchy": 1B,
+  "TagIndex": 0,
+  "LayerIndex": 9,
+  "HideFlags": 0,
+  "Transform": {
+    "$id": 2,
+    "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "_localPosition": {
+      "X": 0F,
+      "Y": 0F,
+      "Z": 0F
+    },
+    "_localScale": {
+      "X": 0.1F,
+      "Y": 0.1F,
+      "Z": 0.1F
+    },
+    "_localRotation": {
+      "X": 0F,
+      "Y": 0F,
+      "Z": 0F,
+      "W": 1F
+    }
+  },
+  "Components": [
+    {
+      "$type": "XEngine.Runtime.MeshCollider, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "_identifier": {
+        "$t": "g",
+        "$v": "eb06b26f-3743-4ba8-87d5-2048694e46b7"
+      },
+      "_enabled": true,
+      "_enabledInHierarchy": true,
+      "HideFlags": 0L,
+      "AssetPath": "",
+      "AssetID": {
+        "$t": "g",
+        "$v": "00000000-0000-0000-0000-000000000000"
+      },
+      "Name": "",
+      "mesh": {
+        "AssetID": "38151a92-9ae6-525d-b9cd-13fbcd700c8a"
+      },
+      "convex": false,
+      "isTrigger": false
+    },
+    {
+      "$type": "XEngine.Runtime.MeshRenderer, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "_identifier": {
+        "$t": "g",
+        "$v": "717fd669-04ed-4f08-9641-766c67112334"
+      },
+      "_enabled": true,
+      "_enabledInHierarchy": true,
+      "HideFlags": 0L,
+      "AssetPath": "",
+      "AssetID": {
+        "$t": "g",
+        "$v": "00000000-0000-0000-0000-000000000000"
+      },
+      "Name": "",
+      "Mesh": {
+        "AssetID": "38151a92-9ae6-525d-b9cd-13fbcd700c8a"
+      },
+      "Materials": [
+        {
+          "AssetID": "0958a29d-9047-4a20-bedc-eb67cdbe3486"
+        }
+      ]
+    }
+  ],
+  "Children": [
+
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "$id": 1,
+  "$type": "XEngine.Runtime.GameObject, XEngine.Runtime",
+  "Name": "HUDPanel",
+  "AssetPath": "",
+  "Identifier": "a83b0dc8-8335-4561-b443-e7f679e61292",
+  "Static": 0B,
+  "Enabled": 1B,
+  "EnabledInHierarchy": 1B,
+  "TagIndex": 0,
+  "LayerIndex": 5,
+  "HideFlags": 0,
+  "Transform": {
+    "$id": 2,
+    "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+    "_localPosition": {
+      "X": 0F,
+      "Y": 0F,
+      "Z": 0F
+    },
+    "_localScale": {
+      "X": 1F,
+      "Y": 1F,
+      "Z": 1F
+    },
+    "_localRotation": {
+      "X": 0F,
+      "Y": 0F,
+      "Z": 0F,
+      "W": 1F
+    }
+  },
+  "Components": [
+    {
+      "$id": 3,
+      "$type": "XEngine.Vector.RectTransform, XEngine.Runtime",
+      "_anchorMin": {
+        "X": 0F,
+        "Y": 0F
+      },
+      "_anchorMax": {
+        "X": 1F,
+        "Y": 1F
+      },
+      "_pivot": {
+        "X": 0.5F,
+        "Y": 0.5F
+      },
+      "_sizeDelta": {
+        "X": 0F,
+        "Y": 0F
+      },
+      "_anchoredPosition": {
+        "X": 0F,
+        "Y": 0F
+      },
+      "_identifier": "68c343b3-1747-4df6-bb8b-58a6ac2cb626",
+      "_enabled": true,
+      "_enabledInHierarchy": true,
+      "HideFlags": 0L,
+      "AssetPath": "",
+      "AssetID": "00000000-0000-0000-0000-000000000000",
+      "Name": ""
+    },
+    {
+      "$id": 4,
+      "$type": "YIUIFramework.UIBindCDETable, ET.YIUIFramework",
+      "ComponentTable": {
+        "$id": 5,
+        "m_AllBindDic": {
+          "$id": 6,
+          "entries": [
+            {
+              "key": "u_ComHPContent",
+              "value": {
+                "$id": 7,
+                "$type": "XEngine.Vector.RectTransform, XEngine.Runtime",
+                "_anchorMin": {
+                  "X": 0F,
+                  "Y": 0F
+                },
+                "_anchorMax": {
+                  "X": 1F,
+                  "Y": 1F
+                },
+                "_pivot": {
+                  "X": 0.5F,
+                  "Y": 0.5F
+                },
+                "_sizeDelta": {
+                  "X": 0F,
+                  "Y": 0F
+                },
+                "_anchoredPosition": {
+                  "X": 0F,
+                  "Y": 0F
+                },
+                "_identifier": "c1687bf5-496c-4f7e-bf5f-51b6a59829ab",
+                "_enabled": true,
+                "_enabledInHierarchy": true,
+                "HideFlags": 0L,
+                "AssetPath": "",
+                "AssetID": "00000000-0000-0000-0000-000000000000",
+                "Name": ""
+              }
+            }
+          ]
+        },
+        "_identifier": "c35bc968-83bb-4f30-925b-a49d4fb47927",
+        "_enabled": true,
+        "_enabledInHierarchy": true,
+        "HideFlags": 0L,
+        "AssetPath": "",
+        "AssetID": "00000000-0000-0000-0000-000000000000",
+        "Name": "NewUIBindComponentTable"
+      },
+      "DataTable": {
+        "$id": 8,
+        "m_DataDic": {
+          "$id": 9,
+          "entries": [
+
+          ]
+        },
+        "_identifier": "952ed736-f564-4695-9f3a-a98e492fd0e5",
+        "_enabled": true,
+        "_enabledInHierarchy": true,
+        "HideFlags": 0L,
+        "AssetPath": "",
+        "AssetID": "00000000-0000-0000-0000-000000000000",
+        "Name": "NewUIBindDataTable"
+      },
+      "EventTable": {
+        "$id": 10,
+        "m_EventDic": {
+          "$id": 11,
+          "entries": [
+
+          ]
+        },
+        "_identifier": "72975e4d-3467-4dee-b7f8-084665512412",
+        "_enabled": true,
+        "_enabledInHierarchy": true,
+        "HideFlags": 0L,
+        "AssetPath": "",
+        "AssetID": "00000000-0000-0000-0000-000000000000",
+        "Name": "NewUIBindEventTable"
+      },
+      "PkgName": "Main",
+      "ResName": "HUDPanel",
+      "AllChildCdeTable": {
+        "$id": 12,
+        "$values": [
+
+        ]
+      },
+      "IsSplitData": false,
+      "PanelSplitData": {
+        "$id": 13,
+        "Panel": {
+          "$id": 1
+        },
+        "AllViewParent": NULL,
+        "AllCommonView": {
+          "$id": 14,
+          "$values": [
+
+          ]
+        },
+        "AllCreateView": {
+          "$id": 15,
+          "$values": [
+
+          ]
+        },
+        "AllPopupViewParent": NULL,
+        "AllPopupView": {
+          "$id": 16,
+          "$values": [
+
+          ]
+        }
+      },
+      "_identifier": "9357632a-97f8-42b3-8cd6-0db6e0008560",
+      "_enabled": true,
+      "_enabledInHierarchy": true,
+      "HideFlags": 0L,
+      "AssetPath": "",
+      "AssetID": "00000000-0000-0000-0000-000000000000",
+      "Name": "NewUIBindCDETable"
+    },
+    {
+      "$id": 5,
+      "$type": "YIUIFramework.UIBindComponentTable, ET.YIUIFramework"
+    },
+    {
+      "$id": 8,
+      "$type": "YIUIFramework.UIBindDataTable, ET.YIUIFramework"
+    },
+    {
+      "$id": 10,
+      "$type": "YIUIFramework.UIBindEventTable, ET.YIUIFramework"
+    }
+  ],
+  "Children": [
+    {
+      "$id": 17,
+      "Name": "HPContent",
+      "AssetPath": "",
+      "Identifier": "a0ca9f1d-1a77-4a0a-9b6c-49488d24afc8",
+      "Static": 0B,
+      "Enabled": 1B,
+      "EnabledInHierarchy": 1B,
+      "TagIndex": 0,
+      "LayerIndex": 5,
+      "HideFlags": 0,
+      "Transform": {
+        "$id": 18,
+        "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+        "_localPosition": {
+          "X": 0F,
+          "Y": 0F,
+          "Z": 0F
+        },
+        "_localScale": {
+          "X": 1F,
+          "Y": 1F,
+          "Z": 1F
+        },
+        "_localRotation": {
+          "X": 0F,
+          "Y": 0F,
+          "Z": 0F,
+          "W": 1F
+        }
+      },
+      "Components": [
+        {
+          "$id": 7,
+          "$type": "XEngine.Vector.RectTransform, XEngine.Runtime"
+        }
+      ],
+      "Children": [
+
+      ]
+    }
+  ]
+}

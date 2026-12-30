@@ -14,6 +14,29 @@ namespace ET.Client
         {
             if (self.Current == null) return;
 
+            var mainCam = FindMainCamera();
+            if (mainCam != null && mainCam.IsValid())
+            {
+                float sw = mainCam.PixelWidth > 0 ? mainCam.PixelWidth : 1280f;
+                float sh = mainCam.PixelHeight > 0 ? mainCam.PixelHeight : 720f;
+                var mousePos = Input.MousePosition;
+                var ray = mainCam.ScreenPointToRay(new Float2(mousePos.X, mousePos.Y), new Float2(sw, sh));
+                int mapLayer = LayerMask.NameToLayer("Map");
+                LayerMask mask = LayerMask.Everything;
+                if (mapLayer >= 0) { mask = LayerMask.Nothing; mask.SetLayer(mapLayer); }
+                if (Physics.Raycast(ray.Origin, ray.Direction, out RaycastHit hit, 1000f, mask))
+                {
+                    Float3 pos = hit.Point;
+                    Unit unit = self.GetParent<Unit>();
+                    float maxDist = self.MaxDistance / 1000f;
+                    if (maxDist > 0f && Float3.Distance(unit.Position, pos) > maxDist)
+                    {
+                        pos = unit.Position + Float3.Normalize(pos - unit.Position) * maxDist;
+                    }
+                    self.Current.Position = pos + new Float3(0f, 0.1f, 0f);
+                }
+            }
+
             if (Input.GetMouseButtonDown(0))
             {
                 Float3 pos = self.Current.Position;
@@ -25,6 +48,13 @@ namespace ET.Client
             }
         }
 
+        private static Camera FindMainCamera()
+        {
+            var go = SceneFindHelper.Find("/Global/Main Camera");
+            if (go == null || !go.IsValid()) go = SceneFindHelper.Find("Main Camera");
+            return go != null && go.IsValid() ? go.GetComponent<Camera>() : null;
+        }
+
         public static async ETTask<Float3> WaitPos(this SpellIndicatorComponent self, GameObject go, int radius, int maxDistance)
         {
             self.Task = ETTask<Float3>.Create();
@@ -33,6 +63,8 @@ namespace ET.Client
             if (!self.Cache.TryGetValue(key, out GameObject gameObject))
             {
                 gameObject = go;
+                var unitRoot = SceneFindHelper.Find("/Global/Unit");
+                if (unitRoot != null && unitRoot.IsValid()) gameObject.Transform.SetParent(unitRoot.Transform, false);
                 self.Cache.Add(key, gameObject);
             }
 

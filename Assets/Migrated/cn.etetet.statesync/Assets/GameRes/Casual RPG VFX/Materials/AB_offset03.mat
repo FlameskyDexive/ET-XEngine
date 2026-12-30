@@ -1,0 +1,82 @@
+{
+  "$type": "XEngine.Runtime.Resources.Material, XEngine.Runtime",
+  "Name": "AB_offset03",
+  "_shader": {
+    "AssetID": "ef989fb1-f1ef-5e55-9c2c-d342ef352b13"
+  },
+  "_properties": {
+    "_colors": {
+      "entries": [
+        {
+          "key": "_MainColor",
+          "value": {
+            "R": 0.95F,
+            "G": 0.55F,
+            "B": 0.8F,
+            "A": 1F
+          }
+        }
+      ]
+    },
+    "_floats": {
+      "entries": [
+        {
+          "key": "_Cull",
+          "value": 0F
+        },
+        {
+          "key": "_AlphaClip",
+          "value": 0F
+        },
+        {
+          "key": "_Cutoff",
+          "value": 0.5F
+        },
+        {
+          "key": "_SoftParticlesFactor",
+          "value": 0F
+        }
+      ]
+    },
+    "_textures": {
+      "entries": [
+        {
+          "key": "_MainTex",
+          "value": {
+            "AssetID": "8208a704-ff4d-4b42-86ab-97c3821e8b3f"
+          }
+        }
+      ]
+    },
+    "_vectors2": {
+      "entries": [
+
+      ]
+    },
+    "_vectors3": {
+      "entries": [
+
+      ]
+    },
+    "_vectors4": {
+      "entries": [
+
+      ]
+    },
+    "_ints": {
+      "entries": [
+
+      ]
+    },
+    "_matrices": {
+      "entries": [
+
+      ]
+    },
+    "_matrixArr": {
+      "entries": [
+
+      ]
+    }
+  }
+}

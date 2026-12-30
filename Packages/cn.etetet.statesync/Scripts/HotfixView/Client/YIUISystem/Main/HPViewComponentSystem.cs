@@ -78,9 +78,37 @@ namespace ET.Client
                 return;
             }
 
-            if (Float3.Distance(self.Player.Position, self.OwnerUnit.Position) <= 10)
+            if (Float3.Distance(self.Player.Position, self.OwnerUnit.Position) <= 20)
             {
-                var screenPos = new Float2(self.HPPoint.Position.X, self.HPPoint.Position.Y);
+                var camGo = SceneFindHelper.Find("/Global/Main Camera");
+                if (camGo == null || !camGo.IsValid()) camGo = SceneFindHelper.Find("Main Camera");
+                var cam = camGo != null && camGo.IsValid() ? camGo.GetComponent<Camera>() : null;
+                if (cam == null || !cam.IsValid())
+                {
+                    self.SetUICache();
+                    return;
+                }
+
+                Float4 worldPos4 = new Float4(self.HPPoint.Position.X, self.HPPoint.Position.Y, self.HPPoint.Position.Z, 1f);
+                Float4x4 vp = cam.NonJitteredProjectionMatrix * cam.ViewMatrix;
+                Float4 clip = Float4x4.TransformPoint(worldPos4, vp);
+                if (clip.W <= 0.001f)
+                {
+                    self.SetUICache();
+                    return;
+                }
+
+                Float3 ndc = new Float3(clip.X / clip.W, clip.Y / clip.W, clip.Z / clip.W);
+                if (ndc.Z < 0f || ndc.Z > 1f)
+                {
+                    self.SetUICache();
+                    return;
+                }
+
+                float sw = cam.PixelWidth > 0 ? cam.PixelWidth : 1280f;
+                float sh = cam.PixelHeight > 0 ? cam.PixelHeight : 720f;
+                // Screen space (origin bottom-left for ScreenPointToLocalPointInRectangle)
+                var screenPos = new Float2((ndc.X * 0.5f + 0.5f) * sw, (ndc.Y * 0.5f + 0.5f) * sh);
 
                 if (self.UIBase.OwnerRectTransform.Transform.Parent == self.YIUIMgr().UICache.Transform)
                 {

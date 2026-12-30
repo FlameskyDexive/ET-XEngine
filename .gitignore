@@ -46,3 +46,4 @@ Assets/Generate/Model/Proto*
 Assets/Generate/Model/Excel*
 .omx/
 .worktrees/
+.xengine/

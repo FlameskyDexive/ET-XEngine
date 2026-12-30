@@ -1,0 +1,15 @@
+{
+  "$type": "XEngine.Terrain.TerrainLayer, XEngine.Terrain.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "Name": "Grass_3",
+  "Albedo": {
+    "$type": "XEngine.Runtime.AssetRef`1[[XEngine.Runtime.Resources.Texture2D, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "AssetID": "8dd485dc-2fd9-4bef-890a-c2ef5d270bbf"
+  },
+  "NormalMap": {
+    "$type": "XEngine.Runtime.AssetRef`1[[XEngine.Runtime.Resources.Texture2D, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "AssetID": "ad1ae9fe-c768-44c0-8468-14361b535ff9"
+  },
+  "Tiling": 70F,
+  "Roughness": 0.9F,
+  "Metallic": 0F
+}

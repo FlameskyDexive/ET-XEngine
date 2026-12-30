@@ -52,7 +52,18 @@ namespace YIUIFramework
 
         public T FindEvent<T>(string eventName) where T : UIEventBase
         {
-            return (T)FindEvent(eventName);
+            var ev = FindEvent(eventName);
+            if (ev == null && !string.IsNullOrEmpty(eventName) && m_EventDic.ContainsKey(eventName))
+            {
+                // Fallback for closed-generic UIEventP1<T>/UITaskEventP1<T> entries whose $type wasn't resolved by Echo.
+                ev = Activator.CreateInstance(typeof(T)) as UIEventBase;
+                if (ev != null)
+                {
+                    ev.SetName(eventName);
+                    m_EventDic[eventName] = ev;
+                }
+            }
+            return (T)ev;
         }
 
         /// <summary>

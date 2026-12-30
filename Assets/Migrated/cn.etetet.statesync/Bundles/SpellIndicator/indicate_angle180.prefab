@@ -1,0 +1,165 @@
+{
+  "$id": 1,
+  "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "Name": "indicate_angle180",
+  "AssetPath": "",
+  "Identifier": "8e545b45-3a98-404c-8162-b0a06ab087b1",
+  "Static": 0B,
+  "Enabled": 1B,
+  "EnabledInHierarchy": 1B,
+  "TagIndex": 0,
+  "LayerIndex": 9,
+  "HideFlags": 0,
+  "Transform": {
+    "$id": 2,
+    "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "_localPosition": {
+      "X": 3.22F,
+      "Y": 0.16F,
+      "Z": 9.55F
+    },
+    "_localScale": {
+      "X": 0.72627085F,
+      "Y": 0.7262705F,
+      "Z": 0.7262705F
+    },
+    "_localRotation": {
+      "X": 0F,
+      "Y": 0F,
+      "Z": 0F,
+      "W": 1F
+    }
+  },
+  "Components": [
+    {
+      "$type": "XEngine.Runtime.MeshCollider, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "_identifier": {
+        "$t": "g",
+        "$v": "301283bc-de59-41d0-89b7-eeb8cc8c8739"
+      },
+      "_enabled": true,
+      "_enabledInHierarchy": true,
+      "HideFlags": 0L,
+      "AssetPath": "",
+      "AssetID": {
+        "$t": "g",
+        "$v": "00000000-0000-0000-0000-000000000000"
+      },
+      "Name": "",
+      "mesh": {
+        "AssetID": "38151a92-9ae6-525d-b9cd-13fbcd700c8a"
+      },
+      "convex": false,
+      "isTrigger": false
+    },
+    {
+      "$type": "XEngine.Runtime.MeshRenderer, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "_identifier": {
+        "$t": "g",
+        "$v": "a3244ad3-b498-4c7e-aaf7-a1ffed0432bd"
+      },
+      "_enabled": true,
+      "_enabledInHierarchy": true,
+      "HideFlags": 0L,
+      "AssetPath": "",
+      "AssetID": {
+        "$t": "g",
+        "$v": "00000000-0000-0000-0000-000000000000"
+      },
+      "Name": "",
+      "Mesh": {
+        "AssetID": "38151a92-9ae6-525d-b9cd-13fbcd700c8a"
+      },
+      "Materials": [
+        {
+          "AssetID": "b974494d-f6f8-4bcb-99cb-ea5cde5c2d61"
+        }
+      ]
+    }
+  ],
+  "Children": [
+    {
+      "$id": 3,
+      "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "indicate_angle180",
+      "AssetPath": "",
+      "Identifier": "0c32001f-7dba-47bb-b7ee-50a3389283d4",
+      "Static": 0B,
+      "Enabled": 1B,
+      "EnabledInHierarchy": 1B,
+      "TagIndex": 0,
+      "LayerIndex": 9,
+      "HideFlags": 0,
+      "Transform": {
+        "$id": 4,
+        "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "_localPosition": {
+          "X": 0F,
+          "Y": 0F,
+          "Z": 0F
+        },
+        "_localScale": {
+          "X": 1.05F,
+          "Y": 1F,
+          "Z": 1.05F
+        },
+        "_localRotation": {
+          "X": 0F,
+          "Y": 0F,
+          "Z": 0F,
+          "W": 1F
+        }
+      },
+      "Components": [
+        {
+          "$type": "XEngine.Runtime.MeshCollider, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "_identifier": {
+            "$t": "g",
+            "$v": "8c10412b-a971-41be-b2f7-10f235773620"
+          },
+          "_enabled": true,
+          "_enabledInHierarchy": true,
+          "HideFlags": 0L,
+          "AssetPath": "",
+          "AssetID": {
+            "$t": "g",
+            "$v": "00000000-0000-0000-0000-000000000000"
+          },
+          "Name": "",
+          "mesh": {
+            "AssetID": "38151a92-9ae6-525d-b9cd-13fbcd700c8a"
+          },
+          "convex": false,
+          "isTrigger": false
+        },
+        {
+          "$type": "XEngine.Runtime.MeshRenderer, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "_identifier": {
+            "$t": "g",
+            "$v": "7b2ec388-7ac4-4c2c-920e-7efecab8d152"
+          },
+          "_enabled": true,
+          "_enabledInHierarchy": true,
+          "HideFlags": 0L,
+          "AssetPath": "",
+          "AssetID": {
+            "$t": "g",
+            "$v": "00000000-0000-0000-0000-000000000000"
+          },
+          "Name": "",
+          "Mesh": {
+            "AssetID": "38151a92-9ae6-525d-b9cd-13fbcd700c8a"
+          },
+          "Materials": [
+            {
+              "AssetID": "b974494d-f6f8-4bcb-99cb-ea5cde5c2d61"
+            }
+          ]
+        }
+      ],
+      "Children": [
+
+      ]
+    }
+  ]
+}

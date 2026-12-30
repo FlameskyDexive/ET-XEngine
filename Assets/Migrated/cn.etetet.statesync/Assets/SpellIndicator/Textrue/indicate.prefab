@@ -1,0 +1,822 @@
+{
+  "$id": 13,
+  "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "Name": "indicate",
+  "AssetPath": "",
+  "Identifier": "04f8b5b5-e3f4-46f6-a163-435d8c7b5fb4",
+  "Static": 0B,
+  "Enabled": 1B,
+  "EnabledInHierarchy": 1B,
+  "TagIndex": 0,
+  "LayerIndex": 0,
+  "HideFlags": 0,
+  "Transform": {
+    "$id": 14,
+    "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "_localPosition": {
+      "X": 0F,
+      "Y": 0F,
+      "Z": 0F
+    },
+    "_localScale": {
+      "X": 1F,
+      "Y": 1F,
+      "Z": 1F
+    },
+    "_localRotation": {
+      "X": 0F,
+      "Y": 0F,
+      "Z": 0F,
+      "W": 1F
+    }
+  },
+  "Components": [
+    {
+      "$type": "XEngine.Runtime.ParticleSystemComponent, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "_identifier": {
+        "$t": "g",
+        "$v": "a5f29cde-b77f-4b17-9a3a-24728c7baa26"
+      },
+      "_enabled": true,
+      "_enabledInHierarchy": true,
+      "HideFlags": 0L,
+      "AssetPath": "",
+      "AssetID": {
+        "$t": "g",
+        "$v": "00000000-0000-0000-0000-000000000000"
+      },
+      "Name": "",
+      "Duration": 5F,
+      "Looping": true,
+      "PlayOnAwake": true,
+      "SimulationSpeed": 1F,
+      "StartLifetime": 5F,
+      "StartSpeed": 5F,
+      "StartSize": 1F,
+      "MaxParticles": 0,
+      "EmissionRate": 10F
+    }
+  ],
+  "Children": [
+    {
+      "$id": 21,
+      "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "indicate_circle_b",
+      "AssetPath": "",
+      "Identifier": "f1161a58-277a-4067-9314-dfc9e584db23",
+      "Static": 0B,
+      "Enabled": 1B,
+      "EnabledInHierarchy": 1B,
+      "TagIndex": 0,
+      "LayerIndex": 0,
+      "HideFlags": 0,
+      "Transform": {
+        "$id": 22,
+        "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "_localPosition": {
+          "X": 0F,
+          "Y": 0.1F,
+          "Z": 0F
+        },
+        "_localScale": {
+          "X": 1F,
+          "Y": 1F,
+          "Z": 1F
+        },
+        "_localRotation": {
+          "X": -0.7071068F,
+          "Y": 0F,
+          "Z": 0F,
+          "W": 0.7071068F
+        }
+      },
+      "Components": [
+        {
+          "$type": "XEngine.Runtime.ParticleSystemComponent, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "_identifier": {
+            "$t": "g",
+            "$v": "e48e9038-8925-4582-abb3-6fe564224198"
+          },
+          "_enabled": true,
+          "_enabledInHierarchy": true,
+          "HideFlags": 0L,
+          "AssetPath": "",
+          "AssetID": {
+            "$t": "g",
+            "$v": "00000000-0000-0000-0000-000000000000"
+          },
+          "Name": "",
+          "Duration": 5F,
+          "Looping": true,
+          "PlayOnAwake": true,
+          "SimulationSpeed": 1F,
+          "StartLifetime": 5F,
+          "StartSpeed": 0F,
+          "StartSize": 15.78F,
+          "MaxParticles": 1,
+          "EmissionRate": 10F,
+          "Material": {
+            "AssetID": "ea1eee2e6eed4976a8ce12c9d18d4b0f"
+          }
+        }
+      ],
+      "Children": [
+
+      ]
+    },
+    {
+      "$id": 7,
+      "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "80",
+      "AssetPath": "",
+      "Identifier": "59efc3ee-0faf-4560-9d53-6283595ae3e1",
+      "Static": 0B,
+      "Enabled": 0B,
+      "EnabledInHierarchy": 0B,
+      "TagIndex": 0,
+      "LayerIndex": 0,
+      "HideFlags": 0,
+      "Transform": {
+        "$id": 8,
+        "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "_localPosition": {
+          "X": 0F,
+          "Y": 0.04F,
+          "Z": 0F
+        },
+        "_localScale": {
+          "X": 0.8F,
+          "Y": 0.102218665F,
+          "Z": 0.8F
+        },
+        "_localRotation": {
+          "X": 0F,
+          "Y": 0F,
+          "Z": 0F,
+          "W": 1F
+        }
+      },
+      "Components": [
+        {
+          "$type": "XEngine.Runtime.MeshRenderer, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "_identifier": {
+            "$t": "g",
+            "$v": "493815f1-73d0-4964-b3c2-0dbb16e3ba6f"
+          },
+          "_enabled": true,
+          "_enabledInHierarchy": true,
+          "HideFlags": 0L,
+          "AssetPath": "",
+          "AssetID": {
+            "$t": "g",
+            "$v": "00000000-0000-0000-0000-000000000000"
+          },
+          "Name": "",
+          "Mesh": {
+            "AssetID": "52ede889-21f7-9a53-83cc-e787a84b2974"
+          },
+          "Materials": [
+            {
+              "AssetID": "d7009b28-9353-6559-8847-62e877cec576"
+            }
+          ]
+        },
+        {
+          "$type": "XEngine.Runtime.CapsuleCollider, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "_identifier": {
+            "$t": "g",
+            "$v": "5157483f-045b-4f60-b4f1-5e3760b2ee07"
+          },
+          "_enabled": true,
+          "_enabledInHierarchy": true,
+          "HideFlags": 0L,
+          "AssetPath": "",
+          "AssetID": {
+            "$t": "g",
+            "$v": "00000000-0000-0000-0000-000000000000"
+          },
+          "Name": "",
+          "radius": 0.5F,
+          "height": 2F,
+          "Center": {
+            "X": 0F,
+            "Y": 0F,
+            "Z": 0F
+          },
+          "isTrigger": false
+        }
+      ],
+      "Children": [
+
+      ]
+    },
+    {
+      "$id": 1,
+      "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "100",
+      "AssetPath": "",
+      "Identifier": "34b9370d-627e-4b7b-bbd6-2d23e324a6f4",
+      "Static": 0B,
+      "Enabled": 0B,
+      "EnabledInHierarchy": 0B,
+      "TagIndex": 0,
+      "LayerIndex": 0,
+      "HideFlags": 0,
+      "Transform": {
+        "$id": 2,
+        "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "_localPosition": {
+          "X": 0F,
+          "Y": 0F,
+          "Z": 0F
+        },
+        "_localScale": {
+          "X": 2F,
+          "Y": 0.058907427F,
+          "Z": 2F
+        },
+        "_localRotation": {
+          "X": 0F,
+          "Y": 0F,
+          "Z": 0F,
+          "W": 1F
+        }
+      },
+      "Components": [
+        {
+          "$type": "XEngine.Runtime.MeshRenderer, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "_identifier": {
+            "$t": "g",
+            "$v": "7c1e4412-02b8-4e52-a4e5-03b78acf2f60"
+          },
+          "_enabled": true,
+          "_enabledInHierarchy": true,
+          "HideFlags": 0L,
+          "AssetPath": "",
+          "AssetID": {
+            "$t": "g",
+            "$v": "00000000-0000-0000-0000-000000000000"
+          },
+          "Name": "",
+          "Mesh": {
+            "AssetID": "52ede889-21f7-9a53-83cc-e787a84b2974"
+          },
+          "Materials": [
+            {
+              "AssetID": "d7009b28-9353-6559-8847-62e877cec576"
+            }
+          ]
+        },
+        {
+          "$type": "XEngine.Runtime.CapsuleCollider, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "_identifier": {
+            "$t": "g",
+            "$v": "fb7eb667-c310-4142-a30d-3df3e43759b1"
+          },
+          "_enabled": true,
+          "_enabledInHierarchy": true,
+          "HideFlags": 0L,
+          "AssetPath": "",
+          "AssetID": {
+            "$t": "g",
+            "$v": "00000000-0000-0000-0000-000000000000"
+          },
+          "Name": "",
+          "radius": 0.5F,
+          "height": 2F,
+          "Center": {
+            "X": 0F,
+            "Y": 0F,
+            "Z": 0F
+          },
+          "isTrigger": false
+        }
+      ],
+      "Children": [
+
+      ]
+    },
+    {
+      "$id": 9,
+      "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "120",
+      "AssetPath": "",
+      "Identifier": "fba4ffae-93ba-4b41-a239-5da37e30a051",
+      "Static": 0B,
+      "Enabled": 0B,
+      "EnabledInHierarchy": 0B,
+      "TagIndex": 0,
+      "LayerIndex": 0,
+      "HideFlags": 0,
+      "Transform": {
+        "$id": 10,
+        "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "_localPosition": {
+          "X": 0F,
+          "Y": 0F,
+          "Z": 0.59F
+        },
+        "_localScale": {
+          "X": 1F,
+          "Y": 1F,
+          "Z": 1.2F
+        },
+        "_localRotation": {
+          "X": 0F,
+          "Y": 0F,
+          "Z": 0F,
+          "W": 1F
+        }
+      },
+      "Components": [
+        {
+          "$type": "XEngine.Runtime.MeshRenderer, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "_identifier": {
+            "$t": "g",
+            "$v": "613d08a7-a648-4d2d-a36a-ef5dea1ec0ae"
+          },
+          "_enabled": true,
+          "_enabledInHierarchy": true,
+          "HideFlags": 0L,
+          "AssetPath": "",
+          "AssetID": {
+            "$t": "g",
+            "$v": "00000000-0000-0000-0000-000000000000"
+          },
+          "Name": "",
+          "Mesh": {
+            "AssetID": "97e8b0a9-e054-0d51-9663-eb372d776c90"
+          },
+          "Materials": [
+            {
+              "AssetID": "d7009b28-9353-6559-8847-62e877cec576"
+            }
+          ]
+        },
+        {
+          "$type": "XEngine.Runtime.BoxCollider, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "_identifier": {
+            "$t": "g",
+            "$v": "e1dbf05e-10f9-4cc6-8065-b445751efda6"
+          },
+          "_enabled": true,
+          "_enabledInHierarchy": true,
+          "HideFlags": 0L,
+          "AssetPath": "",
+          "AssetID": {
+            "$t": "g",
+            "$v": "00000000-0000-0000-0000-000000000000"
+          },
+          "Name": "",
+          "size": {
+            "X": 1F,
+            "Y": 1F,
+            "Z": 1F
+          },
+          "Center": {
+            "X": 0F,
+            "Y": 0F,
+            "Z": 0F
+          },
+          "isTrigger": false
+        }
+      ],
+      "Children": [
+
+      ]
+    },
+    {
+      "$id": 19,
+      "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "500",
+      "AssetPath": "",
+      "Identifier": "33bc6db4-c5ff-4898-830f-770931630aea",
+      "Static": 0B,
+      "Enabled": 0B,
+      "EnabledInHierarchy": 0B,
+      "TagIndex": 0,
+      "LayerIndex": 0,
+      "HideFlags": 0,
+      "Transform": {
+        "$id": 20,
+        "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "_localPosition": {
+          "X": 0F,
+          "Y": -0.09F,
+          "Z": 0F
+        },
+        "_localScale": {
+          "X": 5F,
+          "Y": 0.13583827F,
+          "Z": 5F
+        },
+        "_localRotation": {
+          "X": 0F,
+          "Y": 0F,
+          "Z": 0F,
+          "W": 1F
+        }
+      },
+      "Components": [
+        {
+          "$type": "XEngine.Runtime.MeshRenderer, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "_identifier": {
+            "$t": "g",
+            "$v": "586d11be-837a-4686-8b91-0e4d8383ac4c"
+          },
+          "_enabled": true,
+          "_enabledInHierarchy": true,
+          "HideFlags": 0L,
+          "AssetPath": "",
+          "AssetID": {
+            "$t": "g",
+            "$v": "00000000-0000-0000-0000-000000000000"
+          },
+          "Name": "",
+          "Mesh": {
+            "AssetID": "52ede889-21f7-9a53-83cc-e787a84b2974"
+          },
+          "Materials": [
+            {
+              "AssetID": "d7009b28-9353-6559-8847-62e877cec576"
+            }
+          ]
+        },
+        {
+          "$type": "XEngine.Runtime.CapsuleCollider, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "_identifier": {
+            "$t": "g",
+            "$v": "8f7d345e-43de-4f6c-a6b2-603a159372cf"
+          },
+          "_enabled": true,
+          "_enabledInHierarchy": true,
+          "HideFlags": 0L,
+          "AssetPath": "",
+          "AssetID": {
+            "$t": "g",
+            "$v": "00000000-0000-0000-0000-000000000000"
+          },
+          "Name": "",
+          "radius": 0.5F,
+          "height": 2F,
+          "Center": {
+            "X": 0F,
+            "Y": 0F,
+            "Z": 0F
+          },
+          "isTrigger": false
+        }
+      ],
+      "Children": [
+
+      ]
+    },
+    {
+      "$id": 15,
+      "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "1100",
+      "AssetPath": "",
+      "Identifier": "7590966f-de6c-4609-8b53-f2c4dd8240b3",
+      "Static": 0B,
+      "Enabled": 0B,
+      "EnabledInHierarchy": 0B,
+      "TagIndex": 0,
+      "LayerIndex": 0,
+      "HideFlags": 0,
+      "Transform": {
+        "$id": 16,
+        "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "_localPosition": {
+          "X": 0F,
+          "Y": -0.09F,
+          "Z": 0F
+        },
+        "_localScale": {
+          "X": 11F,
+          "Y": 0.13583827F,
+          "Z": 11F
+        },
+        "_localRotation": {
+          "X": 0F,
+          "Y": 0F,
+          "Z": 0F,
+          "W": 1F
+        }
+      },
+      "Components": [
+        {
+          "$type": "XEngine.Runtime.MeshRenderer, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "_identifier": {
+            "$t": "g",
+            "$v": "e520f3c4-7669-4672-adb8-61c092ca9594"
+          },
+          "_enabled": true,
+          "_enabledInHierarchy": true,
+          "HideFlags": 0L,
+          "AssetPath": "",
+          "AssetID": {
+            "$t": "g",
+            "$v": "00000000-0000-0000-0000-000000000000"
+          },
+          "Name": "",
+          "Mesh": {
+            "AssetID": "52ede889-21f7-9a53-83cc-e787a84b2974"
+          },
+          "Materials": [
+            {
+              "AssetID": "d7009b28-9353-6559-8847-62e877cec576"
+            }
+          ]
+        },
+        {
+          "$type": "XEngine.Runtime.CapsuleCollider, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "_identifier": {
+            "$t": "g",
+            "$v": "90cf0673-f950-417e-9458-886216e84b34"
+          },
+          "_enabled": true,
+          "_enabledInHierarchy": true,
+          "HideFlags": 0L,
+          "AssetPath": "",
+          "AssetID": {
+            "$t": "g",
+            "$v": "00000000-0000-0000-0000-000000000000"
+          },
+          "Name": "",
+          "radius": 0.5F,
+          "height": 2F,
+          "Center": {
+            "X": 0F,
+            "Y": 0F,
+            "Z": 0F
+          },
+          "isTrigger": false
+        }
+      ],
+      "Children": [
+
+      ]
+    },
+    {
+      "$id": 11,
+      "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "indicate_circle_m",
+      "AssetPath": "",
+      "Identifier": "91e6b424-4676-4c55-afd4-67bad30e1053",
+      "Static": 0B,
+      "Enabled": 1B,
+      "EnabledInHierarchy": 1B,
+      "TagIndex": 0,
+      "LayerIndex": 0,
+      "HideFlags": 0,
+      "Transform": {
+        "$id": 12,
+        "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "_localPosition": {
+          "X": -2.46F,
+          "Y": 0.1F,
+          "Z": 2.41F
+        },
+        "_localScale": {
+          "X": 1F,
+          "Y": 1F,
+          "Z": 1F
+        },
+        "_localRotation": {
+          "X": -0.7071068F,
+          "Y": 0F,
+          "Z": 0F,
+          "W": 0.7071068F
+        }
+      },
+      "Components": [
+        {
+          "$type": "XEngine.Runtime.ParticleSystemComponent, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "_identifier": {
+            "$t": "g",
+            "$v": "8799bb3d-8e12-48e7-83ca-0b4a48f48845"
+          },
+          "_enabled": true,
+          "_enabledInHierarchy": true,
+          "HideFlags": 0L,
+          "AssetPath": "",
+          "AssetID": {
+            "$t": "g",
+            "$v": "00000000-0000-0000-0000-000000000000"
+          },
+          "Name": "",
+          "Duration": 5F,
+          "Looping": true,
+          "PlayOnAwake": true,
+          "SimulationSpeed": 1F,
+          "StartLifetime": 5F,
+          "StartSpeed": 0F,
+          "StartSize": 3F,
+          "MaxParticles": 1,
+          "EmissionRate": 10F,
+          "Material": {
+            "AssetID": "7c602bf82bb746ae85b73af4ced983f3"
+          }
+        }
+      ],
+      "Children": [
+
+      ]
+    },
+    {
+      "$id": 3,
+      "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "indicate_circle_s",
+      "AssetPath": "",
+      "Identifier": "5432bc78-0e56-4705-9c8b-3b77daafbcbd",
+      "Static": 0B,
+      "Enabled": 1B,
+      "EnabledInHierarchy": 1B,
+      "TagIndex": 0,
+      "LayerIndex": 0,
+      "HideFlags": 0,
+      "Transform": {
+        "$id": 4,
+        "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "_localPosition": {
+          "X": 0F,
+          "Y": 0.1F,
+          "Z": 0F
+        },
+        "_localScale": {
+          "X": 1F,
+          "Y": 1F,
+          "Z": 1F
+        },
+        "_localRotation": {
+          "X": -0.7071068F,
+          "Y": 0F,
+          "Z": 0F,
+          "W": 0.7071068F
+        }
+      },
+      "Components": [
+        {
+          "$type": "XEngine.Runtime.ParticleSystemComponent, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "_identifier": {
+            "$t": "g",
+            "$v": "60ad55c2-0d40-488d-bf96-e25cc5df0c60"
+          },
+          "_enabled": true,
+          "_enabledInHierarchy": true,
+          "HideFlags": 0L,
+          "AssetPath": "",
+          "AssetID": {
+            "$t": "g",
+            "$v": "00000000-0000-0000-0000-000000000000"
+          },
+          "Name": "",
+          "Duration": 5F,
+          "Looping": true,
+          "PlayOnAwake": true,
+          "SimulationSpeed": 1F,
+          "StartLifetime": 5F,
+          "StartSpeed": 0F,
+          "StartSize": 3.5F,
+          "MaxParticles": 1,
+          "EmissionRate": 10F,
+          "Material": {
+            "AssetID": "7f69c8dd083d44fab4651c641d669de2"
+          }
+        }
+      ],
+      "Children": [
+
+      ]
+    },
+    {
+      "$id": 17,
+      "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "indicate_circle_s (1)",
+      "AssetPath": "",
+      "Identifier": "8e311752-f2eb-43b3-ba05-2e44755150a1",
+      "Static": 0B,
+      "Enabled": 1B,
+      "EnabledInHierarchy": 1B,
+      "TagIndex": 0,
+      "LayerIndex": 0,
+      "HideFlags": 0,
+      "Transform": {
+        "$id": 18,
+        "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "_localPosition": {
+          "X": 0F,
+          "Y": 0.1F,
+          "Z": 0F
+        },
+        "_localScale": {
+          "X": 1F,
+          "Y": 1F,
+          "Z": 1F
+        },
+        "_localRotation": {
+          "X": -0.7071068F,
+          "Y": 0F,
+          "Z": 0F,
+          "W": 0.7071068F
+        }
+      },
+      "Components": [
+        {
+          "$type": "XEngine.Runtime.ParticleSystemComponent, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "_identifier": {
+            "$t": "g",
+            "$v": "10175206-8155-4f41-b7e6-808334639130"
+          },
+          "_enabled": true,
+          "_enabledInHierarchy": true,
+          "HideFlags": 0L,
+          "AssetPath": "",
+          "AssetID": {
+            "$t": "g",
+            "$v": "00000000-0000-0000-0000-000000000000"
+          },
+          "Name": "",
+          "Duration": 5F,
+          "Looping": true,
+          "PlayOnAwake": true,
+          "SimulationSpeed": 1F,
+          "StartLifetime": 5F,
+          "StartSpeed": 0F,
+          "StartSize": 2.5F,
+          "MaxParticles": 1,
+          "EmissionRate": 10F,
+          "Material": {
+            "AssetID": "ea1eee2e6eed4976a8ce12c9d18d4b0f"
+          }
+        }
+      ],
+      "Children": [
+
+      ]
+    },
+    {
+      "$id": 5,
+      "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "indicate_lines",
+      "AssetPath": "",
+      "Identifier": "84228d74-5707-4841-9fc0-2be1cfc2ff40",
+      "Static": 0B,
+      "Enabled": 1B,
+      "EnabledInHierarchy": 1B,
+      "TagIndex": 0,
+      "LayerIndex": 0,
+      "HideFlags": 0,
+      "Transform": {
+        "$id": 6,
+        "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "_localPosition": {
+          "X": 0F,
+          "Y": 0.1F,
+          "Z": 3.26F
+        },
+        "_localScale": {
+          "X": 1F,
+          "Y": 1F,
+          "Z": 1F
+        },
+        "_localRotation": {
+          "X": -0.7071068F,
+          "Y": 0F,
+          "Z": 0F,
+          "W": 0.7071068F
+        }
+      },
+      "Components": [
+        {
+          "$type": "XEngine.Runtime.ParticleSystemComponent, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "_identifier": {
+            "$t": "g",
+            "$v": "cce42d30-bef9-4f0f-b9e3-a3de56c15861"
+          },
+          "_enabled": true,
+          "_enabledInHierarchy": true,
+          "HideFlags": 0L,
+          "AssetPath": "",
+          "AssetID": {
+            "$t": "g",
+            "$v": "00000000-0000-0000-0000-000000000000"
+          },
+          "Name": "",
+          "Duration": 5F,
+          "Looping": true,
+          "PlayOnAwake": true,
+          "SimulationSpeed": 1F,
+          "StartLifetime": 5F,
+          "StartSpeed": 0F,
+          "StartSize": 8.64F,
+          "MaxParticles": 1,
+          "EmissionRate": 10F
+        }
+      ],
+      "Children": [
+
+      ]
+    }
+  ]
+}

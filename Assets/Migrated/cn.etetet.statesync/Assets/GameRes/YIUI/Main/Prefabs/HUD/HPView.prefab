@@ -1,0 +1,776 @@
+{
+  "$id": 1,
+  "$type": "XEngine.Runtime.GameObject, XEngine.Runtime",
+  "Name": "HPView",
+  "AssetPath": "",
+  "Identifier": "eea3ccc6-f683-49b9-848f-823af0c94379",
+  "Static": 0B,
+  "Enabled": 1B,
+  "EnabledInHierarchy": 1B,
+  "TagIndex": 0,
+  "LayerIndex": 5,
+  "HideFlags": 0,
+  "Transform": {
+    "$id": 2,
+    "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+    "_localPosition": {
+      "X": 0F,
+      "Y": 0F,
+      "Z": 0F
+    },
+    "_localScale": {
+      "X": 1F,
+      "Y": 1F,
+      "Z": 1F
+    },
+    "_localRotation": {
+      "X": 0F,
+      "Y": 0F,
+      "Z": 0F,
+      "W": 1F
+    }
+  },
+  "Components": [
+    {
+      "$id": 3,
+      "$type": "XEngine.Vector.RectTransform, XEngine.Runtime",
+      "_anchorMin": {
+        "X": 0.5F,
+        "Y": 0.5F
+      },
+      "_anchorMax": {
+        "X": 0.5F,
+        "Y": 0.5F
+      },
+      "_pivot": {
+        "X": 0.5F,
+        "Y": 0.5F
+      },
+      "_sizeDelta": {
+        "X": 100F,
+        "Y": 100F
+      },
+      "_anchoredPosition": {
+        "X": 0F,
+        "Y": 0F
+      },
+      "_identifier": "7697dd42-9a99-45af-9934-c33a7aa16bc7",
+      "_enabled": true,
+      "_enabledInHierarchy": true,
+      "HideFlags": 0L,
+      "AssetPath": "",
+      "AssetID": "00000000-0000-0000-0000-000000000000",
+      "Name": ""
+    },
+    {
+      "$id": 4,
+      "$type": "YIUIFramework.UIBindCDETable, ET.YIUIFramework",
+      "ComponentTable": {
+        "$id": 5,
+        "m_AllBindDic": {
+          "$id": 6,
+          "entries": [
+            {
+              "key": "u_ComHPContent",
+              "value": {
+                "$id": 7,
+                "$type": "XEngine.Vector.RectTransform, XEngine.Runtime",
+                "_anchorMin": {
+                  "X": 0.5F,
+                  "Y": 0.5F
+                },
+                "_anchorMax": {
+                  "X": 0.5F,
+                  "Y": 0.5F
+                },
+                "_pivot": {
+                  "X": 0.5F,
+                  "Y": 0.5F
+                },
+                "_sizeDelta": {
+                  "X": 200F,
+                  "Y": 30F
+                },
+                "_anchoredPosition": {
+                  "X": 0F,
+                  "Y": 0F
+                },
+                "_identifier": "a2a2ef83-7011-4463-a336-41d554d60614",
+                "_enabled": true,
+                "_enabledInHierarchy": true,
+                "HideFlags": 0L,
+                "AssetPath": "",
+                "AssetID": "00000000-0000-0000-0000-000000000000",
+                "Name": ""
+              }
+            }
+          ]
+        },
+        "_identifier": "e7cc75fd-7843-4731-90cb-c943e82ff484",
+        "_enabled": true,
+        "_enabledInHierarchy": true,
+        "HideFlags": 0L,
+        "AssetPath": "",
+        "AssetID": "00000000-0000-0000-0000-000000000000",
+        "Name": "NewUIBindComponentTable"
+      },
+      "DataTable": {
+        "$id": 8,
+        "m_DataDic": {
+          "$id": 9,
+          "entries": [
+            {
+              "key": "u_DataHPRatio",
+              "value": {
+                "$id": 10,
+                "m_Name": "u_DataHPRatio",
+                "m_DataGuid": 12689253,
+                "m_DataValue": {
+                  "$id": 11,
+                  "$type": "YIUIFramework.UIDataValueFloat, ET.YIUIFramework",
+                  "m_Value": 0.5F
+                }
+              }
+            }
+          ]
+        },
+        "_identifier": "8469b03b-f257-455d-aa15-7660060d0b42",
+        "_enabled": true,
+        "_enabledInHierarchy": true,
+        "HideFlags": 0L,
+        "AssetPath": "",
+        "AssetID": "00000000-0000-0000-0000-000000000000",
+        "Name": "NewUIBindDataTable"
+      },
+      "EventTable": {
+        "$id": 12,
+        "m_EventDic": {
+          "$id": 13,
+          "entries": [
+
+          ]
+        },
+        "_identifier": "c63c9850-caa1-46e1-ac58-13d606223775",
+        "_enabled": true,
+        "_enabledInHierarchy": true,
+        "HideFlags": 0L,
+        "AssetPath": "",
+        "AssetID": "00000000-0000-0000-0000-000000000000",
+        "Name": "NewUIBindEventTable"
+      },
+      "PkgName": "Main",
+      "ResName": "HPView",
+      "AllChildCdeTable": {
+        "$id": 14,
+        "$values": [
+
+        ]
+      },
+      "IsSplitData": false,
+      "PanelSplitData": {
+        "$id": 15,
+        "Panel": NULL,
+        "AllViewParent": NULL,
+        "AllCommonView": {
+          "$id": 16,
+          "$values": [
+
+          ]
+        },
+        "AllCreateView": {
+          "$id": 17,
+          "$values": [
+
+          ]
+        },
+        "AllPopupViewParent": NULL,
+        "AllPopupView": {
+          "$id": 18,
+          "$values": [
+
+          ]
+        }
+      },
+      "_identifier": "6bf68c94-1411-49d9-86e3-0718a9666df6",
+      "_enabled": true,
+      "_enabledInHierarchy": true,
+      "HideFlags": 0L,
+      "AssetPath": "",
+      "AssetID": "00000000-0000-0000-0000-000000000000",
+      "Name": "NewUIBindCDETable"
+    },
+    {
+      "$id": 5,
+      "$type": "YIUIFramework.UIBindComponentTable, ET.YIUIFramework"
+    },
+    {
+      "$id": 8,
+      "$type": "YIUIFramework.UIBindDataTable, ET.YIUIFramework"
+    },
+    {
+      "$id": 12,
+      "$type": "YIUIFramework.UIBindEventTable, ET.YIUIFramework"
+    }
+  ],
+  "Children": [
+    {
+      "$id": 19,
+      "Name": "HPContent",
+      "AssetPath": "",
+      "Identifier": "0bf40a81-35e3-4196-a9b6-71e6840fdc52",
+      "Static": 0B,
+      "Enabled": 1B,
+      "EnabledInHierarchy": 1B,
+      "TagIndex": 0,
+      "LayerIndex": 5,
+      "HideFlags": 0,
+      "Transform": {
+        "$id": 20,
+        "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+        "_localPosition": {
+          "X": 0F,
+          "Y": 0F,
+          "Z": 0F
+        },
+        "_localScale": {
+          "X": 1.2F,
+          "Y": 1.2F,
+          "Z": 1.2F
+        },
+        "_localRotation": {
+          "X": -0F,
+          "Y": -0F,
+          "Z": -0F,
+          "W": 1F
+        }
+      },
+      "Components": [
+        {
+          "$id": 7,
+          "$type": "XEngine.Vector.RectTransform, XEngine.Runtime"
+        },
+        {
+          "$id": 21,
+          "$type": "XEngine.Runtime.UI.Image, XEngine.XGUI.Runtime",
+          "_sprite": {
+            "AssetID": "40f45b58-0788-bd95-ec34-4baaf7293c5d"
+          },
+          "_preserveAspect": false,
+          "_type": 1L,
+          "_fillCenter": true,
+          "_pixelsPerUnitMultiplier": 1F,
+          "_fillMethod": 4L,
+          "_fillOrigin": 0,
+          "_fillAmount": 1F,
+          "_fillClockwise": false,
+          "_alphaHitTestMinimumThreshold": 0F,
+          "_maskable": true,
+          "_color": {
+            "R": 0.15F,
+            "G": 0.15F,
+            "B": 0.15F,
+            "A": 0.85F
+          },
+          "_raycastTarget": true,
+          "_raycastPadding": {
+            "X": 0F,
+            "Y": 0F,
+            "Z": 0F,
+            "W": 0F
+          },
+          "_material": {
+            "AssetID": "00000000-0000-0000-0000-000000000000"
+          },
+          "_identifier": "0cf0987f-a15a-4340-8c55-0ecd06d5ef2b",
+          "_enabled": true,
+          "_enabledInHierarchy": true,
+          "HideFlags": 0L,
+          "AssetPath": "",
+          "AssetID": "00000000-0000-0000-0000-000000000000",
+          "Name": ""
+        }
+      ],
+      "Children": [
+        {
+          "$id": 22,
+          "Name": "HealthBar",
+          "AssetPath": "",
+          "Identifier": "85e1bae2-a192-45c1-89a3-96af5ec28a68",
+          "Static": 0B,
+          "Enabled": 1B,
+          "EnabledInHierarchy": 1B,
+          "TagIndex": 0,
+          "LayerIndex": 5,
+          "HideFlags": 0,
+          "Transform": {
+            "$id": 23,
+            "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+            "_localPosition": {
+              "X": 0F,
+              "Y": 0F,
+              "Z": 0F
+            },
+            "_localScale": {
+              "X": 1F,
+              "Y": 1F,
+              "Z": 1F
+            },
+            "_localRotation": {
+              "X": -0F,
+              "Y": -0F,
+              "Z": -0F,
+              "W": 1F
+            }
+          },
+          "Components": [
+            {
+              "$id": 24,
+              "$type": "XEngine.Vector.RectTransform, XEngine.Runtime",
+              "_anchorMin": {
+                "X": 0F,
+                "Y": 0F
+              },
+              "_anchorMax": {
+                "X": 1F,
+                "Y": 1F
+              },
+              "_pivot": {
+                "X": 0.5F,
+                "Y": 0.5F
+              },
+              "_sizeDelta": {
+                "X": -11.7117F,
+                "Y": -13.1858F
+              },
+              "_anchoredPosition": {
+                "X": -0.3314972F,
+                "Y": 0.18369961F
+              },
+              "_identifier": "4d516e15-7a36-4e92-a5df-71500ee2a24c",
+              "_enabled": true,
+              "_enabledInHierarchy": true,
+              "HideFlags": 0L,
+              "AssetPath": "",
+              "AssetID": "00000000-0000-0000-0000-000000000000",
+              "Name": ""
+            },
+            {
+              "$id": 25,
+              "$type": "XEngine.Runtime.UI.Slider, XEngine.XGUI.Runtime",
+              "_fillRect": {
+                "$id": 26,
+                "_anchorMin": {
+                  "X": 0F,
+                  "Y": 0F
+                },
+                "_anchorMax": {
+                  "X": 0.5F,
+                  "Y": 1F
+                },
+                "_pivot": {
+                  "X": 0.5F,
+                  "Y": 0.5F
+                },
+                "_sizeDelta": {
+                  "X": 0F,
+                  "Y": 0F
+                },
+                "_anchoredPosition": {
+                  "X": 0F,
+                  "Y": 0F
+                },
+                "_identifier": "1ade154b-1282-4f5e-a5c6-c8a5b4c7fc19",
+                "_enabled": true,
+                "_enabledInHierarchy": true,
+                "HideFlags": 0L,
+                "AssetPath": "",
+                "AssetID": "00000000-0000-0000-0000-000000000000",
+                "Name": ""
+              },
+              "_handleRect": NULL,
+              "_direction": 0L,
+              "_minValue": 0F,
+              "_maxValue": 1F,
+              "_wholeNumbers": false,
+              "_value": 0.5F,
+              "_onValueChanged": {
+                "$id": 27,
+                "_calls": {
+                  "$id": 28,
+                  "$values": [
+
+                  ]
+                }
+              },
+              "_navigation": {
+                "$id": 29,
+                "_mode": 1L,
+                "_selectOnUp": NULL,
+                "_selectOnDown": NULL,
+                "_selectOnLeft": NULL,
+                "_selectOnRight": NULL
+              },
+              "_transition": 1L,
+              "_spriteState": {
+                "$id": 30,
+                "_highlightedSprite": {
+                  "AssetID": "00000000-0000-0000-0000-000000000000"
+                },
+                "_pressedSprite": {
+                  "AssetID": "00000000-0000-0000-0000-000000000000"
+                },
+                "_selectedSprite": {
+                  "AssetID": "00000000-0000-0000-0000-000000000000"
+                },
+                "_disabledSprite": {
+                  "AssetID": "00000000-0000-0000-0000-000000000000"
+                }
+              },
+              "_interactable": true,
+              "_targetGraphic": NULL,
+              "_targetGraphicComponent": NULL,
+              "_normalColor": {
+                "R": 1F,
+                "G": 1F,
+                "B": 1F,
+                "A": 1F
+              },
+              "_highlightedColor": {
+                "R": 0.96F,
+                "G": 0.96F,
+                "B": 0.96F,
+                "A": 1F
+              },
+              "_pressedColor": {
+                "R": 0.78F,
+                "G": 0.78F,
+                "B": 0.78F,
+                "A": 1F
+              },
+              "_selectedColor": {
+                "R": 0.96F,
+                "G": 0.96F,
+                "B": 0.96F,
+                "A": 1F
+              },
+              "_disabledColor": {
+                "R": 0.78F,
+                "G": 0.78F,
+                "B": 0.78F,
+                "A": 0.5F
+              },
+              "_transitionDuration": 0.08F,
+              "_identifier": "51c2ba6a-3238-4e14-b8d1-08b2a0142d2d",
+              "_enabled": true,
+              "_enabledInHierarchy": true,
+              "HideFlags": 0L,
+              "AssetPath": "",
+              "AssetID": "00000000-0000-0000-0000-000000000000",
+              "Name": ""
+            },
+            {
+              "$id": 31,
+              "$type": "YIUIFramework.UIDataBindSlider, ET.YIUIFramework",
+              "m_Slider": {
+                "$id": 25
+              },
+              "m_TweenSpeed": 0F,
+              "m_TweenType": 2L,
+              "m_DataSelectDic": {
+                "$id": 32,
+                "entries": [
+                  {
+                    "key": "u_DataHPRatio",
+                    "value": {
+                      "$id": 33,
+                      "m_DataName": "u_DataHPRatio",
+                      "m_DataType": 3L,
+                      "m_Data": {
+                        "$id": 34,
+                        "m_Name": "u_DataHPRatio",
+                        "m_DataGuid": 12689253,
+                        "m_DataValue": {
+                          "$id": 35,
+                          "$type": "YIUIFramework.UIDataValueFloat, ET.YIUIFramework",
+                          "m_Value": 0.5F
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "m_DataTable": {
+                "$id": 8
+              },
+              "_identifier": "67cd4314-6bf1-42ac-8d12-beb497226155",
+              "_enabled": true,
+              "_enabledInHierarchy": true,
+              "HideFlags": 0L,
+              "AssetPath": "",
+              "AssetID": "00000000-0000-0000-0000-000000000000",
+              "Name": "NewUIDataBindSlider"
+            }
+          ],
+          "Children": [
+            {
+              "$id": 36,
+              "Name": "Fill Area",
+              "AssetPath": "",
+              "Identifier": "a4261105-d2d1-4b7b-9be8-eab8a71d7920",
+              "Static": 0B,
+              "Enabled": 1B,
+              "EnabledInHierarchy": 1B,
+              "TagIndex": 0,
+              "LayerIndex": 5,
+              "HideFlags": 0,
+              "Transform": {
+                "$id": 37,
+                "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                "_localPosition": {
+                  "X": 0F,
+                  "Y": 0F,
+                  "Z": 0F
+                },
+                "_localScale": {
+                  "X": 1F,
+                  "Y": 1F,
+                  "Z": 1F
+                },
+                "_localRotation": {
+                  "X": 0F,
+                  "Y": 0F,
+                  "Z": 0F,
+                  "W": 1F
+                }
+              },
+              "Components": [
+                {
+                  "$id": 38,
+                  "$type": "XEngine.Vector.RectTransform, XEngine.Runtime",
+                  "_anchorMin": {
+                    "X": 0F,
+                    "Y": 0F
+                  },
+                  "_anchorMax": {
+                    "X": 1F,
+                    "Y": 1F
+                  },
+                  "_pivot": {
+                    "X": 0.5F,
+                    "Y": 0.5F
+                  },
+                  "_sizeDelta": {
+                    "X": 0F,
+                    "Y": 0F
+                  },
+                  "_anchoredPosition": {
+                    "X": 0F,
+                    "Y": 0F
+                  },
+                  "_identifier": "3e5c6f69-c5a9-4256-b797-d87beae473e9",
+                  "_enabled": true,
+                  "_enabledInHierarchy": true,
+                  "HideFlags": 0L,
+                  "AssetPath": "",
+                  "AssetID": "00000000-0000-0000-0000-000000000000",
+                  "Name": ""
+                }
+              ],
+              "Children": [
+                {
+                  "$id": 39,
+                  "Name": "Fill",
+                  "AssetPath": "",
+                  "Identifier": "9e85b1a2-bb55-4c80-bcdd-1df6f94df317",
+                  "Static": 0B,
+                  "Enabled": 1B,
+                  "EnabledInHierarchy": 1B,
+                  "TagIndex": 0,
+                  "LayerIndex": 5,
+                  "HideFlags": 0,
+                  "Transform": {
+                    "$id": 40,
+                    "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                    "_localPosition": {
+                      "X": 0F,
+                      "Y": 0F,
+                      "Z": 0F
+                    },
+                    "_localScale": {
+                      "X": 1F,
+                      "Y": 1F,
+                      "Z": 1F
+                    },
+                    "_localRotation": {
+                      "X": 0F,
+                      "Y": 0F,
+                      "Z": 0F,
+                      "W": 1F
+                    }
+                  },
+                  "Components": [
+                    {
+                      "$id": 26,
+                      "$type": "XEngine.Vector.RectTransform, XEngine.Runtime"
+                    },
+                    {
+                      "$id": 41,
+                      "$type": "XEngine.Runtime.UI.Image, XEngine.XGUI.Runtime",
+                      "_sprite": {
+                        "AssetID": "974320e3-19f3-f410-aa14-f38feeaadabb"
+                      },
+                      "_preserveAspect": false,
+                      "_type": 0L,
+                      "_fillCenter": true,
+                      "_pixelsPerUnitMultiplier": 1F,
+                      "_fillMethod": 4L,
+                      "_fillOrigin": 0,
+                      "_fillAmount": 1F,
+                      "_fillClockwise": false,
+                      "_alphaHitTestMinimumThreshold": 0F,
+                      "_maskable": true,
+                      "_color": {
+                        "R": 0.99215686F,
+                        "G": 0F,
+                        "B": 0F,
+                        "A": 1F
+                      },
+                      "_raycastTarget": true,
+                      "_raycastPadding": {
+                        "X": 0F,
+                        "Y": 0F,
+                        "Z": 0F,
+                        "W": 0F
+                      },
+                      "_material": {
+                        "AssetID": "00000000-0000-0000-0000-000000000000"
+                      },
+                      "_identifier": "5be4d4a0-878d-4aa4-8f6c-78eb0a14321e",
+                      "_enabled": true,
+                      "_enabledInHierarchy": true,
+                      "HideFlags": 0L,
+                      "AssetPath": "",
+                      "AssetID": "00000000-0000-0000-0000-000000000000",
+                      "Name": ""
+                    }
+                  ],
+                  "Children": [
+
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "$id": 42,
+          "Name": "Image",
+          "AssetPath": "",
+          "Identifier": "1ce4edfc-dd81-4fc3-82ec-fae3e9f0dd8b",
+          "Static": 0B,
+          "Enabled": 1B,
+          "EnabledInHierarchy": 1B,
+          "TagIndex": 0,
+          "LayerIndex": 5,
+          "HideFlags": 0,
+          "Transform": {
+            "$id": 43,
+            "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+            "_localPosition": {
+              "X": 0F,
+              "Y": 0F,
+              "Z": 0F
+            },
+            "_localScale": {
+              "X": 1F,
+              "Y": 1F,
+              "Z": 1F
+            },
+            "_localRotation": {
+              "X": -0F,
+              "Y": -0F,
+              "Z": -0F,
+              "W": 1F
+            }
+          },
+          "Components": [
+            {
+              "$id": 44,
+              "$type": "XEngine.Vector.RectTransform, XEngine.Runtime",
+              "_anchorMin": {
+                "X": 0F,
+                "Y": 0F
+              },
+              "_anchorMax": {
+                "X": 1F,
+                "Y": 1F
+              },
+              "_pivot": {
+                "X": 0.5F,
+                "Y": 0.5F
+              },
+              "_sizeDelta": {
+                "X": 0F,
+                "Y": 0F
+              },
+              "_anchoredPosition": {
+                "X": 0F,
+                "Y": 0F
+              },
+              "_identifier": "ec543747-4203-497c-88d8-0c2ec9a9dd2c",
+              "_enabled": true,
+              "_enabledInHierarchy": true,
+              "HideFlags": 0L,
+              "AssetPath": "",
+              "AssetID": "00000000-0000-0000-0000-000000000000",
+              "Name": ""
+            },
+            {
+              "$id": 45,
+              "$type": "XEngine.Runtime.UI.Image, XEngine.XGUI.Runtime",
+              "_sprite": {
+                "AssetID": "c110c935-3d7b-76d9-df39-700b8f652b2d"
+              },
+              "_preserveAspect": false,
+              "_type": 1L,
+              "_fillCenter": true,
+              "_pixelsPerUnitMultiplier": 1F,
+              "_fillMethod": 4L,
+              "_fillOrigin": 0,
+              "_fillAmount": 1F,
+              "_fillClockwise": false,
+              "_alphaHitTestMinimumThreshold": 0F,
+              "_maskable": true,
+              "_color": {
+                "R": 1F,
+                "G": 1F,
+                "B": 1F,
+                "A": 1F
+              },
+              "_raycastTarget": true,
+              "_raycastPadding": {
+                "X": 0F,
+                "Y": 0F,
+                "Z": 0F,
+                "W": 0F
+              },
+              "_material": {
+                "AssetID": "00000000-0000-0000-0000-000000000000"
+              },
+              "_identifier": "bf97819d-7700-4258-9110-86cd3b08a6df",
+              "_enabled": true,
+              "_enabledInHierarchy": true,
+              "HideFlags": 0L,
+              "AssetPath": "",
+              "AssetID": "00000000-0000-0000-0000-000000000000",
+              "Name": ""
+            }
+          ],
+          "Children": [
+
+          ]
+        }
+      ]
+    }
+  ]
+}

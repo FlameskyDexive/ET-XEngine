@@ -1,0 +1,943 @@
+{
+  "$type": "XEngine.Runtime.AnimationClip, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "Name": "Pyro Flying",
+  "Duration": 2.8F,
+  "TicksPerSecond": 10F,
+  "FrameRate": 10F,
+  "DurationInTicks": 28F,
+  "Wrap": 1,
+  "LoopTime": true,
+  "Bones": [
+    {
+      "BoneName": "pyroblast_missile 1",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0F,
+            "TangentIn": -4.3115554F,
+            "TangentOut": -4.3115554F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.1F,
+            "Value": -0.43115553F,
+            "TangentIn": -3.8111463F,
+            "TangentOut": -3.8111463F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.2F,
+            "Value": -0.76222926F,
+            "TangentIn": -2.4453132F,
+            "TangentOut": -2.4453132F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.3F,
+            "Value": -0.92021817F,
+            "TangentIn": -0.58075213F,
+            "TangentOut": -0.58075213F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.4F,
+            "Value": -0.8783797F,
+            "TangentIn": 1.2911128F,
+            "TangentOut": 1.2911128F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.5F,
+            "Value": -0.66199565F,
+            "TangentIn": 2.6957788F,
+            "TangentOut": 2.6957788F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.6F,
+            "Value": -0.33922386F,
+            "TangentIn": 3.3099787F,
+            "TangentOut": 3.3099787F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.70000005F,
+            "Value": 2.3040462E-07F,
+            "TangentIn": 3.048729F,
+            "TangentOut": 3.048729F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.8000001F,
+            "Value": 0.2705221F,
+            "TangentIn": 2.0797956F,
+            "TangentOut": 2.0797956F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.9000001F,
+            "Value": 0.41595945F,
+            "TangentIn": 0.76241595F,
+            "TangentOut": 0.76241595F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.0000001F,
+            "Value": 0.4230053F,
+            "TangentIn": -0.4698065F,
+            "TangentOut": -0.4698065F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.1000001F,
+            "Value": 0.32199812F,
+            "TangentIn": -1.2451581F,
+            "TangentOut": -1.2451581F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.2000002F,
+            "Value": 0.17397363F,
+            "TangentIn": -1.3670934F,
+            "TangentOut": -1.3670934F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.3000002F,
+            "Value": 0.04857937F,
+            "TangentIn": -0.869868F,
+            "TangentOut": -0.869868F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.4000002F,
+            "Value": 3.1838928E-13F,
+            "TangentIn": 2.3543835E-06F,
+            "TangentOut": 2.3543835E-06F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.5000002F,
+            "Value": 0.048579838F,
+            "TangentIn": 0.8698708F,
+            "TangentOut": 0.8698708F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.6000003F,
+            "Value": 0.1739742F,
+            "TangentIn": 1.3670931F,
+            "TangentOut": 1.3670931F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.7000003F,
+            "Value": 0.3219985F,
+            "TangentIn": 1.2451565F,
+            "TangentOut": 1.2451565F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.8000003F,
+            "Value": 0.42300555F,
+            "TangentIn": 0.46980324F,
+            "TangentOut": 0.46980324F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9000003F,
+            "Value": 0.41595918F,
+            "TangentIn": -0.76241994F,
+            "TangentOut": -0.76241994F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.0000002F,
+            "Value": 0.2705217F,
+            "TangentIn": -2.0797982F,
+            "TangentOut": -2.0797982F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.1000001F,
+            "Value": -1.6864327E-08F,
+            "TangentIn": -3.0487323F,
+            "TangentOut": -3.0487323F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.2F,
+            "Value": -0.33922413F,
+            "TangentIn": -3.3099794F,
+            "TangentOut": -3.3099794F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.3F,
+            "Value": -0.6619953F,
+            "TangentIn": -2.6957803F,
+            "TangentOut": -2.6957803F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.3999999F,
+            "Value": -0.87837964F,
+            "TangentIn": -1.2911165F,
+            "TangentOut": -1.2911165F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.4999998F,
+            "Value": -0.92021835F,
+            "TangentIn": 0.5807468F,
+            "TangentOut": 0.5807468F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.5999997F,
+            "Value": -0.7622304F,
+            "TangentIn": 2.4453044F,
+            "TangentOut": 2.4453044F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.6999996F,
+            "Value": -0.43115795F,
+            "TangentIn": 3.8111472F,
+            "TangentOut": 3.8111472F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.8F,
+            "Value": 3.496911E-07F,
+            "TangentIn": 4.311567F,
+            "TangentOut": 4.311567F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0F,
+            "TangentIn": -1.008765F,
+            "TangentOut": -1.008765F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.1F,
+            "Value": -0.1008765F,
+            "TangentIn": -0.6936977F,
+            "TangentOut": -0.6936977F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.2F,
+            "Value": -0.13873954F,
+            "TangentIn": 0.13691257F,
+            "TangentOut": 0.13691257F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.3F,
+            "Value": -0.07349399F,
+            "TangentIn": 1.1764386F,
+            "TangentOut": 1.1764386F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.4F,
+            "Value": 0.09654817F,
+            "TangentIn": 2.026053F,
+            "TangentOut": 2.026053F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.5F,
+            "Value": 0.33171657F,
+            "TangentIn": 2.325984F,
+            "TangentOut": 2.325984F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.6F,
+            "Value": 0.561745F,
+            "TangentIn": 1.8769509F,
+            "TangentOut": 1.8769509F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.70000005F,
+            "Value": 0.7071068F,
+            "TangentIn": 0.7133041F,
+            "TangentOut": 0.7133041F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.8000001F,
+            "Value": 0.70440584F,
+            "TangentIn": -0.8959151F,
+            "TangentOut": -0.8959151F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.9000001F,
+            "Value": 0.52792376F,
+            "TangentIn": -2.519608F,
+            "TangentOut": -2.519608F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.0000001F,
+            "Value": 0.2004841F,
+            "TangentIn": -3.6897898F,
+            "TangentOut": -3.6897898F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.1000001F,
+            "Value": -0.21003434F,
+            "TangentIn": -4.041711F,
+            "TangentOut": -4.041711F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.2000002F,
+            "Value": -0.60785824F,
+            "TangentIn": -3.4263487F,
+            "TangentOut": -3.4263487F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.3000002F,
+            "Value": -0.8953042F,
+            "TangentIn": -1.9607084F,
+            "TangentOut": -1.9607084F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.4000002F,
+            "Value": -1F,
+            "TangentIn": 5.066395E-06F,
+            "TangentOut": 5.066395E-06F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.5000002F,
+            "Value": -0.8953032F,
+            "TangentIn": 1.9607155F,
+            "TangentOut": 1.9607155F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.6000003F,
+            "Value": -0.6078568F,
+            "TangentIn": 3.4263496F,
+            "TangentOut": 3.4263496F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.7000003F,
+            "Value": -0.21003313F,
+            "TangentIn": 4.0417113F,
+            "TangentOut": 4.0417113F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.8000003F,
+            "Value": 0.20048562F,
+            "TangentIn": 3.6897888F,
+            "TangentOut": 3.6897888F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9000003F,
+            "Value": 0.52792484F,
+            "TangentIn": 2.5196025F,
+            "TangentOut": 2.5196025F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.0000002F,
+            "Value": 0.704406F,
+            "TangentIn": 0.8959105F,
+            "TangentOut": 0.8959105F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.1000001F,
+            "Value": 0.70710677F,
+            "TangentIn": -0.7133068F,
+            "TangentOut": -0.7133068F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.2F,
+            "Value": 0.5617448F,
+            "TangentIn": -1.8769512F,
+            "TangentOut": -1.8769512F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.3F,
+            "Value": 0.33171687F,
+            "TangentIn": -2.3259842F,
+            "TangentOut": -2.3259842F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.3999999F,
+            "Value": 0.09654839F,
+            "TangentIn": -2.0260549F,
+            "TangentOut": -2.0260549F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.4999998F,
+            "Value": -0.0734937F,
+            "TangentIn": -1.1764406F,
+            "TangentOut": -1.1764406F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.5999997F,
+            "Value": -0.1387395F,
+            "TangentIn": -0.13691653F,
+            "TangentOut": -0.13691653F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.6999996F,
+            "Value": -0.10087698F,
+            "TangentIn": 0.6936962F,
+            "TangentOut": 0.6936962F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.8F,
+            "Value": 8.742278E-08F,
+            "TangentIn": 1.0087669F,
+            "TangentOut": 1.0087669F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0F,
+            "TangentIn": 0.48579562F,
+            "TangentOut": 0.48579562F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.1F,
+            "Value": 0.048579562F,
+            "TangentIn": 0.86986923F,
+            "TangentOut": 0.86986923F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.2F,
+            "Value": 0.17397384F,
+            "TangentIn": 1.3670936F,
+            "TangentOut": 1.3670936F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.3F,
+            "Value": 0.3219983F,
+            "TangentIn": 1.2451576F,
+            "TangentOut": 1.2451576F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.4F,
+            "Value": 0.42300537F,
+            "TangentIn": 0.46980578F,
+            "TangentOut": 0.46980578F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.5F,
+            "Value": 0.41595945F,
+            "TangentIn": -0.76241654F,
+            "TangentOut": -0.76241654F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.6F,
+            "Value": 0.27052203F,
+            "TangentIn": -2.079798F,
+            "TangentOut": -2.079798F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.70000005F,
+            "Value": -2.3040465E-07F,
+            "TangentIn": -3.0487294F,
+            "TangentOut": -3.0487294F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.8000001F,
+            "Value": -0.33922398F,
+            "TangentIn": -3.309977F,
+            "TangentOut": -3.309977F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.9000001F,
+            "Value": -0.66199577F,
+            "TangentIn": -2.6957786F,
+            "TangentOut": -2.6957786F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.0000001F,
+            "Value": -0.8783798F,
+            "TangentIn": -1.2911115F,
+            "TangentOut": -1.2911115F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.1000001F,
+            "Value": -0.9202181F,
+            "TangentIn": 0.58075446F,
+            "TangentOut": 0.58075446F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.2000002F,
+            "Value": -0.7622289F,
+            "TangentIn": 2.4453163F,
+            "TangentOut": 2.4453163F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.3000002F,
+            "Value": -0.43115476F,
+            "TangentIn": 3.8111491F,
+            "TangentOut": 3.8111491F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.4000002F,
+            "Value": 1.1285199E-06F,
+            "TangentIn": 4.3115563F,
+            "TangentOut": 4.3115563F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.5000002F,
+            "Value": 0.43115672F,
+            "TangentIn": 3.8111427F,
+            "TangentOut": 3.8111427F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.6000003F,
+            "Value": 0.76222986F,
+            "TangentIn": 2.4453075F,
+            "TangentOut": 2.4453075F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.7000003F,
+            "Value": 0.92021835F,
+            "TangentIn": 0.580747F,
+            "TangentOut": 0.580747F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.8000003F,
+            "Value": 0.8783793F,
+            "TangentIn": -1.2911183F,
+            "TangentOut": -1.2911183F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9000003F,
+            "Value": 0.66199464F,
+            "TangentIn": -2.695781F,
+            "TangentOut": -2.695781F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.0000002F,
+            "Value": 0.33922336F,
+            "TangentIn": -3.3099766F,
+            "TangentOut": -3.3099766F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.1000001F,
+            "Value": -1.6864327E-08F,
+            "TangentIn": -3.0487306F,
+            "TangentOut": -3.0487306F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.2F,
+            "Value": -0.27052218F,
+            "TangentIn": -2.0797985F,
+            "TangentOut": -2.0797985F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.3F,
+            "Value": -0.41595933F,
+            "TangentIn": -0.76241684F,
+            "TangentOut": -0.76241684F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.3999999F,
+            "Value": -0.4230054F,
+            "TangentIn": 0.4698041F,
+            "TangentOut": 0.4698041F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.4999998F,
+            "Value": -0.3219986F,
+            "TangentIn": 1.2451556F,
+            "TangentOut": 1.2451556F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.5999997F,
+            "Value": -0.17397451F,
+            "TangentIn": 1.3670937F,
+            "TangentOut": 1.3670937F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.6999996F,
+            "Value": -0.048580125F,
+            "TangentIn": 0.8698723F,
+            "TangentOut": 0.8698723F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.8F,
+            "Value": -3.0570967E-14F,
+            "TangentIn": 0.4857994F,
+            "TangentOut": 0.4857994F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -1F,
+            "TangentIn": 1.0469627F,
+            "TangentOut": 1.0469627F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.1F,
+            "Value": -0.8953037F,
+            "TangentIn": 1.9607117F,
+            "TangentOut": 1.9607117F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.2F,
+            "Value": -0.60785764F,
+            "TangentIn": 3.4263499F,
+            "TangentOut": 3.4263499F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.3F,
+            "Value": -0.21003371F,
+            "TangentIn": 4.04171F,
+            "TangentOut": 4.04171F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.4F,
+            "Value": 0.20048434F,
+            "TangentIn": 3.6897883F,
+            "TangentOut": 3.6897883F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.5F,
+            "Value": 0.5279239F,
+            "TangentIn": 2.5196075F,
+            "TangentOut": 2.5196075F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.6F,
+            "Value": 0.70440584F,
+            "TangentIn": 0.8959139F,
+            "TangentOut": 0.8959139F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.70000005F,
+            "Value": 0.7071067F,
+            "TangentIn": -0.7133047F,
+            "TangentOut": -0.7133047F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.8000001F,
+            "Value": 0.56174487F,
+            "TangentIn": -1.8769509F,
+            "TangentOut": -1.8769509F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.9000001F,
+            "Value": 0.33171645F,
+            "TangentIn": -2.3259835F,
+            "TangentOut": -2.3259835F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.0000001F,
+            "Value": 0.09654802F,
+            "TangentIn": -2.0260525F,
+            "TangentOut": -2.0260525F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.1000001F,
+            "Value": -0.073494166F,
+            "TangentIn": -1.1764376F,
+            "TangentOut": -1.1764376F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.2000002F,
+            "Value": -0.13873956F,
+            "TangentIn": -0.13691083F,
+            "TangentOut": -0.13691083F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.3000002F,
+            "Value": -0.10087634F,
+            "TangentIn": 0.693699F,
+            "TangentOut": 0.693699F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.4000002F,
+            "Value": 2.8212997E-07F,
+            "TangentIn": 1.0087651F,
+            "TangentOut": 1.0087651F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.5000002F,
+            "Value": 0.10087673F,
+            "TangentIn": 0.69369596F,
+            "TangentOut": 0.69369596F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.6000003F,
+            "Value": 0.13873951F,
+            "TangentIn": -0.1369146F,
+            "TangentOut": -0.1369146F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.7000003F,
+            "Value": 0.07349381F,
+            "TangentIn": -1.1764417F,
+            "TangentOut": -1.1764417F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.8000003F,
+            "Value": -0.09654887F,
+            "TangentIn": -2.0260558F,
+            "TangentOut": -2.0260558F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9000003F,
+            "Value": -0.33171746F,
+            "TangentIn": -2.3259828F,
+            "TangentOut": -2.3259828F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.0000002F,
+            "Value": -0.5617453F,
+            "TangentIn": -1.8769484F,
+            "TangentOut": -1.8769484F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.1000001F,
+            "Value": -0.70710677F,
+            "TangentIn": -0.7133032F,
+            "TangentOut": -0.7133032F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.2F,
+            "Value": -0.7044058F,
+            "TangentIn": 0.8959135F,
+            "TangentOut": 0.8959135F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.3F,
+            "Value": -0.52792424F,
+            "TangentIn": 2.5196075F,
+            "TangentOut": 2.5196075F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.3999999F,
+            "Value": -0.20048477F,
+            "TangentIn": 3.6897883F,
+            "TangentOut": 3.6897883F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.4999998F,
+            "Value": 0.21003273F,
+            "TangentIn": 4.041708F,
+            "TangentOut": 4.041708F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.5999997F,
+            "Value": 0.6078561F,
+            "TangentIn": 3.4263523F,
+            "TangentOut": 3.4263523F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.6999996F,
+            "Value": 0.89530253F,
+            "TangentIn": 1.9607189F,
+            "TangentOut": 1.9607189F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.8F,
+            "Value": 1F,
+            "TangentIn": 1.0469706F,
+            "TangentOut": 1.0469706F,
+            "Continuity": 0
+          }
+        ]
+      }
+    }
+  ],
+  "BlendShapes": [
+
+  ],
+  "GenericCurves": [
+    {
+      "Path": "pyroblast_missile",
+      "TypeName": "XEngine.Runtime.SkinnedMeshRenderer",
+      "Property": "material._Color.r",
+      "Curve": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.8F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "Path": "pyroblast_missile",
+      "TypeName": "XEngine.Runtime.SkinnedMeshRenderer",
+      "Property": "material._Color.g",
+      "Curve": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.8F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "Path": "pyroblast_missile",
+      "TypeName": "XEngine.Runtime.SkinnedMeshRenderer",
+      "Property": "material._Color.b",
+      "Curve": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.8F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "Path": "pyroblast_missile",
+      "TypeName": "XEngine.Runtime.SkinnedMeshRenderer",
+      "Property": "material._Color.a",
+      "Curve": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 1F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 2.8F,
+            "Value": 1F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      }
+    }
+  ]
+}

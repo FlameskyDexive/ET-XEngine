@@ -1,0 +1,3198 @@
+{
+  "$id": 1,
+  "$type": "XEngine.Runtime.GameObject, XEngine.Runtime",
+  "Name": "Skeleton_Warrior",
+  "AssetPath": "",
+  "Identifier": "5b6ec625-df8e-4870-8bdc-4401930e9385",
+  "Static": 0B,
+  "Enabled": 1B,
+  "EnabledInHierarchy": 1B,
+  "TagIndex": 0,
+  "LayerIndex": 7,
+  "HideFlags": 0,
+  "Transform": {
+    "$id": 2,
+    "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+    "_localPosition": {
+      "X": 0F,
+      "Y": 0F,
+      "Z": 0F
+    },
+    "_localScale": {
+      "X": 1F,
+      "Y": 1F,
+      "Z": 1F
+    },
+    "_localRotation": {
+      "X": 0F,
+      "Y": 0F,
+      "Z": 0F,
+      "W": 1F
+    }
+  },
+  "Components": [
+    {
+      "$id": 3,
+      "$type": "XEngine.Runtime.Animator, XEngine.Runtime",
+      "Clip": {
+        "AssetID": "00000000-0000-0000-0000-000000000000"
+      },
+      "Controller": {
+        "AssetID": "00000000-0000-0000-0000-000000000000"
+      },
+      "PlayAutomatically": true,
+      "TransitionLibrary": {
+        "AssetID": "00000000-0000-0000-0000-000000000000"
+      },
+      "Avatar": {
+        "AssetID": "00000000-0000-0000-0000-000000000000"
+      },
+      "Speed": 1F,
+      "UpdateMode": 0L,
+      "CullingMode": 0L,
+      "MaximumDeltaTime": 0F,
+      "Wrap": 1L,
+      "ApplyRootMotion": false,
+      "SkeletonRoot": NULL,
+      "Parameters": {
+        "$id": 4
+      },
+      "Events": {
+        "$id": 5
+      },
+      "FootIK": false,
+      "RootMotionPlanar": false,
+      "ApplyRootMotionRotation": true,
+      "_identifier": "5cb32a31-6798-455c-88e8-106288f83398",
+      "_enabled": true,
+      "_enabledInHierarchy": true,
+      "HideFlags": 0L,
+      "AssetPath": "",
+      "AssetID": "00000000-0000-0000-0000-000000000000",
+      "Name": ""
+    },
+    {
+      "$id": 6,
+      "$type": "ET.Client.BindPointComponent, ET.ModelView",
+      "BindPoints": {
+        "$id": 7,
+        "entries": [
+          {
+            "key": 8L,
+            "value": {
+              "$id": 8,
+              "_localPosition": {
+                "X": 0F,
+                "Y": 2F,
+                "Z": 0F
+              },
+              "_localScale": {
+                "X": 1F,
+                "Y": 1F,
+                "Z": 1F
+              },
+              "_localRotation": {
+                "X": -0F,
+                "Y": -0F,
+                "Z": -0F,
+                "W": 1F
+              }
+            }
+          }
+        ],
+        "$comparer": {
+          "$id": 9,
+          "$type": "ET.Client.BindPointComparer, ET.ModelView"
+        }
+      },
+      "_identifier": "06fc94ca-e68d-4d4f-bc6d-d654ad97d4e5",
+      "_enabled": true,
+      "_enabledInHierarchy": true,
+      "HideFlags": 0L,
+      "AssetPath": "",
+      "AssetID": "00000000-0000-0000-0000-000000000000",
+      "Name": "NewBindPointComponent"
+    }
+  ],
+  "Children": [
+    {
+      "$id": 10,
+      "Name": "HPPoint",
+      "AssetPath": "",
+      "Identifier": "0b7dbda4-3f33-4853-8b6a-dd25679e69d1",
+      "Static": 0B,
+      "Enabled": 1B,
+      "EnabledInHierarchy": 1B,
+      "TagIndex": 0,
+      "LayerIndex": 7,
+      "HideFlags": 0,
+      "Transform": {
+        "$id": 8,
+        "$type": "XEngine.Vector.Transform, XEngine.Runtime"
+      },
+      "Components": [
+
+      ],
+      "Children": [
+
+      ]
+    },
+    {
+      "$id": 11,
+      "Name": "Armature",
+      "AssetPath": "",
+      "Identifier": "566e61d7-55e9-46b3-b38f-1e7e0e56ecbe",
+      "Static": 0B,
+      "Enabled": 1B,
+      "EnabledInHierarchy": 1B,
+      "TagIndex": 0,
+      "LayerIndex": 0,
+      "HideFlags": 0,
+      "Transform": {
+        "$id": 12,
+        "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+        "_localPosition": {
+          "X": -0F,
+          "Y": 0F,
+          "Z": 0F
+        },
+        "_localScale": {
+          "X": 1F,
+          "Y": 1F,
+          "Z": 1F
+        },
+        "_localRotation": {
+          "X": 0F,
+          "Y": -0F,
+          "Z": -0F,
+          "W": 1F
+        }
+      },
+      "Components": [
+
+      ],
+      "Children": [
+        {
+          "$id": 13,
+          "Name": "Root_M",
+          "AssetPath": "",
+          "Identifier": "96d6a855-fc5c-4f3a-95ad-647a941c1747",
+          "Static": 0B,
+          "Enabled": 1B,
+          "EnabledInHierarchy": 1B,
+          "TagIndex": 0,
+          "LayerIndex": 0,
+          "HideFlags": 0,
+          "Transform": {
+            "$id": 14,
+            "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+            "_localPosition": {
+              "X": -1.9709482E-17F,
+              "Y": 1.058651F,
+              "Z": -0.013022041F
+            },
+            "_localScale": {
+              "X": 1F,
+              "Y": 1F,
+              "Z": 1F
+            },
+            "_localRotation": {
+              "X": 0.4526857F,
+              "Y": -0.54320866F,
+              "Z": -0.4526857F,
+              "W": 0.54320866F
+            }
+          },
+          "Components": [
+
+          ],
+          "Children": [
+            {
+              "$id": 15,
+              "Name": "Hip_L",
+              "AssetPath": "",
+              "Identifier": "5e72fd4f-86e0-4d92-bb91-1ec7cc8fecc8",
+              "Static": 0B,
+              "Enabled": 1B,
+              "EnabledInHierarchy": 1B,
+              "TagIndex": 0,
+              "LayerIndex": 0,
+              "HideFlags": 0,
+              "Transform": {
+                "$id": 16,
+                "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                "_localPosition": {
+                  "X": 0.077985406F,
+                  "Y": 0.013464534F,
+                  "Z": 0.13609551F
+                },
+                "_localScale": {
+                  "X": 1F,
+                  "Y": 1F,
+                  "Z": 1F
+                },
+                "_localRotation": {
+                  "X": 0.9898803F,
+                  "Y": -0.0974647F,
+                  "Z": 0.025320785F,
+                  "W": -0.09998206F
+                }
+              },
+              "Components": [
+
+              ],
+              "Children": [
+                {
+                  "$id": 17,
+                  "Name": "Knee_L",
+                  "AssetPath": "",
+                  "Identifier": "18f219e9-f572-43f3-99a1-624e6e3912a5",
+                  "Static": 0B,
+                  "Enabled": 1B,
+                  "EnabledInHierarchy": 1B,
+                  "TagIndex": 0,
+                  "LayerIndex": 0,
+                  "HideFlags": 0,
+                  "Transform": {
+                    "$id": 18,
+                    "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                    "_localPosition": {
+                      "X": 0.43359405F,
+                      "Y": -8.437695E-17F,
+                      "Z": -7.5841944E-11F
+                    },
+                    "_localScale": {
+                      "X": 1F,
+                      "Y": 1F,
+                      "Z": 1F
+                    },
+                    "_localRotation": {
+                      "X": 7.577275E-17F,
+                      "Y": 1.06372025E-16F,
+                      "Z": 0.07231571F,
+                      "W": 0.9973818F
+                    }
+                  },
+                  "Components": [
+
+                  ],
+                  "Children": [
+                    {
+                      "$id": 19,
+                      "Name": "Ankle_L",
+                      "AssetPath": "",
+                      "Identifier": "233199b1-84f1-4303-918f-02631473251d",
+                      "Static": 0B,
+                      "Enabled": 1B,
+                      "EnabledInHierarchy": 1B,
+                      "TagIndex": 0,
+                      "LayerIndex": 0,
+                      "HideFlags": 0,
+                      "Transform": {
+                        "$id": 20,
+                        "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                        "_localPosition": {
+                          "X": 0.4732819F,
+                          "Y": 3.375078E-16F,
+                          "Z": -8.372108E-11F
+                        },
+                        "_localScale": {
+                          "X": 1F,
+                          "Y": 1F,
+                          "Z": 1F
+                        },
+                        "_localRotation": {
+                          "X": -0.08251175F,
+                          "Y": -0.010375244F,
+                          "Z": -0.07917091F,
+                          "W": 0.9933862F
+                        }
+                      },
+                      "Components": [
+
+                      ],
+                      "Children": [
+                        {
+                          "$id": 21,
+                          "Name": "Toes_L",
+                          "AssetPath": "",
+                          "Identifier": "4a0ff0ab-b3d7-4b2f-aab6-cca445de35ea",
+                          "Static": 0B,
+                          "Enabled": 1B,
+                          "EnabledInHierarchy": 1B,
+                          "TagIndex": 0,
+                          "LayerIndex": 0,
+                          "HideFlags": 0,
+                          "Transform": {
+                            "$id": 22,
+                            "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                            "_localPosition": {
+                              "X": 0.058114808F,
+                              "Y": -0.128048F,
+                              "Z": 1.8753653E-10F
+                            },
+                            "_localScale": {
+                              "X": 1F,
+                              "Y": 1F,
+                              "Z": 1F
+                            },
+                            "_localRotation": {
+                              "X": -0.017235097F,
+                              "Y": -0.013597655F,
+                              "Z": -0.7015373F,
+                              "W": 0.7122945F
+                            }
+                          },
+                          "Components": [
+
+                          ],
+                          "Children": [
+                            {
+                              "$id": 23,
+                              "Name": "ToesEnd_L",
+                              "AssetPath": "",
+                              "Identifier": "470577b1-551e-4fa9-9040-35b54fc3e997",
+                              "Static": 0B,
+                              "Enabled": 1B,
+                              "EnabledInHierarchy": 1B,
+                              "TagIndex": 0,
+                              "LayerIndex": 0,
+                              "HideFlags": 0,
+                              "Transform": {
+                                "$id": 24,
+                                "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                "_localPosition": {
+                                  "X": 0.10049109F,
+                                  "Y": -3.0642154E-15F,
+                                  "Z": 3.907985E-16F
+                                },
+                                "_localScale": {
+                                  "X": 1F,
+                                  "Y": 1F,
+                                  "Z": 1F
+                                },
+                                "_localRotation": {
+                                  "X": 0F,
+                                  "Y": -0F,
+                                  "Z": -0F,
+                                  "W": 1F
+                                }
+                              },
+                              "Components": [
+
+                              ],
+                              "Children": [
+
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "$id": 25,
+              "Name": "Hip_R",
+              "AssetPath": "",
+              "Identifier": "10ab828c-29e3-4903-b6b2-aaf138ffaccc",
+              "Static": 0B,
+              "Enabled": 1B,
+              "EnabledInHierarchy": 1B,
+              "TagIndex": 0,
+              "LayerIndex": 0,
+              "HideFlags": 0,
+              "Transform": {
+                "$id": 26,
+                "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                "_localPosition": {
+                  "X": 0.077985406F,
+                  "Y": 0.013464534F,
+                  "Z": -0.13609551F
+                },
+                "_localScale": {
+                  "X": 1F,
+                  "Y": 1F,
+                  "Z": 1F
+                },
+                "_localRotation": {
+                  "X": 0.097464696F,
+                  "Y": 0.9898803F,
+                  "Z": -0.09998206F,
+                  "W": -0.02532079F
+                }
+              },
+              "Components": [
+
+              ],
+              "Children": [
+                {
+                  "$id": 27,
+                  "Name": "Knee_R",
+                  "AssetPath": "",
+                  "Identifier": "0ff48897-8334-49da-9fa7-db1c51d12b5b",
+                  "Static": 0B,
+                  "Enabled": 1B,
+                  "EnabledInHierarchy": 1B,
+                  "TagIndex": 0,
+                  "LayerIndex": 0,
+                  "HideFlags": 0,
+                  "Transform": {
+                    "$id": 28,
+                    "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                    "_localPosition": {
+                      "X": -0.43359405F,
+                      "Y": -4.79074E-09F,
+                      "Z": -9.237055E-16F
+                    },
+                    "_localScale": {
+                      "X": 1F,
+                      "Y": 1F,
+                      "Z": 1F
+                    },
+                    "_localRotation": {
+                      "X": 7.577275E-17F,
+                      "Y": 1.06372025E-16F,
+                      "Z": 0.07231571F,
+                      "W": 0.9973818F
+                    }
+                  },
+                  "Components": [
+
+                  ],
+                  "Children": [
+                    {
+                      "$id": 29,
+                      "Name": "Ankle_R",
+                      "AssetPath": "",
+                      "Identifier": "ffd86650-d0c5-4206-8c0d-a3e8f7b51460",
+                      "Static": 0B,
+                      "Enabled": 1B,
+                      "EnabledInHierarchy": 1B,
+                      "TagIndex": 0,
+                      "LayerIndex": 0,
+                      "HideFlags": 0,
+                      "Transform": {
+                        "$id": 30,
+                        "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                        "_localPosition": {
+                          "X": -0.4732819F,
+                          "Y": -5.2292473E-09F,
+                          "Z": 1.8026469E-12F
+                        },
+                        "_localScale": {
+                          "X": 1F,
+                          "Y": 1F,
+                          "Z": 1F
+                        },
+                        "_localRotation": {
+                          "X": -0.08251175F,
+                          "Y": -0.010375244F,
+                          "Z": -0.07917091F,
+                          "W": 0.9933862F
+                        }
+                      },
+                      "Components": [
+
+                      ],
+                      "Children": [
+                        {
+                          "$id": 31,
+                          "Name": "Toes_R",
+                          "AssetPath": "",
+                          "Identifier": "dccc6f49-cff9-4a5b-a7e9-1d2ec0c30152",
+                          "Static": 0B,
+                          "Enabled": 1B,
+                          "EnabledInHierarchy": 1B,
+                          "TagIndex": 0,
+                          "LayerIndex": 0,
+                          "HideFlags": 0,
+                          "Transform": {
+                            "$id": 32,
+                            "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                            "_localPosition": {
+                              "X": -0.058114808F,
+                              "Y": 0.128048F,
+                              "Z": -3.045445E-10F
+                            },
+                            "_localScale": {
+                              "X": 1F,
+                              "Y": 1F,
+                              "Z": 1F
+                            },
+                            "_localRotation": {
+                              "X": -0.017235097F,
+                              "Y": -0.013597654F,
+                              "Z": -0.7015373F,
+                              "W": 0.7122945F
+                            }
+                          },
+                          "Components": [
+
+                          ],
+                          "Children": [
+                            {
+                              "$id": 33,
+                              "Name": "ToesEnd_R",
+                              "AssetPath": "",
+                              "Identifier": "141c15f0-1a5e-4f17-96de-c698594d7ba3",
+                              "Static": 0B,
+                              "Enabled": 1B,
+                              "EnabledInHierarchy": 1B,
+                              "TagIndex": 0,
+                              "LayerIndex": 0,
+                              "HideFlags": 0,
+                              "Transform": {
+                                "$id": 34,
+                                "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                "_localPosition": {
+                                  "X": -0.10049109F,
+                                  "Y": -3.5527136E-17F,
+                                  "Z": -4.0856205E-16F
+                                },
+                                "_localScale": {
+                                  "X": 1F,
+                                  "Y": 1F,
+                                  "Z": 1F
+                                },
+                                "_localRotation": {
+                                  "X": 0F,
+                                  "Y": -0F,
+                                  "Z": -0F,
+                                  "W": 1F
+                                }
+                              },
+                              "Components": [
+
+                              ],
+                              "Children": [
+
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "$id": 35,
+              "Name": "Spine1_M",
+              "AssetPath": "",
+              "Identifier": "eda504b3-7c4d-4a20-ae35-64f9ce1a8e54",
+              "Static": 0B,
+              "Enabled": 1B,
+              "EnabledInHierarchy": 1B,
+              "TagIndex": 0,
+              "LayerIndex": 0,
+              "HideFlags": 0,
+              "Transform": {
+                "$id": 36,
+                "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                "_localPosition": {
+                  "X": -0.090658374F,
+                  "Y": 1.7763567E-16F,
+                  "Z": -4.8663135E-17F
+                },
+                "_localScale": {
+                  "X": 1F,
+                  "Y": 1F,
+                  "Z": 1F
+                },
+                "_localRotation": {
+                  "X": -1.049934E-17F,
+                  "Y": -4.2604712E-17F,
+                  "Z": -0.04441943F,
+                  "W": 0.999013F
+                }
+              },
+              "Components": [
+
+              ],
+              "Children": [
+                {
+                  "$id": 37,
+                  "Name": "Spine2_M",
+                  "AssetPath": "",
+                  "Identifier": "fe96ca3d-3359-4621-a1a1-374cd08d0bd8",
+                  "Static": 0B,
+                  "Enabled": 1B,
+                  "EnabledInHierarchy": 1B,
+                  "TagIndex": 0,
+                  "LayerIndex": 0,
+                  "HideFlags": 0,
+                  "Transform": {
+                    "$id": 38,
+                    "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                    "_localPosition": {
+                      "X": -0.083132364F,
+                      "Y": 1.4210854E-16F,
+                      "Z": 8.741683E-17F
+                    },
+                    "_localScale": {
+                      "X": 1F,
+                      "Y": 1F,
+                      "Z": 1F
+                    },
+                    "_localRotation": {
+                      "X": -4.7498597E-17F,
+                      "Y": -2.5203212E-17F,
+                      "Z": 0.09217802F,
+                      "W": 0.99574256F
+                    }
+                  },
+                  "Components": [
+
+                  ],
+                  "Children": [
+                    {
+                      "$id": 39,
+                      "Name": "Chest_M",
+                      "AssetPath": "",
+                      "Identifier": "6e79e9c7-e88c-4763-a449-56611ae04b20",
+                      "Static": 0B,
+                      "Enabled": 1B,
+                      "EnabledInHierarchy": 1B,
+                      "TagIndex": 0,
+                      "LayerIndex": 0,
+                      "HideFlags": 0,
+                      "Transform": {
+                        "$id": 40,
+                        "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                        "_localPosition": {
+                          "X": -0.09131811F,
+                          "Y": 3.5527136E-17F,
+                          "Z": 1.874366E-16F
+                        },
+                        "_localScale": {
+                          "X": 1F,
+                          "Y": 1F,
+                          "Z": 1F
+                        },
+                        "_localRotation": {
+                          "X": -1.7724067E-17F,
+                          "Y": -1.9413168E-16F,
+                          "Z": -0.13421753F,
+                          "W": 0.9909519F
+                        }
+                      },
+                      "Components": [
+
+                      ],
+                      "Children": [
+                        {
+                          "$id": 41,
+                          "Name": "Neck_M",
+                          "AssetPath": "",
+                          "Identifier": "98859884-caf2-4e0c-89e8-fcb2d4c89ba5",
+                          "Static": 0B,
+                          "Enabled": 1B,
+                          "EnabledInHierarchy": 1B,
+                          "TagIndex": 0,
+                          "LayerIndex": 0,
+                          "HideFlags": 0,
+                          "Transform": {
+                            "$id": 42,
+                            "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                            "_localPosition": {
+                              "X": -0.32586166F,
+                              "Y": 9.7699626E-17F,
+                              "Z": 5.1199494E-16F
+                            },
+                            "_localScale": {
+                              "X": 1F,
+                              "Y": 1F,
+                              "Z": 1F
+                            },
+                            "_localRotation": {
+                              "X": -6.914911E-17F,
+                              "Y": -2.165739E-17F,
+                              "Z": -0.015547498F,
+                              "W": 0.9998792F
+                            }
+                          },
+                          "Components": [
+
+                          ],
+                          "Children": [
+                            {
+                              "$id": 43,
+                              "Name": "Head_M",
+                              "AssetPath": "",
+                              "Identifier": "42f21c9e-f9a8-4f3c-99e3-fd3fdbd4704f",
+                              "Static": 0B,
+                              "Enabled": 1B,
+                              "EnabledInHierarchy": 1B,
+                              "TagIndex": 0,
+                              "LayerIndex": 0,
+                              "HideFlags": 0,
+                              "Transform": {
+                                "$id": 44,
+                                "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                "_localPosition": {
+                                  "X": -0.100319475F,
+                                  "Y": 4.796163E-16F,
+                                  "Z": 2.1694124E-16F
+                                },
+                                "_localScale": {
+                                  "X": 1F,
+                                  "Y": 1F,
+                                  "Z": 1F
+                                },
+                                "_localRotation": {
+                                  "X": 1.22574055E-17F,
+                                  "Y": -1.9325388E-16F,
+                                  "Z": 0.011649618F,
+                                  "W": 0.99993217F
+                                }
+                              },
+                              "Components": [
+
+                              ],
+                              "Children": [
+                                {
+                                  "$id": 45,
+                                  "Name": "Eye_L",
+                                  "AssetPath": "",
+                                  "Identifier": "b444cf82-4b53-4d62-975c-f363e132eb28",
+                                  "Static": 0B,
+                                  "Enabled": 1B,
+                                  "EnabledInHierarchy": 1B,
+                                  "TagIndex": 0,
+                                  "LayerIndex": 0,
+                                  "HideFlags": 0,
+                                  "Transform": {
+                                    "$id": 46,
+                                    "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                    "_localPosition": {
+                                      "X": -0.029436547F,
+                                      "Y": 0.12663995F,
+                                      "Z": 0.039517086F
+                                    },
+                                    "_localScale": {
+                                      "X": 1F,
+                                      "Y": 1F,
+                                      "Z": 1F
+                                    },
+                                    "_localRotation": {
+                                      "X": -0.007667446F,
+                                      "Y": -0.009326343F,
+                                      "Z": -0.77240497F,
+                                      "W": 0.6350156F
+                                    }
+                                  },
+                                  "Components": [
+
+                                  ],
+                                  "Children": [
+                                    {
+                                      "$id": 47,
+                                      "Name": "EyeEnd_L",
+                                      "AssetPath": "",
+                                      "Identifier": "6cca9533-f688-4e9a-8952-46c2dcc2a92a",
+                                      "Static": 0B,
+                                      "Enabled": 1B,
+                                      "EnabledInHierarchy": 1B,
+                                      "TagIndex": 0,
+                                      "LayerIndex": 0,
+                                      "HideFlags": 0,
+                                      "Transform": {
+                                        "$id": 48,
+                                        "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                        "_localPosition": {
+                                          "X": -0.015148105F,
+                                          "Y": -3.969376E-12F,
+                                          "Z": -3.1793963E-11F
+                                        },
+                                        "_localScale": {
+                                          "X": 1F,
+                                          "Y": 1F,
+                                          "Z": 1F
+                                        },
+                                        "_localRotation": {
+                                          "X": 0F,
+                                          "Y": -0F,
+                                          "Z": -0F,
+                                          "W": 1F
+                                        }
+                                      },
+                                      "Components": [
+
+                                      ],
+                                      "Children": [
+
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "$id": 49,
+                                  "Name": "Eye_R",
+                                  "AssetPath": "",
+                                  "Identifier": "e7f84343-ffda-4af2-9e28-9054fe25ca08",
+                                  "Static": 0B,
+                                  "Enabled": 1B,
+                                  "EnabledInHierarchy": 1B,
+                                  "TagIndex": 0,
+                                  "LayerIndex": 0,
+                                  "HideFlags": 0,
+                                  "Transform": {
+                                    "$id": 50,
+                                    "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                    "_localPosition": {
+                                      "X": -0.029436547F,
+                                      "Y": 0.12663995F,
+                                      "Z": -0.039517086F
+                                    },
+                                    "_localScale": {
+                                      "X": 1F,
+                                      "Y": 1F,
+                                      "Z": 1F
+                                    },
+                                    "_localRotation": {
+                                      "X": 0.007667446F,
+                                      "Y": 0.009326343F,
+                                      "Z": -0.77240497F,
+                                      "W": 0.6350156F
+                                    }
+                                  },
+                                  "Components": [
+
+                                  ],
+                                  "Children": [
+                                    {
+                                      "$id": 51,
+                                      "Name": "EyeEnd_R",
+                                      "AssetPath": "",
+                                      "Identifier": "03390abd-9d2f-411e-9b53-4abd01b63bbb",
+                                      "Static": 0B,
+                                      "Enabled": 1B,
+                                      "EnabledInHierarchy": 1B,
+                                      "TagIndex": 0,
+                                      "LayerIndex": 0,
+                                      "HideFlags": 0,
+                                      "Transform": {
+                                        "$id": 52,
+                                        "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                        "_localPosition": {
+                                          "X": -0.015148105F,
+                                          "Y": 8.5265126E-16F,
+                                          "Z": 1.7763568E-17F
+                                        },
+                                        "_localScale": {
+                                          "X": 1F,
+                                          "Y": 1F,
+                                          "Z": 1F
+                                        },
+                                        "_localRotation": {
+                                          "X": 0F,
+                                          "Y": -0F,
+                                          "Z": -0F,
+                                          "W": 1F
+                                        }
+                                      },
+                                      "Components": [
+
+                                      ],
+                                      "Children": [
+
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "$id": 53,
+                                  "Name": "HeadEnd_M",
+                                  "AssetPath": "",
+                                  "Identifier": "c1442548-4da7-4230-b286-0f25fc2a5b26",
+                                  "Static": 0B,
+                                  "Enabled": 1B,
+                                  "EnabledInHierarchy": 1B,
+                                  "TagIndex": 0,
+                                  "LayerIndex": 0,
+                                  "HideFlags": 0,
+                                  "Transform": {
+                                    "$id": 54,
+                                    "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                    "_localPosition": {
+                                      "X": -0.22605701F,
+                                      "Y": -8.8817837E-17F,
+                                      "Z": -1.03134434E-16F
+                                    },
+                                    "_localScale": {
+                                      "X": 1F,
+                                      "Y": 1F,
+                                      "Z": 1F
+                                    },
+                                    "_localRotation": {
+                                      "X": 0F,
+                                      "Y": -0F,
+                                      "Z": -0F,
+                                      "W": 1F
+                                    }
+                                  },
+                                  "Components": [
+
+                                  ],
+                                  "Children": [
+
+                                  ]
+                                },
+                                {
+                                  "$id": 55,
+                                  "Name": "Jaw_M",
+                                  "AssetPath": "",
+                                  "Identifier": "3493400f-6bcd-42d4-a9b0-fe721b0a9c37",
+                                  "Static": 0B,
+                                  "Enabled": 1B,
+                                  "EnabledInHierarchy": 1B,
+                                  "TagIndex": 0,
+                                  "LayerIndex": 0,
+                                  "HideFlags": 0,
+                                  "Transform": {
+                                    "$id": 56,
+                                    "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                    "_localPosition": {
+                                      "X": 0.0017498605F,
+                                      "Y": 0.05946543F,
+                                      "Z": -2.8361125E-17F
+                                    },
+                                    "_localScale": {
+                                      "X": 1F,
+                                      "Y": 1F,
+                                      "Z": 1F
+                                    },
+                                    "_localRotation": {
+                                      "X": -2.0312075E-16F,
+                                      "Y": -2.0773925E-17F,
+                                      "Z": 0.97485346F,
+                                      "W": -0.22284697F
+                                    }
+                                  },
+                                  "Components": [
+
+                                  ],
+                                  "Children": [
+                                    {
+                                      "$id": 57,
+                                      "Name": "JawEnd_M",
+                                      "AssetPath": "",
+                                      "Identifier": "0a504110-1881-4c91-bf3e-4cc38e7175e3",
+                                      "Static": 0B,
+                                      "Enabled": 1B,
+                                      "EnabledInHierarchy": 1B,
+                                      "TagIndex": 0,
+                                      "LayerIndex": 0,
+                                      "HideFlags": 0,
+                                      "Transform": {
+                                        "$id": 58,
+                                        "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                        "_localPosition": {
+                                          "X": -0.14812794F,
+                                          "Y": 1.1368684E-15F,
+                                          "Z": 2.1693704E-16F
+                                        },
+                                        "_localScale": {
+                                          "X": 1F,
+                                          "Y": 1F,
+                                          "Z": 1F
+                                        },
+                                        "_localRotation": {
+                                          "X": 0F,
+                                          "Y": -0F,
+                                          "Z": -0F,
+                                          "W": 1F
+                                        }
+                                      },
+                                      "Components": [
+
+                                      ],
+                                      "Children": [
+
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "$id": 59,
+                          "Name": "Scapula_L",
+                          "AssetPath": "",
+                          "Identifier": "c736aaa1-6d87-4021-ae2a-a6102c6149c9",
+                          "Static": 0B,
+                          "Enabled": 1B,
+                          "EnabledInHierarchy": 1B,
+                          "TagIndex": 0,
+                          "LayerIndex": 0,
+                          "HideFlags": 0,
+                          "Transform": {
+                            "$id": 60,
+                            "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                            "_localPosition": {
+                              "X": -0.23794979F,
+                              "Y": 0.05692692F,
+                              "Z": 0.042496867F
+                            },
+                            "_localScale": {
+                              "X": 1F,
+                              "Y": 1F,
+                              "Z": 1F
+                            },
+                            "_localRotation": {
+                              "X": 0.70982426F,
+                              "Y": -0.021006685F,
+                              "Z": 0.7038102F,
+                              "W": 0.018961744F
+                            }
+                          },
+                          "Components": [
+
+                          ],
+                          "Children": [
+                            {
+                              "$id": 61,
+                              "Name": "jnt_shoulder_L",
+                              "AssetPath": "",
+                              "Identifier": "5f27a2da-5d3d-4a58-b54d-9d4801bec385",
+                              "Static": 0B,
+                              "Enabled": 1B,
+                              "EnabledInHierarchy": 1B,
+                              "TagIndex": 0,
+                              "LayerIndex": 0,
+                              "HideFlags": 0,
+                              "Transform": {
+                                "$id": 62,
+                                "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                "_localPosition": {
+                                  "X": 0.17974144F,
+                                  "Y": 0.0007678021F,
+                                  "Z": -0.027059209F
+                                },
+                                "_localScale": {
+                                  "X": 1F,
+                                  "Y": 1F,
+                                  "Z": 1F
+                                },
+                                "_localRotation": {
+                                  "X": 0.5924794F,
+                                  "Y": 0.4163169F,
+                                  "Z": -0.39824152F,
+                                  "W": 0.56307393F
+                                }
+                              },
+                              "Components": [
+
+                              ],
+                              "Children": [
+                                {
+                                  "$id": 63,
+                                  "Name": "jnt_shoulderEnd_L",
+                                  "AssetPath": "",
+                                  "Identifier": "820b9f51-2f57-47e3-bd12-77f1322341cd",
+                                  "Static": 0B,
+                                  "Enabled": 1B,
+                                  "EnabledInHierarchy": 1B,
+                                  "TagIndex": 0,
+                                  "LayerIndex": 0,
+                                  "HideFlags": 0,
+                                  "Transform": {
+                                    "$id": 64,
+                                    "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                    "_localPosition": {
+                                      "X": 0.12461457F,
+                                      "Y": 0.014447781F,
+                                      "Z": -9.071632E-15F
+                                    },
+                                    "_localScale": {
+                                      "X": 1F,
+                                      "Y": 1F,
+                                      "Z": 1F
+                                    },
+                                    "_localRotation": {
+                                      "X": 0F,
+                                      "Y": -0F,
+                                      "Z": -0F,
+                                      "W": 1F
+                                    }
+                                  },
+                                  "Components": [
+
+                                  ],
+                                  "Children": [
+
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "$id": 65,
+                              "Name": "Shoulder_L",
+                              "AssetPath": "",
+                              "Identifier": "024e0a9a-3fb9-4e52-ae24-1a459507218e",
+                              "Static": 0B,
+                              "Enabled": 1B,
+                              "EnabledInHierarchy": 1B,
+                              "TagIndex": 0,
+                              "LayerIndex": 0,
+                              "HideFlags": 0,
+                              "Transform": {
+                                "$id": 66,
+                                "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                "_localPosition": {
+                                  "X": 0.2619307F,
+                                  "Y": -0.0015063199F,
+                                  "Z": -6.12351E-05F
+                                },
+                                "_localScale": {
+                                  "X": 1F,
+                                  "Y": 1F,
+                                  "Z": 1F
+                                },
+                                "_localRotation": {
+                                  "X": 0.060262334F,
+                                  "Y": -0.53237045F,
+                                  "Z": -0.06620908F,
+                                  "W": 0.8417639F
+                                }
+                              },
+                              "Components": [
+
+                              ],
+                              "Children": [
+                                {
+                                  "$id": 67,
+                                  "Name": "Elbow_L",
+                                  "AssetPath": "",
+                                  "Identifier": "7984d50c-8821-4770-a57c-b66f35d0b185",
+                                  "Static": 0B,
+                                  "Enabled": 1B,
+                                  "EnabledInHierarchy": 1B,
+                                  "TagIndex": 0,
+                                  "LayerIndex": 0,
+                                  "HideFlags": 0,
+                                  "Transform": {
+                                    "$id": 68,
+                                    "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                    "_localPosition": {
+                                      "X": 0.3400379F,
+                                      "Y": -1.9895197E-15F,
+                                      "Z": 1.4210854E-16F
+                                    },
+                                    "_localScale": {
+                                      "X": 1F,
+                                      "Y": 1F,
+                                      "Z": 1F
+                                    },
+                                    "_localRotation": {
+                                      "X": 2.0184313E-16F,
+                                      "Y": 7.780101E-18F,
+                                      "Z": -0.04851856F,
+                                      "W": 0.99882233F
+                                    }
+                                  },
+                                  "Components": [
+
+                                  ],
+                                  "Children": [
+                                    {
+                                      "$id": 69,
+                                      "Name": "Wrist_L",
+                                      "AssetPath": "",
+                                      "Identifier": "682925d5-69e2-447d-a350-4fe518e1eddf",
+                                      "Static": 0B,
+                                      "Enabled": 1B,
+                                      "EnabledInHierarchy": 1B,
+                                      "TagIndex": 0,
+                                      "LayerIndex": 0,
+                                      "HideFlags": 0,
+                                      "Transform": {
+                                        "$id": 70,
+                                        "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                        "_localPosition": {
+                                          "X": 0.33566338F,
+                                          "Y": -4.6185276E-16F,
+                                          "Z": -2.842171E-16F
+                                        },
+                                        "_localScale": {
+                                          "X": 1F,
+                                          "Y": 1F,
+                                          "Z": 1F
+                                        },
+                                        "_localRotation": {
+                                          "X": -0.026119614F,
+                                          "Y": -0.17729819F,
+                                          "Z": -0.028068818F,
+                                          "W": 0.98341F
+                                        }
+                                      },
+                                      "Components": [
+
+                                      ],
+                                      "Children": [
+                                        {
+                                          "$id": 71,
+                                          "Name": "IndexFinger1_L",
+                                          "AssetPath": "",
+                                          "Identifier": "e721c367-a362-4378-abe6-797fc3550d6f",
+                                          "Static": 0B,
+                                          "Enabled": 1B,
+                                          "EnabledInHierarchy": 1B,
+                                          "TagIndex": 0,
+                                          "LayerIndex": 0,
+                                          "HideFlags": 0,
+                                          "Transform": {
+                                            "$id": 72,
+                                            "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                            "_localPosition": {
+                                              "X": 0.065547295F,
+                                              "Y": -0.027817244F,
+                                              "Z": 0.002698275F
+                                            },
+                                            "_localScale": {
+                                              "X": 1F,
+                                              "Y": 1F,
+                                              "Z": 1F
+                                            },
+                                            "_localRotation": {
+                                              "X": -0.1828173F,
+                                              "Y": -0.13543968F,
+                                              "Z": -0.028293228F,
+                                              "W": 0.9733619F
+                                            }
+                                          },
+                                          "Components": [
+
+                                          ],
+                                          "Children": [
+                                            {
+                                              "$id": 73,
+                                              "Name": "IndexFinger2_L",
+                                              "AssetPath": "",
+                                              "Identifier": "7f1d6f74-7bbb-4e03-8302-0fde5fe215ef",
+                                              "Static": 0B,
+                                              "Enabled": 1B,
+                                              "EnabledInHierarchy": 1B,
+                                              "TagIndex": 0,
+                                              "LayerIndex": 0,
+                                              "HideFlags": 0,
+                                              "Transform": {
+                                                "$id": 74,
+                                                "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                "_localPosition": {
+                                                  "X": 0.079894654F,
+                                                  "Y": -4.796163E-16F,
+                                                  "Z": -2.1316282E-16F
+                                                },
+                                                "_localScale": {
+                                                  "X": 1F,
+                                                  "Y": 1F,
+                                                  "Z": 1F
+                                                },
+                                                "_localRotation": {
+                                                  "X": 0.007973559F,
+                                                  "Y": -0.011365359F,
+                                                  "Z": 0.011858156F,
+                                                  "W": 0.99983335F
+                                                }
+                                              },
+                                              "Components": [
+
+                                              ],
+                                              "Children": [
+                                                {
+                                                  "$id": 75,
+                                                  "Name": "IndexFinger3_L",
+                                                  "AssetPath": "",
+                                                  "Identifier": "9dabc44c-800d-4228-9e5f-4dc9cf7abdf9",
+                                                  "Static": 0B,
+                                                  "Enabled": 1B,
+                                                  "EnabledInHierarchy": 1B,
+                                                  "TagIndex": 0,
+                                                  "LayerIndex": 0,
+                                                  "HideFlags": 0,
+                                                  "Transform": {
+                                                    "$id": 76,
+                                                    "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                    "_localPosition": {
+                                                      "X": 0.04350604F,
+                                                      "Y": -1.0658141E-16F,
+                                                      "Z": 7.105427E-17F
+                                                    },
+                                                    "_localScale": {
+                                                      "X": 1F,
+                                                      "Y": 1F,
+                                                      "Z": 1F
+                                                    },
+                                                    "_localRotation": {
+                                                      "X": 0.0011810423F,
+                                                      "Y": -0.042477854F,
+                                                      "Z": -0.017566992F,
+                                                      "W": 0.99894226F
+                                                    }
+                                                  },
+                                                  "Components": [
+
+                                                  ],
+                                                  "Children": [
+                                                    {
+                                                      "$id": 77,
+                                                      "Name": "IndexFinger4_L",
+                                                      "AssetPath": "",
+                                                      "Identifier": "b2d010df-4ae2-43fc-9a26-f3156391f206",
+                                                      "Static": 0B,
+                                                      "Enabled": 1B,
+                                                      "EnabledInHierarchy": 1B,
+                                                      "TagIndex": 0,
+                                                      "LayerIndex": 0,
+                                                      "HideFlags": 0,
+                                                      "Transform": {
+                                                        "$id": 78,
+                                                        "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                        "_localPosition": {
+                                                          "X": 0.061030015F,
+                                                          "Y": -4.6185276E-16F,
+                                                          "Z": 2.1316282E-16F
+                                                        },
+                                                        "_localScale": {
+                                                          "X": 1F,
+                                                          "Y": 1F,
+                                                          "Z": 1F
+                                                        },
+                                                        "_localRotation": {
+                                                          "X": 0F,
+                                                          "Y": -0F,
+                                                          "Z": -0F,
+                                                          "W": 1F
+                                                        }
+                                                      },
+                                                      "Components": [
+
+                                                      ],
+                                                      "Children": [
+
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "$id": 79,
+                                          "Name": "jointItemL",
+                                          "AssetPath": "",
+                                          "Identifier": "424bb69e-350b-492c-b482-2337c869c3f1",
+                                          "Static": 0B,
+                                          "Enabled": 1B,
+                                          "EnabledInHierarchy": 1B,
+                                          "TagIndex": 0,
+                                          "LayerIndex": 0,
+                                          "HideFlags": 0,
+                                          "Transform": {
+                                            "$id": 80,
+                                            "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                            "_localPosition": {
+                                              "X": 0.10396649F,
+                                              "Y": 0.01610907F,
+                                              "Z": 0.032605357F
+                                            },
+                                            "_localScale": {
+                                              "X": 1F,
+                                              "Y": 1F,
+                                              "Z": 1F
+                                            },
+                                            "_localRotation": {
+                                              "X": -0.059398778F,
+                                              "Y": 0.63786286F,
+                                              "Z": 0.09944003F,
+                                              "W": 0.76138985F
+                                            }
+                                          },
+                                          "Components": [
+
+                                          ],
+                                          "Children": [
+
+                                          ]
+                                        },
+                                        {
+                                          "$id": 81,
+                                          "Name": "MiddleFinger1_L",
+                                          "AssetPath": "",
+                                          "Identifier": "b94639b1-5689-4834-b934-13e9cbf5c5bb",
+                                          "Static": 0B,
+                                          "Enabled": 1B,
+                                          "EnabledInHierarchy": 1B,
+                                          "TagIndex": 0,
+                                          "LayerIndex": 0,
+                                          "HideFlags": 0,
+                                          "Transform": {
+                                            "$id": 82,
+                                            "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                            "_localPosition": {
+                                              "X": 0.07288831F,
+                                              "Y": -8.171241E-16F,
+                                              "Z": -9.947598E-16F
+                                            },
+                                            "_localScale": {
+                                              "X": 1F,
+                                              "Y": 1F,
+                                              "Z": 1F
+                                            },
+                                            "_localRotation": {
+                                              "X": -0.10006917F,
+                                              "Y": -0.11862022F,
+                                              "Z": 0.054529145F,
+                                              "W": 0.98637825F
+                                            }
+                                          },
+                                          "Components": [
+
+                                          ],
+                                          "Children": [
+                                            {
+                                              "$id": 83,
+                                              "Name": "MiddleFinger2_L",
+                                              "AssetPath": "",
+                                              "Identifier": "5496449a-139e-4119-b161-e57dfef9fb16",
+                                              "Static": 0B,
+                                              "Enabled": 1B,
+                                              "EnabledInHierarchy": 1B,
+                                              "TagIndex": 0,
+                                              "LayerIndex": 0,
+                                              "HideFlags": 0,
+                                              "Transform": {
+                                                "$id": 84,
+                                                "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                "_localPosition": {
+                                                  "X": 0.083279505F,
+                                                  "Y": -7.81597E-16F,
+                                                  "Z": -2.842171E-16F
+                                                },
+                                                "_localScale": {
+                                                  "X": 1F,
+                                                  "Y": 1F,
+                                                  "Z": 1F
+                                                },
+                                                "_localRotation": {
+                                                  "X": 0.010523199F,
+                                                  "Y": -0.059490137F,
+                                                  "Z": -0.0028070924F,
+                                                  "W": 0.9981695F
+                                                }
+                                              },
+                                              "Components": [
+
+                                              ],
+                                              "Children": [
+                                                {
+                                                  "$id": 85,
+                                                  "Name": "MiddleFinger3_L",
+                                                  "AssetPath": "",
+                                                  "Identifier": "cc6c66df-f9c9-44ea-87c4-23fbf2e361cb",
+                                                  "Static": 0B,
+                                                  "Enabled": 1B,
+                                                  "EnabledInHierarchy": 1B,
+                                                  "TagIndex": 0,
+                                                  "LayerIndex": 0,
+                                                  "HideFlags": 0,
+                                                  "Transform": {
+                                                    "$id": 86,
+                                                    "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                    "_localPosition": {
+                                                      "X": 0.045529593F,
+                                                      "Y": -2.0428103E-16F,
+                                                      "Z": -9.237055E-16F
+                                                    },
+                                                    "_localScale": {
+                                                      "X": 1F,
+                                                      "Y": 1F,
+                                                      "Z": 1F
+                                                    },
+                                                    "_localRotation": {
+                                                      "X": 0.0021099998F,
+                                                      "Y": 0.0064382595F,
+                                                      "Z": -0.002075803F,
+                                                      "W": 0.9999749F
+                                                    }
+                                                  },
+                                                  "Components": [
+
+                                                  ],
+                                                  "Children": [
+                                                    {
+                                                      "$id": 87,
+                                                      "Name": "MiddleFinger4_L",
+                                                      "AssetPath": "",
+                                                      "Identifier": "b48f9875-cb4b-4320-adcf-1b211b8ef5e0",
+                                                      "Static": 0B,
+                                                      "Enabled": 1B,
+                                                      "EnabledInHierarchy": 1B,
+                                                      "TagIndex": 0,
+                                                      "LayerIndex": 0,
+                                                      "HideFlags": 0,
+                                                      "Transform": {
+                                                        "$id": 88,
+                                                        "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                        "_localPosition": {
+                                                          "X": 0.06743175F,
+                                                          "Y": -4.52971E-16F,
+                                                          "Z": -7.105427E-16F
+                                                        },
+                                                        "_localScale": {
+                                                          "X": 1F,
+                                                          "Y": 1F,
+                                                          "Z": 1F
+                                                        },
+                                                        "_localRotation": {
+                                                          "X": 0F,
+                                                          "Y": -0F,
+                                                          "Z": -0F,
+                                                          "W": 1F
+                                                        }
+                                                      },
+                                                      "Components": [
+
+                                                      ],
+                                                      "Children": [
+
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "$id": 89,
+                                          "Name": "PinkyFinger1_L",
+                                          "AssetPath": "",
+                                          "Identifier": "0edbb843-7d25-4652-b8ec-10711ff312d6",
+                                          "Static": 0B,
+                                          "Enabled": 1B,
+                                          "EnabledInHierarchy": 1B,
+                                          "TagIndex": 0,
+                                          "LayerIndex": 0,
+                                          "HideFlags": 0,
+                                          "Transform": {
+                                            "$id": 90,
+                                            "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                            "_localPosition": {
+                                              "X": 0.05319827F,
+                                              "Y": 0.03986721F,
+                                              "Z": -0.01331327F
+                                            },
+                                            "_localScale": {
+                                              "X": 1F,
+                                              "Y": 1F,
+                                              "Z": 1F
+                                            },
+                                            "_localRotation": {
+                                              "X": -0.0005595941F,
+                                              "Y": -0.008467562F,
+                                              "Z": 0.26185092F,
+                                              "W": 0.965071F
+                                            }
+                                          },
+                                          "Components": [
+
+                                          ],
+                                          "Children": [
+                                            {
+                                              "$id": 91,
+                                              "Name": "PinkyFinger2_L",
+                                              "AssetPath": "",
+                                              "Identifier": "26e335a4-1fe7-4319-adad-05eb8fa8b88f",
+                                              "Static": 0B,
+                                              "Enabled": 1B,
+                                              "EnabledInHierarchy": 1B,
+                                              "TagIndex": 0,
+                                              "LayerIndex": 0,
+                                              "HideFlags": 0,
+                                              "Transform": {
+                                                "$id": 92,
+                                                "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                "_localPosition": {
+                                                  "X": 0.065166436F,
+                                                  "Y": -1.1013412E-15F,
+                                                  "Z": -1.2789769E-15F
+                                                },
+                                                "_localScale": {
+                                                  "X": 1F,
+                                                  "Y": 1F,
+                                                  "Z": 1F
+                                                },
+                                                "_localRotation": {
+                                                  "X": 0.03338802F,
+                                                  "Y": -0.070882834F,
+                                                  "Z": 0.00080835714F,
+                                                  "W": 0.99692535F
+                                                }
+                                              },
+                                              "Components": [
+
+                                              ],
+                                              "Children": [
+                                                {
+                                                  "$id": 93,
+                                                  "Name": "PinkyFinger3_L",
+                                                  "AssetPath": "",
+                                                  "Identifier": "f7a6b9bb-9469-445b-b1ec-040bce6d22e7",
+                                                  "Static": 0B,
+                                                  "Enabled": 1B,
+                                                  "EnabledInHierarchy": 1B,
+                                                  "TagIndex": 0,
+                                                  "LayerIndex": 0,
+                                                  "HideFlags": 0,
+                                                  "Transform": {
+                                                    "$id": 94,
+                                                    "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                    "_localPosition": {
+                                                      "X": 0.03599162F,
+                                                      "Y": -2.842171E-16F,
+                                                      "Z": 2.1316282E-16F
+                                                    },
+                                                    "_localScale": {
+                                                      "X": 1F,
+                                                      "Y": 1F,
+                                                      "Z": 1F
+                                                    },
+                                                    "_localRotation": {
+                                                      "X": 0.02203509F,
+                                                      "Y": -0.010028282F,
+                                                      "Z": -0.013334418F,
+                                                      "W": 0.999618F
+                                                    }
+                                                  },
+                                                  "Components": [
+
+                                                  ],
+                                                  "Children": [
+                                                    {
+                                                      "$id": 95,
+                                                      "Name": "PinkyFinger4_L",
+                                                      "AssetPath": "",
+                                                      "Identifier": "62ee6fba-8911-4561-b2b2-a8a3c91e4233",
+                                                      "Static": 0B,
+                                                      "Enabled": 1B,
+                                                      "EnabledInHierarchy": 1B,
+                                                      "TagIndex": 0,
+                                                      "LayerIndex": 0,
+                                                      "HideFlags": 0,
+                                                      "Transform": {
+                                                        "$id": 96,
+                                                        "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                        "_localPosition": {
+                                                          "X": 0.050047856F,
+                                                          "Y": -5.8619773E-16F,
+                                                          "Z": 2.1316282E-16F
+                                                        },
+                                                        "_localScale": {
+                                                          "X": 1F,
+                                                          "Y": 1F,
+                                                          "Z": 1F
+                                                        },
+                                                        "_localRotation": {
+                                                          "X": 0F,
+                                                          "Y": -0F,
+                                                          "Z": -0F,
+                                                          "W": 1F
+                                                        }
+                                                      },
+                                                      "Components": [
+
+                                                      ],
+                                                      "Children": [
+
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "$id": 97,
+                                          "Name": "RingFinger1_L",
+                                          "AssetPath": "",
+                                          "Identifier": "582ce4f1-3520-444d-ac08-c0e581bf3bda",
+                                          "Static": 0B,
+                                          "Enabled": 1B,
+                                          "EnabledInHierarchy": 1B,
+                                          "TagIndex": 0,
+                                          "LayerIndex": 0,
+                                          "HideFlags": 0,
+                                          "Transform": {
+                                            "$id": 98,
+                                            "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                            "_localPosition": {
+                                              "X": 0.062443532F,
+                                              "Y": 0.023137888F,
+                                              "Z": -0.0065158354F
+                                            },
+                                            "_localScale": {
+                                              "X": 1F,
+                                              "Y": 1F,
+                                              "Z": 1F
+                                            },
+                                            "_localRotation": {
+                                              "X": -0.15787797F,
+                                              "Y": -0.09439895F,
+                                              "Z": 0.10830892F,
+                                              "W": 0.97695065F
+                                            }
+                                          },
+                                          "Components": [
+
+                                          ],
+                                          "Children": [
+                                            {
+                                              "$id": 99,
+                                              "Name": "RingFinger2_L",
+                                              "AssetPath": "",
+                                              "Identifier": "e78caa99-e7b4-4a99-8cc4-a86c3dfa400a",
+                                              "Static": 0B,
+                                              "Enabled": 1B,
+                                              "EnabledInHierarchy": 1B,
+                                              "TagIndex": 0,
+                                              "LayerIndex": 0,
+                                              "HideFlags": 0,
+                                              "Transform": {
+                                                "$id": 100,
+                                                "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                "_localPosition": {
+                                                  "X": 0.07890594F,
+                                                  "Y": -4.2632563E-16F,
+                                                  "Z": 2.842171E-16F
+                                                },
+                                                "_localScale": {
+                                                  "X": 1F,
+                                                  "Y": 1F,
+                                                  "Z": 1F
+                                                },
+                                                "_localRotation": {
+                                                  "X": 0.005150866F,
+                                                  "Y": -0.045071542F,
+                                                  "Z": -0.0115739135F,
+                                                  "W": 0.99890345F
+                                                }
+                                              },
+                                              "Components": [
+
+                                              ],
+                                              "Children": [
+                                                {
+                                                  "$id": 101,
+                                                  "Name": "RingFinger3_L",
+                                                  "AssetPath": "",
+                                                  "Identifier": "06459466-68db-4825-83ed-6af34a166c6a",
+                                                  "Static": 0B,
+                                                  "Enabled": 1B,
+                                                  "EnabledInHierarchy": 1B,
+                                                  "TagIndex": 0,
+                                                  "LayerIndex": 0,
+                                                  "HideFlags": 0,
+                                                  "Transform": {
+                                                    "$id": 102,
+                                                    "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                    "_localPosition": {
+                                                      "X": 0.04131529F,
+                                                      "Y": -4.0856205E-16F,
+                                                      "Z": -5.684342E-16F
+                                                    },
+                                                    "_localScale": {
+                                                      "X": 1F,
+                                                      "Y": 1F,
+                                                      "Z": 1F
+                                                    },
+                                                    "_localRotation": {
+                                                      "X": 0.03403763F,
+                                                      "Y": -0.015665518F,
+                                                      "Z": -0.005778339F,
+                                                      "W": 0.9992811F
+                                                    }
+                                                  },
+                                                  "Components": [
+
+                                                  ],
+                                                  "Children": [
+                                                    {
+                                                      "$id": 103,
+                                                      "Name": "RingFinger4_L",
+                                                      "AssetPath": "",
+                                                      "Identifier": "3e944701-bca0-4625-82c1-bf07888611c5",
+                                                      "Static": 0B,
+                                                      "Enabled": 1B,
+                                                      "EnabledInHierarchy": 1B,
+                                                      "TagIndex": 0,
+                                                      "LayerIndex": 0,
+                                                      "HideFlags": 0,
+                                                      "Transform": {
+                                                        "$id": 104,
+                                                        "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                        "_localPosition": {
+                                                          "X": 0.061120808F,
+                                                          "Y": -6.5725204E-16F,
+                                                          "Z": 2.1316282E-16F
+                                                        },
+                                                        "_localScale": {
+                                                          "X": 1F,
+                                                          "Y": 1F,
+                                                          "Z": 1F
+                                                        },
+                                                        "_localRotation": {
+                                                          "X": 0F,
+                                                          "Y": -0F,
+                                                          "Z": -0F,
+                                                          "W": 1F
+                                                        }
+                                                      },
+                                                      "Components": [
+
+                                                      ],
+                                                      "Children": [
+
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "$id": 105,
+                                          "Name": "ThumbFinger1_L",
+                                          "AssetPath": "",
+                                          "Identifier": "0dceed76-839a-4b94-86df-5bc8d54952d2",
+                                          "Static": 0B,
+                                          "Enabled": 1B,
+                                          "EnabledInHierarchy": 1B,
+                                          "TagIndex": 0,
+                                          "LayerIndex": 0,
+                                          "HideFlags": 0,
+                                          "Transform": {
+                                            "$id": 106,
+                                            "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                            "_localPosition": {
+                                              "X": 0.042056818F,
+                                              "Y": -0.044124443F,
+                                              "Z": 0.014977696F
+                                            },
+                                            "_localScale": {
+                                              "X": 1F,
+                                              "Y": 1F,
+                                              "Z": 1F
+                                            },
+                                            "_localRotation": {
+                                              "X": -0.6979198F,
+                                              "Y": 0.08713726F,
+                                              "Z": -0.30485645F,
+                                              "W": 0.64216644F
+                                            }
+                                          },
+                                          "Components": [
+
+                                          ],
+                                          "Children": [
+                                            {
+                                              "$id": 107,
+                                              "Name": "ThumbFinger2_L",
+                                              "AssetPath": "",
+                                              "Identifier": "b36f5808-fef1-44e3-970d-4550a36a0743",
+                                              "Static": 0B,
+                                              "Enabled": 1B,
+                                              "EnabledInHierarchy": 1B,
+                                              "TagIndex": 0,
+                                              "LayerIndex": 0,
+                                              "HideFlags": 0,
+                                              "Transform": {
+                                                "$id": 108,
+                                                "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                "_localPosition": {
+                                                  "X": 0.050741795F,
+                                                  "Y": 8.5265126E-16F,
+                                                  "Z": -2.842171E-16F
+                                                },
+                                                "_localScale": {
+                                                  "X": 1F,
+                                                  "Y": 1F,
+                                                  "Z": 1F
+                                                },
+                                                "_localRotation": {
+                                                  "X": 0.053536218F,
+                                                  "Y": -0.30416772F,
+                                                  "Z": -0.031183667F,
+                                                  "W": 0.95060164F
+                                                }
+                                              },
+                                              "Components": [
+
+                                              ],
+                                              "Children": [
+                                                {
+                                                  "$id": 109,
+                                                  "Name": "ThumbFinger3_L",
+                                                  "AssetPath": "",
+                                                  "Identifier": "de09457d-b8b3-43e3-9e9d-77535c8cb486",
+                                                  "Static": 0B,
+                                                  "Enabled": 1B,
+                                                  "EnabledInHierarchy": 1B,
+                                                  "TagIndex": 0,
+                                                  "LayerIndex": 0,
+                                                  "HideFlags": 0,
+                                                  "Transform": {
+                                                    "$id": 110,
+                                                    "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                    "_localPosition": {
+                                                      "X": 0.042776696F,
+                                                      "Y": 4.973799E-16F,
+                                                      "Z": -7.81597E-16F
+                                                    },
+                                                    "_localScale": {
+                                                      "X": 1F,
+                                                      "Y": 1F,
+                                                      "Z": 1F
+                                                    },
+                                                    "_localRotation": {
+                                                      "X": 0.039762463F,
+                                                      "Y": -0.06195172F,
+                                                      "Z": -0.017987298F,
+                                                      "W": 0.99712455F
+                                                    }
+                                                  },
+                                                  "Components": [
+
+                                                  ],
+                                                  "Children": [
+                                                    {
+                                                      "$id": 111,
+                                                      "Name": "ThumbFinger4_L",
+                                                      "AssetPath": "",
+                                                      "Identifier": "e44df1b2-58d0-4f3d-8aae-a836b25cc9fe",
+                                                      "Static": 0B,
+                                                      "Enabled": 1B,
+                                                      "EnabledInHierarchy": 1B,
+                                                      "TagIndex": 0,
+                                                      "LayerIndex": 0,
+                                                      "HideFlags": 0,
+                                                      "Transform": {
+                                                        "$id": 112,
+                                                        "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                        "_localPosition": {
+                                                          "X": 0.03183639F,
+                                                          "Y": -1.7763567E-16F,
+                                                          "Z": -2.842171E-16F
+                                                        },
+                                                        "_localScale": {
+                                                          "X": 1F,
+                                                          "Y": 1F,
+                                                          "Z": 1F
+                                                        },
+                                                        "_localRotation": {
+                                                          "X": 0F,
+                                                          "Y": -0F,
+                                                          "Z": -0F,
+                                                          "W": 1F
+                                                        }
+                                                      },
+                                                      "Components": [
+
+                                                      ],
+                                                      "Children": [
+
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "$id": 113,
+                          "Name": "Scapula_R",
+                          "AssetPath": "",
+                          "Identifier": "cc21f4a6-0f0a-4909-9c1b-55e51c823e36",
+                          "Static": 0B,
+                          "Enabled": 1B,
+                          "EnabledInHierarchy": 1B,
+                          "TagIndex": 0,
+                          "LayerIndex": 0,
+                          "HideFlags": 0,
+                          "Transform": {
+                            "$id": 114,
+                            "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                            "_localPosition": {
+                              "X": -0.23794979F,
+                              "Y": 0.05692692F,
+                              "Z": -0.042496867F
+                            },
+                            "_localScale": {
+                              "X": 1F,
+                              "Y": 1F,
+                              "Z": 1F
+                            },
+                            "_localRotation": {
+                              "X": -0.021006577F,
+                              "Y": -0.7098242F,
+                              "Z": -0.018961664F,
+                              "W": 0.7038103F
+                            }
+                          },
+                          "Components": [
+
+                          ],
+                          "Children": [
+                            {
+                              "$id": 115,
+                              "Name": "jnt_shoulder_R",
+                              "AssetPath": "",
+                              "Identifier": "934d71b0-039f-4d72-ad26-38215422d63f",
+                              "Static": 0B,
+                              "Enabled": 1B,
+                              "EnabledInHierarchy": 1B,
+                              "TagIndex": 0,
+                              "LayerIndex": 0,
+                              "HideFlags": 0,
+                              "Transform": {
+                                "$id": 116,
+                                "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                "_localPosition": {
+                                  "X": -0.17974144F,
+                                  "Y": -0.0007678021F,
+                                  "Z": 0.027059209F
+                                },
+                                "_localScale": {
+                                  "X": 1F,
+                                  "Y": 1F,
+                                  "Z": 1F
+                                },
+                                "_localRotation": {
+                                  "X": 0.5924794F,
+                                  "Y": 0.4163169F,
+                                  "Z": -0.39824152F,
+                                  "W": 0.56307393F
+                                }
+                              },
+                              "Components": [
+
+                              ],
+                              "Children": [
+                                {
+                                  "$id": 117,
+                                  "Name": "jnt_shoulderEnd_R",
+                                  "AssetPath": "",
+                                  "Identifier": "9f003761-8efe-46cc-a66a-eb6437d7a488",
+                                  "Static": 0B,
+                                  "Enabled": 1B,
+                                  "EnabledInHierarchy": 1B,
+                                  "TagIndex": 0,
+                                  "LayerIndex": 0,
+                                  "HideFlags": 0,
+                                  "Transform": {
+                                    "$id": 118,
+                                    "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                    "_localPosition": {
+                                      "X": -0.12461457F,
+                                      "Y": -0.014447781F,
+                                      "Z": 9.044987E-15F
+                                    },
+                                    "_localScale": {
+                                      "X": 1F,
+                                      "Y": 1F,
+                                      "Z": 1F
+                                    },
+                                    "_localRotation": {
+                                      "X": 0F,
+                                      "Y": -0F,
+                                      "Z": -0F,
+                                      "W": 1F
+                                    }
+                                  },
+                                  "Components": [
+
+                                  ],
+                                  "Children": [
+
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "$id": 119,
+                              "Name": "Shoulder_R",
+                              "AssetPath": "",
+                              "Identifier": "ef181dee-0c25-47dc-8151-e07fe12dd551",
+                              "Static": 0B,
+                              "Enabled": 1B,
+                              "EnabledInHierarchy": 1B,
+                              "TagIndex": 0,
+                              "LayerIndex": 0,
+                              "HideFlags": 0,
+                              "Transform": {
+                                "$id": 120,
+                                "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                "_localPosition": {
+                                  "X": -0.2619307F,
+                                  "Y": 0.0015063199F,
+                                  "Z": 6.12351E-05F
+                                },
+                                "_localScale": {
+                                  "X": 1F,
+                                  "Y": 1F,
+                                  "Z": 1F
+                                },
+                                "_localRotation": {
+                                  "X": 0.060262334F,
+                                  "Y": -0.53237045F,
+                                  "Z": -0.06620908F,
+                                  "W": 0.8417639F
+                                }
+                              },
+                              "Components": [
+
+                              ],
+                              "Children": [
+                                {
+                                  "$id": 121,
+                                  "Name": "Elbow_R",
+                                  "AssetPath": "",
+                                  "Identifier": "b505934a-a837-4c23-80c3-5c6d29ebe7ce",
+                                  "Static": 0B,
+                                  "Enabled": 1B,
+                                  "EnabledInHierarchy": 1B,
+                                  "TagIndex": 0,
+                                  "LayerIndex": 0,
+                                  "HideFlags": 0,
+                                  "Transform": {
+                                    "$id": 122,
+                                    "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                    "_localPosition": {
+                                      "X": -0.3400379F,
+                                      "Y": 9.592326E-16F,
+                                      "Z": 0F
+                                    },
+                                    "_localScale": {
+                                      "X": 1F,
+                                      "Y": 1F,
+                                      "Z": 1F
+                                    },
+                                    "_localRotation": {
+                                      "X": 2.0184313E-16F,
+                                      "Y": 7.780101E-18F,
+                                      "Z": -0.04851856F,
+                                      "W": 0.99882233F
+                                    }
+                                  },
+                                  "Components": [
+
+                                  ],
+                                  "Children": [
+                                    {
+                                      "$id": 123,
+                                      "Name": "Wrist_R",
+                                      "AssetPath": "",
+                                      "Identifier": "0ab50964-1358-46b4-84ef-d7f9cb7188c8",
+                                      "Static": 0B,
+                                      "Enabled": 1B,
+                                      "EnabledInHierarchy": 1B,
+                                      "TagIndex": 0,
+                                      "LayerIndex": 0,
+                                      "HideFlags": 0,
+                                      "Transform": {
+                                        "$id": 124,
+                                        "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                        "_localPosition": {
+                                          "X": -0.33566338F,
+                                          "Y": -2.4868996E-16F,
+                                          "Z": 7.105427E-16F
+                                        },
+                                        "_localScale": {
+                                          "X": 1F,
+                                          "Y": 1F,
+                                          "Z": 1F
+                                        },
+                                        "_localRotation": {
+                                          "X": -0.026119614F,
+                                          "Y": -0.17729819F,
+                                          "Z": -0.028068818F,
+                                          "W": 0.98341F
+                                        }
+                                      },
+                                      "Components": [
+
+                                      ],
+                                      "Children": [
+                                        {
+                                          "$id": 125,
+                                          "Name": "IndexFinger1_R",
+                                          "AssetPath": "",
+                                          "Identifier": "0c0964ff-fc02-4cef-aa28-6340b90ee44e",
+                                          "Static": 0B,
+                                          "Enabled": 1B,
+                                          "EnabledInHierarchy": 1B,
+                                          "TagIndex": 0,
+                                          "LayerIndex": 0,
+                                          "HideFlags": 0,
+                                          "Transform": {
+                                            "$id": 126,
+                                            "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                            "_localPosition": {
+                                              "X": -0.065547295F,
+                                              "Y": 0.027817244F,
+                                              "Z": -0.002698275F
+                                            },
+                                            "_localScale": {
+                                              "X": 1F,
+                                              "Y": 1F,
+                                              "Z": 1F
+                                            },
+                                            "_localRotation": {
+                                              "X": -0.1828173F,
+                                              "Y": -0.13543968F,
+                                              "Z": -0.028293228F,
+                                              "W": 0.9733619F
+                                            }
+                                          },
+                                          "Components": [
+
+                                          ],
+                                          "Children": [
+                                            {
+                                              "$id": 127,
+                                              "Name": "IndexFinger2_R",
+                                              "AssetPath": "",
+                                              "Identifier": "922365b1-3eb6-4b73-9d79-d9a123673fa1",
+                                              "Static": 0B,
+                                              "Enabled": 1B,
+                                              "EnabledInHierarchy": 1B,
+                                              "TagIndex": 0,
+                                              "LayerIndex": 0,
+                                              "HideFlags": 0,
+                                              "Transform": {
+                                                "$id": 128,
+                                                "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                "_localPosition": {
+                                                  "X": -0.079894654F,
+                                                  "Y": -1.5987211E-16F,
+                                                  "Z": 7.105427E-17F
+                                                },
+                                                "_localScale": {
+                                                  "X": 1F,
+                                                  "Y": 1F,
+                                                  "Z": 1F
+                                                },
+                                                "_localRotation": {
+                                                  "X": 0.007973559F,
+                                                  "Y": -0.011365359F,
+                                                  "Z": 0.011858156F,
+                                                  "W": 0.99983335F
+                                                }
+                                              },
+                                              "Components": [
+
+                                              ],
+                                              "Children": [
+                                                {
+                                                  "$id": 129,
+                                                  "Name": "IndexFinger3_R",
+                                                  "AssetPath": "",
+                                                  "Identifier": "d6088554-2760-4816-992a-049d359476a8",
+                                                  "Static": 0B,
+                                                  "Enabled": 1B,
+                                                  "EnabledInHierarchy": 1B,
+                                                  "TagIndex": 0,
+                                                  "LayerIndex": 0,
+                                                  "HideFlags": 0,
+                                                  "Transform": {
+                                                    "$id": 130,
+                                                    "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                    "_localPosition": {
+                                                      "X": -0.04350604F,
+                                                      "Y": -7.105427E-17F,
+                                                      "Z": -2.842171E-16F
+                                                    },
+                                                    "_localScale": {
+                                                      "X": 1F,
+                                                      "Y": 1F,
+                                                      "Z": 1F
+                                                    },
+                                                    "_localRotation": {
+                                                      "X": 0.0011810423F,
+                                                      "Y": -0.042477854F,
+                                                      "Z": -0.017566992F,
+                                                      "W": 0.99894226F
+                                                    }
+                                                  },
+                                                  "Components": [
+
+                                                  ],
+                                                  "Children": [
+                                                    {
+                                                      "$id": 131,
+                                                      "Name": "IndexFinger4_R",
+                                                      "AssetPath": "",
+                                                      "Identifier": "223e8b3d-e4d5-4ee3-9fe8-e836f19e25c2",
+                                                      "Static": 0B,
+                                                      "Enabled": 1B,
+                                                      "EnabledInHierarchy": 1B,
+                                                      "TagIndex": 0,
+                                                      "LayerIndex": 0,
+                                                      "HideFlags": 0,
+                                                      "Transform": {
+                                                        "$id": 132,
+                                                        "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                        "_localPosition": {
+                                                          "X": -0.061030015F,
+                                                          "Y": 8.8817837E-17F,
+                                                          "Z": -4.2632563E-16F
+                                                        },
+                                                        "_localScale": {
+                                                          "X": 1F,
+                                                          "Y": 1F,
+                                                          "Z": 1F
+                                                        },
+                                                        "_localRotation": {
+                                                          "X": 0F,
+                                                          "Y": -0F,
+                                                          "Z": -0F,
+                                                          "W": 1F
+                                                        }
+                                                      },
+                                                      "Components": [
+
+                                                      ],
+                                                      "Children": [
+
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "$id": 133,
+                                          "Name": "jointItemR",
+                                          "AssetPath": "",
+                                          "Identifier": "cbcf3e1d-0bf4-4641-ba75-2472d863e0c9",
+                                          "Static": 0B,
+                                          "Enabled": 1B,
+                                          "EnabledInHierarchy": 1B,
+                                          "TagIndex": 0,
+                                          "LayerIndex": 0,
+                                          "HideFlags": 0,
+                                          "Transform": {
+                                            "$id": 134,
+                                            "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                            "_localPosition": {
+                                              "X": -0.10396648F,
+                                              "Y": -0.016109133F,
+                                              "Z": -0.032605343F
+                                            },
+                                            "_localScale": {
+                                              "X": 1F,
+                                              "Y": 1F,
+                                              "Z": 1F
+                                            },
+                                            "_localRotation": {
+                                              "X": -0.011271839F,
+                                              "Y": -0.7969319F,
+                                              "Z": 0.1396105F,
+                                              "W": 0.58760655F
+                                            }
+                                          },
+                                          "Components": [
+
+                                          ],
+                                          "Children": [
+
+                                          ]
+                                        },
+                                        {
+                                          "$id": 135,
+                                          "Name": "MiddleFinger1_R",
+                                          "AssetPath": "",
+                                          "Identifier": "e4be8bab-dbd4-4949-a67b-c9a4ed37f59e",
+                                          "Static": 0B,
+                                          "Enabled": 1B,
+                                          "EnabledInHierarchy": 1B,
+                                          "TagIndex": 0,
+                                          "LayerIndex": 0,
+                                          "HideFlags": 0,
+                                          "Transform": {
+                                            "$id": 136,
+                                            "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                            "_localPosition": {
+                                              "X": -0.07288831F,
+                                              "Y": 3.907985E-16F,
+                                              "Z": 9.947598E-16F
+                                            },
+                                            "_localScale": {
+                                              "X": 1F,
+                                              "Y": 1F,
+                                              "Z": 1F
+                                            },
+                                            "_localRotation": {
+                                              "X": -0.10006917F,
+                                              "Y": -0.11862022F,
+                                              "Z": 0.054529145F,
+                                              "W": 0.98637825F
+                                            }
+                                          },
+                                          "Components": [
+
+                                          ],
+                                          "Children": [
+                                            {
+                                              "$id": 137,
+                                              "Name": "MiddleFinger2_R",
+                                              "AssetPath": "",
+                                              "Identifier": "7ebdd66f-3cda-41fe-b332-6a876393d366",
+                                              "Static": 0B,
+                                              "Enabled": 1B,
+                                              "EnabledInHierarchy": 1B,
+                                              "TagIndex": 0,
+                                              "LayerIndex": 0,
+                                              "HideFlags": 0,
+                                              "Transform": {
+                                                "$id": 138,
+                                                "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                "_localPosition": {
+                                                  "X": -0.083279505F,
+                                                  "Y": 2.220446E-16F,
+                                                  "Z": 1.4210854E-16F
+                                                },
+                                                "_localScale": {
+                                                  "X": 1F,
+                                                  "Y": 1F,
+                                                  "Z": 1F
+                                                },
+                                                "_localRotation": {
+                                                  "X": 0.010523199F,
+                                                  "Y": -0.059490137F,
+                                                  "Z": -0.0028070924F,
+                                                  "W": 0.9981695F
+                                                }
+                                              },
+                                              "Components": [
+
+                                              ],
+                                              "Children": [
+                                                {
+                                                  "$id": 139,
+                                                  "Name": "MiddleFinger3_R",
+                                                  "AssetPath": "",
+                                                  "Identifier": "a91f7f96-3d69-4507-911b-929d923c5823",
+                                                  "Static": 0B,
+                                                  "Enabled": 1B,
+                                                  "EnabledInHierarchy": 1B,
+                                                  "TagIndex": 0,
+                                                  "LayerIndex": 0,
+                                                  "HideFlags": 0,
+                                                  "Transform": {
+                                                    "$id": 140,
+                                                    "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                    "_localPosition": {
+                                                      "X": -0.045529593F,
+                                                      "Y": 1.7763568E-17F,
+                                                      "Z": 9.237055E-16F
+                                                    },
+                                                    "_localScale": {
+                                                      "X": 1F,
+                                                      "Y": 1F,
+                                                      "Z": 1F
+                                                    },
+                                                    "_localRotation": {
+                                                      "X": 0.0021099998F,
+                                                      "Y": 0.0064382595F,
+                                                      "Z": -0.002075803F,
+                                                      "W": 0.9999749F
+                                                    }
+                                                  },
+                                                  "Components": [
+
+                                                  ],
+                                                  "Children": [
+                                                    {
+                                                      "$id": 141,
+                                                      "Name": "MiddleFinger4_R",
+                                                      "AssetPath": "",
+                                                      "Identifier": "4990cf2c-4368-4343-bf4b-eb9157d7edad",
+                                                      "Static": 0B,
+                                                      "Enabled": 1B,
+                                                      "EnabledInHierarchy": 1B,
+                                                      "TagIndex": 0,
+                                                      "LayerIndex": 0,
+                                                      "HideFlags": 0,
+                                                      "Transform": {
+                                                        "$id": 142,
+                                                        "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                        "_localPosition": {
+                                                          "X": -0.06743175F,
+                                                          "Y": 7.9936054E-17F,
+                                                          "Z": 4.2632563E-16F
+                                                        },
+                                                        "_localScale": {
+                                                          "X": 1F,
+                                                          "Y": 1F,
+                                                          "Z": 1F
+                                                        },
+                                                        "_localRotation": {
+                                                          "X": 0F,
+                                                          "Y": -0F,
+                                                          "Z": -0F,
+                                                          "W": 1F
+                                                        }
+                                                      },
+                                                      "Components": [
+
+                                                      ],
+                                                      "Children": [
+
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "$id": 143,
+                                          "Name": "PinkyFinger1_R",
+                                          "AssetPath": "",
+                                          "Identifier": "6b64b86f-91c7-44fd-8116-e8ce48b1f7b0",
+                                          "Static": 0B,
+                                          "Enabled": 1B,
+                                          "EnabledInHierarchy": 1B,
+                                          "TagIndex": 0,
+                                          "LayerIndex": 0,
+                                          "HideFlags": 0,
+                                          "Transform": {
+                                            "$id": 144,
+                                            "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                            "_localPosition": {
+                                              "X": -0.05319827F,
+                                              "Y": -0.03986721F,
+                                              "Z": 0.01331327F
+                                            },
+                                            "_localScale": {
+                                              "X": 1F,
+                                              "Y": 1F,
+                                              "Z": 1F
+                                            },
+                                            "_localRotation": {
+                                              "X": -0.0005595941F,
+                                              "Y": -0.008467562F,
+                                              "Z": 0.26185092F,
+                                              "W": 0.965071F
+                                            }
+                                          },
+                                          "Components": [
+
+                                          ],
+                                          "Children": [
+                                            {
+                                              "$id": 145,
+                                              "Name": "PinkyFinger2_R",
+                                              "AssetPath": "",
+                                              "Identifier": "3d1a8718-b22c-4b0b-9e92-b121b450bfce",
+                                              "Static": 0B,
+                                              "Enabled": 1B,
+                                              "EnabledInHierarchy": 1B,
+                                              "TagIndex": 0,
+                                              "LayerIndex": 0,
+                                              "HideFlags": 0,
+                                              "Transform": {
+                                                "$id": 146,
+                                                "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                "_localPosition": {
+                                                  "X": -0.065166436F,
+                                                  "Y": 5.32907E-16F,
+                                                  "Z": 7.105427E-16F
+                                                },
+                                                "_localScale": {
+                                                  "X": 1F,
+                                                  "Y": 1F,
+                                                  "Z": 1F
+                                                },
+                                                "_localRotation": {
+                                                  "X": 0.03338802F,
+                                                  "Y": -0.070882834F,
+                                                  "Z": 0.00080835714F,
+                                                  "W": 0.99692535F
+                                                }
+                                              },
+                                              "Components": [
+
+                                              ],
+                                              "Children": [
+                                                {
+                                                  "$id": 147,
+                                                  "Name": "PinkyFinger3_R",
+                                                  "AssetPath": "",
+                                                  "Identifier": "387107dd-0801-425d-b935-e481ab6a4e2b",
+                                                  "Static": 0B,
+                                                  "Enabled": 1B,
+                                                  "EnabledInHierarchy": 1B,
+                                                  "TagIndex": 0,
+                                                  "LayerIndex": 0,
+                                                  "HideFlags": 0,
+                                                  "Transform": {
+                                                    "$id": 148,
+                                                    "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                    "_localPosition": {
+                                                      "X": -0.03599162F,
+                                                      "Y": -1.4210854E-16F,
+                                                      "Z": -7.105427E-17F
+                                                    },
+                                                    "_localScale": {
+                                                      "X": 1F,
+                                                      "Y": 1F,
+                                                      "Z": 1F
+                                                    },
+                                                    "_localRotation": {
+                                                      "X": 0.02203509F,
+                                                      "Y": -0.010028282F,
+                                                      "Z": -0.013334418F,
+                                                      "W": 0.999618F
+                                                    }
+                                                  },
+                                                  "Components": [
+
+                                                  ],
+                                                  "Children": [
+                                                    {
+                                                      "$id": 149,
+                                                      "Name": "PinkyFinger4_R",
+                                                      "AssetPath": "",
+                                                      "Identifier": "7961a46b-1812-4e0e-a6ce-c8d4680bf738",
+                                                      "Static": 0B,
+                                                      "Enabled": 1B,
+                                                      "EnabledInHierarchy": 1B,
+                                                      "TagIndex": 0,
+                                                      "LayerIndex": 0,
+                                                      "HideFlags": 0,
+                                                      "Transform": {
+                                                        "$id": 150,
+                                                        "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                        "_localPosition": {
+                                                          "X": -0.050047856F,
+                                                          "Y": 3.0198067E-16F,
+                                                          "Z": -3.5527135E-16F
+                                                        },
+                                                        "_localScale": {
+                                                          "X": 1F,
+                                                          "Y": 1F,
+                                                          "Z": 1F
+                                                        },
+                                                        "_localRotation": {
+                                                          "X": 0F,
+                                                          "Y": -0F,
+                                                          "Z": -0F,
+                                                          "W": 1F
+                                                        }
+                                                      },
+                                                      "Components": [
+
+                                                      ],
+                                                      "Children": [
+
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "$id": 151,
+                                          "Name": "RingFinger1_R",
+                                          "AssetPath": "",
+                                          "Identifier": "d8e3b882-11cb-46a8-a7cf-b9ae47135a93",
+                                          "Static": 0B,
+                                          "Enabled": 1B,
+                                          "EnabledInHierarchy": 1B,
+                                          "TagIndex": 0,
+                                          "LayerIndex": 0,
+                                          "HideFlags": 0,
+                                          "Transform": {
+                                            "$id": 152,
+                                            "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                            "_localPosition": {
+                                              "X": -0.062443532F,
+                                              "Y": -0.023137888F,
+                                              "Z": 0.0065158354F
+                                            },
+                                            "_localScale": {
+                                              "X": 1F,
+                                              "Y": 1F,
+                                              "Z": 1F
+                                            },
+                                            "_localRotation": {
+                                              "X": -0.15787797F,
+                                              "Y": -0.09439895F,
+                                              "Z": 0.10830892F,
+                                              "W": 0.97695065F
+                                            }
+                                          },
+                                          "Components": [
+
+                                          ],
+                                          "Children": [
+                                            {
+                                              "$id": 153,
+                                              "Name": "RingFinger2_R",
+                                              "AssetPath": "",
+                                              "Identifier": "c2e289cb-378a-4d04-b54c-c822cef71c79",
+                                              "Static": 0B,
+                                              "Enabled": 1B,
+                                              "EnabledInHierarchy": 1B,
+                                              "TagIndex": 0,
+                                              "LayerIndex": 0,
+                                              "HideFlags": 0,
+                                              "Transform": {
+                                                "$id": 154,
+                                                "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                "_localPosition": {
+                                                  "X": -0.07890594F,
+                                                  "Y": 8.8817837E-17F,
+                                                  "Z": -5.684342E-16F
+                                                },
+                                                "_localScale": {
+                                                  "X": 1F,
+                                                  "Y": 1F,
+                                                  "Z": 1F
+                                                },
+                                                "_localRotation": {
+                                                  "X": 0.005150866F,
+                                                  "Y": -0.045071542F,
+                                                  "Z": -0.0115739135F,
+                                                  "W": 0.99890345F
+                                                }
+                                              },
+                                              "Components": [
+
+                                              ],
+                                              "Children": [
+                                                {
+                                                  "$id": 155,
+                                                  "Name": "RingFinger3_R",
+                                                  "AssetPath": "",
+                                                  "Identifier": "58ceb90d-7b0b-4ecb-8030-6f29c0ae4da5",
+                                                  "Static": 0B,
+                                                  "Enabled": 1B,
+                                                  "EnabledInHierarchy": 1B,
+                                                  "TagIndex": 0,
+                                                  "LayerIndex": 0,
+                                                  "HideFlags": 0,
+                                                  "Transform": {
+                                                    "$id": 156,
+                                                    "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                    "_localPosition": {
+                                                      "X": -0.04131529F,
+                                                      "Y": 1.0658141E-16F,
+                                                      "Z": -1.4210854E-16F
+                                                    },
+                                                    "_localScale": {
+                                                      "X": 1F,
+                                                      "Y": 1F,
+                                                      "Z": 1F
+                                                    },
+                                                    "_localRotation": {
+                                                      "X": 0.03403763F,
+                                                      "Y": -0.015665518F,
+                                                      "Z": -0.005778339F,
+                                                      "W": 0.9992811F
+                                                    }
+                                                  },
+                                                  "Components": [
+
+                                                  ],
+                                                  "Children": [
+                                                    {
+                                                      "$id": 157,
+                                                      "Name": "RingFinger4_R",
+                                                      "AssetPath": "",
+                                                      "Identifier": "f57a4c1d-fc29-4523-ae58-d1e941289c79",
+                                                      "Static": 0B,
+                                                      "Enabled": 1B,
+                                                      "EnabledInHierarchy": 1B,
+                                                      "TagIndex": 0,
+                                                      "LayerIndex": 0,
+                                                      "HideFlags": 0,
+                                                      "Transform": {
+                                                        "$id": 158,
+                                                        "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                        "_localPosition": {
+                                                          "X": -0.061120808F,
+                                                          "Y": 3.1974422E-16F,
+                                                          "Z": -4.2632563E-16F
+                                                        },
+                                                        "_localScale": {
+                                                          "X": 1F,
+                                                          "Y": 1F,
+                                                          "Z": 1F
+                                                        },
+                                                        "_localRotation": {
+                                                          "X": 0F,
+                                                          "Y": -0F,
+                                                          "Z": -0F,
+                                                          "W": 1F
+                                                        }
+                                                      },
+                                                      "Components": [
+
+                                                      ],
+                                                      "Children": [
+
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "$id": 159,
+                                          "Name": "ThumbFinger1_R",
+                                          "AssetPath": "",
+                                          "Identifier": "76d404a2-3792-4d2f-a151-cb36d8891881",
+                                          "Static": 0B,
+                                          "Enabled": 1B,
+                                          "EnabledInHierarchy": 1B,
+                                          "TagIndex": 0,
+                                          "LayerIndex": 0,
+                                          "HideFlags": 0,
+                                          "Transform": {
+                                            "$id": 160,
+                                            "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                            "_localPosition": {
+                                              "X": -0.042056818F,
+                                              "Y": 0.044124443F,
+                                              "Z": -0.014977696F
+                                            },
+                                            "_localScale": {
+                                              "X": 1F,
+                                              "Y": 1F,
+                                              "Z": 1F
+                                            },
+                                            "_localRotation": {
+                                              "X": -0.6979198F,
+                                              "Y": 0.08713726F,
+                                              "Z": -0.30485645F,
+                                              "W": 0.64216644F
+                                            }
+                                          },
+                                          "Components": [
+
+                                          ],
+                                          "Children": [
+                                            {
+                                              "$id": 161,
+                                              "Name": "ThumbFinger2_R",
+                                              "AssetPath": "",
+                                              "Identifier": "50431b7c-3ae2-446a-9f96-254e8ae1f547",
+                                              "Static": 0B,
+                                              "Enabled": 1B,
+                                              "EnabledInHierarchy": 1B,
+                                              "TagIndex": 0,
+                                              "LayerIndex": 0,
+                                              "HideFlags": 0,
+                                              "Transform": {
+                                                "$id": 162,
+                                                "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                "_localPosition": {
+                                                  "X": -0.050741795F,
+                                                  "Y": -5.684342E-16F,
+                                                  "Z": -5.684342E-16F
+                                                },
+                                                "_localScale": {
+                                                  "X": 1F,
+                                                  "Y": 1F,
+                                                  "Z": 1F
+                                                },
+                                                "_localRotation": {
+                                                  "X": 0.053536218F,
+                                                  "Y": -0.30416772F,
+                                                  "Z": -0.031183667F,
+                                                  "W": 0.95060164F
+                                                }
+                                              },
+                                              "Components": [
+
+                                              ],
+                                              "Children": [
+                                                {
+                                                  "$id": 163,
+                                                  "Name": "ThumbFinger3_R",
+                                                  "AssetPath": "",
+                                                  "Identifier": "32ce13c6-6278-44ab-acf3-d28fe8f74c61",
+                                                  "Static": 0B,
+                                                  "Enabled": 1B,
+                                                  "EnabledInHierarchy": 1B,
+                                                  "TagIndex": 0,
+                                                  "LayerIndex": 0,
+                                                  "HideFlags": 0,
+                                                  "Transform": {
+                                                    "$id": 164,
+                                                    "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                    "_localPosition": {
+                                                      "X": -0.042776696F,
+                                                      "Y": -9.947598E-16F,
+                                                      "Z": 3.5527135E-16F
+                                                    },
+                                                    "_localScale": {
+                                                      "X": 1F,
+                                                      "Y": 1F,
+                                                      "Z": 1F
+                                                    },
+                                                    "_localRotation": {
+                                                      "X": 0.039762463F,
+                                                      "Y": -0.06195172F,
+                                                      "Z": -0.017987298F,
+                                                      "W": 0.99712455F
+                                                    }
+                                                  },
+                                                  "Components": [
+
+                                                  ],
+                                                  "Children": [
+                                                    {
+                                                      "$id": 165,
+                                                      "Name": "ThumbFinger4_R",
+                                                      "AssetPath": "",
+                                                      "Identifier": "d7cb59ce-7ce7-40e6-9b20-b94e9e92b41a",
+                                                      "Static": 0B,
+                                                      "Enabled": 1B,
+                                                      "EnabledInHierarchy": 1B,
+                                                      "TagIndex": 0,
+                                                      "LayerIndex": 0,
+                                                      "HideFlags": 0,
+                                                      "Transform": {
+                                                        "$id": 166,
+                                                        "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+                                                        "_localPosition": {
+                                                          "X": -0.03183639F,
+                                                          "Y": 3.907985E-16F,
+                                                          "Z": 3.5527136E-17F
+                                                        },
+                                                        "_localScale": {
+                                                          "X": 1F,
+                                                          "Y": 1F,
+                                                          "Z": 1F
+                                                        },
+                                                        "_localRotation": {
+                                                          "X": 0F,
+                                                          "Y": -0F,
+                                                          "Z": -0F,
+                                                          "W": 1F
+                                                        }
+                                                      },
+                                                      "Components": [
+
+                                                      ],
+                                                      "Children": [
+
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "$id": 167,
+      "Name": "Meshes",
+      "AssetPath": "",
+      "Identifier": "39f7445c-723f-4fe8-b3c3-d35ecd7ae045",
+      "Static": 0B,
+      "Enabled": 1B,
+      "EnabledInHierarchy": 1B,
+      "TagIndex": 0,
+      "LayerIndex": 0,
+      "HideFlags": 0,
+      "Transform": {
+        "$id": 168,
+        "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+        "_localPosition": {
+          "X": -0F,
+          "Y": 0F,
+          "Z": 0F
+        },
+        "_localScale": {
+          "X": 1F,
+          "Y": 1F,
+          "Z": 1F
+        },
+        "_localRotation": {
+          "X": 0F,
+          "Y": -0F,
+          "Z": -0F,
+          "W": 1F
+        }
+      },
+      "Components": [
+
+      ],
+      "Children": [
+        {
+          "$id": 169,
+          "Name": "Armor",
+          "AssetPath": "",
+          "Identifier": "7375f133-1483-482e-85b7-c30ff8d885c0",
+          "Static": 0B,
+          "Enabled": 1B,
+          "EnabledInHierarchy": 1B,
+          "TagIndex": 0,
+          "LayerIndex": 0,
+          "HideFlags": 0,
+          "Transform": {
+            "$id": 170,
+            "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+            "_localPosition": {
+              "X": -0F,
+              "Y": 0F,
+              "Z": 0F
+            },
+            "_localScale": {
+              "X": 1F,
+              "Y": 1F,
+              "Z": 1F
+            },
+            "_localRotation": {
+              "X": 0F,
+              "Y": -0F,
+              "Z": -0F,
+              "W": 1F
+            }
+          },
+          "Components": [
+
+          ],
+          "Children": [
+
+          ]
+        },
+        {
+          "$id": 171,
+          "Name": "Body",
+          "AssetPath": "",
+          "Identifier": "2dc2acbe-01fa-4efc-9a9d-b593bd7f100d",
+          "Static": 0B,
+          "Enabled": 1B,
+          "EnabledInHierarchy": 1B,
+          "TagIndex": 0,
+          "LayerIndex": 0,
+          "HideFlags": 0,
+          "Transform": {
+            "$id": 172,
+            "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+            "_localPosition": {
+              "X": -0F,
+              "Y": 0F,
+              "Z": 0F
+            },
+            "_localScale": {
+              "X": 1F,
+              "Y": 1F,
+              "Z": 1F
+            },
+            "_localRotation": {
+              "X": 0F,
+              "Y": -0F,
+              "Z": -0F,
+              "W": 1F
+            }
+          },
+          "Components": [
+
+          ],
+          "Children": [
+
+          ]
+        },
+        {
+          "$id": 173,
+          "Name": "Eyes",
+          "AssetPath": "",
+          "Identifier": "3d0fed37-0dc9-411b-b9eb-625be76f74ef",
+          "Static": 0B,
+          "Enabled": 1B,
+          "EnabledInHierarchy": 1B,
+          "TagIndex": 0,
+          "LayerIndex": 0,
+          "HideFlags": 0,
+          "Transform": {
+            "$id": 174,
+            "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+            "_localPosition": {
+              "X": -0F,
+              "Y": 0F,
+              "Z": 0F
+            },
+            "_localScale": {
+              "X": 1F,
+              "Y": 1F,
+              "Z": 1F
+            },
+            "_localRotation": {
+              "X": 0F,
+              "Y": -0F,
+              "Z": -0F,
+              "W": 1F
+            }
+          },
+          "Components": [
+
+          ],
+          "Children": [
+
+          ]
+        }
+      ]
+    }
+  ]
+}

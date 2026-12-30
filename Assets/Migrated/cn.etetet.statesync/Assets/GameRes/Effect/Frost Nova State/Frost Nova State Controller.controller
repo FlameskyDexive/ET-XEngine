@@ -1,0 +1,127 @@
+{
+  "$type": "XEngine.Animation.AnimatorController, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "Name": "Frost Nova State Controller",
+  "DefaultStateName": "Impact",
+  "Parameters": [
+
+  ],
+  "States": [
+    {
+      "$type": "XEngine.Animation.AnimatorController+State, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "Impact",
+      "Tag": "",
+      "Speed": 2F,
+      "CycleOffset": 0F,
+      "WriteDefaults": false,
+      "Mirror": false,
+      "IKOnFeet": false,
+      "PosX": 210F,
+      "PosY": 250F,
+      "IsLooping": false,
+      "Motion": {
+        "AssetID": "ebcde648-a1f9-431f-8e4f-ff624096e811"
+      },
+      "TransitionNames": [
+        "ImpactToIdle_1"
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+State, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "Idle",
+      "Tag": "",
+      "Speed": 1F,
+      "CycleOffset": 0F,
+      "WriteDefaults": false,
+      "Mirror": false,
+      "IKOnFeet": false,
+      "PosX": 440F,
+      "PosY": 100F,
+      "IsLooping": false,
+      "Motion": {
+        "AssetID": "df3ed3e5-008a-46b0-bd0b-54db269c3790"
+      },
+      "TransitionNames": [
+
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+State, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "Fade",
+      "Tag": "",
+      "Speed": 2F,
+      "CycleOffset": 0F,
+      "WriteDefaults": false,
+      "Mirror": false,
+      "IKOnFeet": false,
+      "PosX": 490F,
+      "PosY": 270F,
+      "IsLooping": false,
+      "Motion": {
+        "AssetID": "a7e1d520-e6ed-4ce0-af58-5d48de3da78a"
+      },
+      "TransitionNames": [
+        "FadeToHidden_2"
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+State, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "Hidden",
+      "Tag": "",
+      "Speed": 1F,
+      "CycleOffset": 0F,
+      "WriteDefaults": false,
+      "Mirror": false,
+      "IKOnFeet": false,
+      "PosX": 490F,
+      "PosY": 170F,
+      "IsLooping": true,
+      "Motion": {
+        "AssetID": "00000000-0000-0000-0000-000000000000"
+      },
+      "TransitionNames": [
+
+      ]
+    }
+  ],
+  "Transitions": [
+    {
+      "$type": "XEngine.Animation.AnimatorController+Transition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "ImpactToIdle_1",
+      "DestinationStateName": "Idle",
+      "Duration": 0F,
+      "Offset": 0F,
+      "HasExitTime": true,
+      "ExitTime": 1F,
+      "Solo": false,
+      "Mute": false,
+      "HasFixedDuration": false,
+      "InterruptionSource": 0L,
+      "OrderedInterruption": true,
+      "CanTransitionToSelf": true,
+      "Conditions": [
+
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+Transition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "FadeToHidden_2",
+      "DestinationStateName": "Hidden",
+      "Duration": 0.25F,
+      "Offset": 0F,
+      "HasExitTime": true,
+      "ExitTime": 0.6590909F,
+      "Solo": false,
+      "Mute": false,
+      "HasFixedDuration": true,
+      "InterruptionSource": 0L,
+      "OrderedInterruption": true,
+      "CanTransitionToSelf": true,
+      "Conditions": [
+
+      ]
+    }
+  ],
+  "AnyStateTransitions": [
+
+  ]
+}

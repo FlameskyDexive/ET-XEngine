@@ -1,0 +1,121 @@
+{
+  "$id": 1,
+  "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "Name": "indicate_angle120",
+  "AssetPath": "",
+  "Identifier": "a87a88fc-0a9a-4c77-8ea1-70fcb515ca59",
+  "Static": 0B,
+  "Enabled": 1B,
+  "EnabledInHierarchy": 1B,
+  "TagIndex": 0,
+  "LayerIndex": 9,
+  "HideFlags": 0,
+  "Transform": {
+    "$id": 2,
+    "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "_localPosition": {
+      "X": 3.22F,
+      "Y": 0.16F,
+      "Z": 2.39F
+    },
+    "_localScale": {
+      "X": 0.72627085F,
+      "Y": 0.7262705F,
+      "Z": 0.7262705F
+    },
+    "_localRotation": {
+      "X": 0F,
+      "Y": 0F,
+      "Z": 0F,
+      "W": 1F
+    }
+  },
+  "Components": [
+
+  ],
+  "Children": [
+    {
+      "$id": 3,
+      "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "indicate_angle120",
+      "AssetPath": "",
+      "Identifier": "b81424fd-13ad-4ad8-8474-e03f80ff737f",
+      "Static": 0B,
+      "Enabled": 1B,
+      "EnabledInHierarchy": 1B,
+      "TagIndex": 0,
+      "LayerIndex": 9,
+      "HideFlags": 0,
+      "Transform": {
+        "$id": 4,
+        "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "_localPosition": {
+          "X": 0F,
+          "Y": 0F,
+          "Z": 0F
+        },
+        "_localScale": {
+          "X": 1.05F,
+          "Y": 1F,
+          "Z": 1.05F
+        },
+        "_localRotation": {
+          "X": 0F,
+          "Y": 0F,
+          "Z": 0F,
+          "W": 1F
+        }
+      },
+      "Components": [
+        {
+          "$type": "XEngine.Runtime.MeshCollider, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "_identifier": {
+            "$t": "g",
+            "$v": "5b19b7b0-7bc1-4e1f-9454-6de5488c68dc"
+          },
+          "_enabled": true,
+          "_enabledInHierarchy": true,
+          "HideFlags": 0L,
+          "AssetPath": "",
+          "AssetID": {
+            "$t": "g",
+            "$v": "00000000-0000-0000-0000-000000000000"
+          },
+          "Name": "",
+          "mesh": {
+            "AssetID": "38151a92-9ae6-525d-b9cd-13fbcd700c8a"
+          },
+          "convex": false,
+          "isTrigger": false
+        },
+        {
+          "$type": "XEngine.Runtime.MeshRenderer, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "_identifier": {
+            "$t": "g",
+            "$v": "c51d32dd-8512-4e6a-a3e8-239d9ecef597"
+          },
+          "_enabled": true,
+          "_enabledInHierarchy": true,
+          "HideFlags": 0L,
+          "AssetPath": "",
+          "AssetID": {
+            "$t": "g",
+            "$v": "00000000-0000-0000-0000-000000000000"
+          },
+          "Name": "",
+          "Mesh": {
+            "AssetID": "38151a92-9ae6-525d-b9cd-13fbcd700c8a"
+          },
+          "Materials": [
+            {
+              "AssetID": "92687c20-fe0c-4708-b041-d10049b13278"
+            }
+          ]
+        }
+      ],
+      "Children": [
+
+      ]
+    }
+  ]
+}

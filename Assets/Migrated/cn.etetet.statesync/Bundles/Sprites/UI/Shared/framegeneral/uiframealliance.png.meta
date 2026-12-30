@@ -1,0 +1,409 @@
+{
+  "guid": "22e1b454bbc74ce0802045358c6f8e2b",
+  "importer": "TextureImporter",
+  "importerVersion": 3,
+  "settings": {
+    "textureType": 8,
+    "textureShape": 0,
+    "sRGB": true,
+    "generateMipmaps": false,
+    "minFilter": 1,
+    "magFilter": 1,
+    "wrapMode": 1,
+    "alphaSource": 1,
+    "maxSize": 2048,
+    "spriteMode": 2,
+    "pixelsPerUnit": 100F,
+    "sprites": [
+      {
+        "name": "uiframealliance_0",
+        "x": 256F,
+        "y": 224F,
+        "width": 513F,
+        "height": 437F,
+        "pivotX": 0.5F,
+        "pivotY": 0.5F,
+        "borderL": 144F,
+        "borderB": 178F,
+        "borderR": 126F,
+        "borderT": 105F
+      },
+      {
+        "name": "uiframealliance_1",
+        "x": 268F,
+        "y": 18F,
+        "width": 368F,
+        "height": 204F,
+        "pivotX": 0.5F,
+        "pivotY": 0.5F,
+        "borderL": 10F,
+        "borderB": 41F,
+        "borderR": 8F,
+        "borderT": 34F
+      },
+      {
+        "name": "uiframealliance_2_left_border",
+        "x": 258F,
+        "y": 18F,
+        "width": 10F,
+        "height": 204F,
+        "pivotX": 0.5F,
+        "pivotY": 0.5F,
+        "borderL": 0F,
+        "borderB": 41F,
+        "borderR": 0F,
+        "borderT": 34F
+      },
+      {
+        "name": "uiframealliance_3_right_border",
+        "x": 636F,
+        "y": 18F,
+        "width": 11F,
+        "height": 204F,
+        "pivotX": 0.5F,
+        "pivotY": 0.5F,
+        "borderL": 0F,
+        "borderB": 41F,
+        "borderR": 0F,
+        "borderT": 34F
+      },
+      {
+        "name": "uiframealliance_2",
+        "x": 651F,
+        "y": 705F,
+        "width": 210F,
+        "height": 32F,
+        "pivotX": 0.5F,
+        "pivotY": 0.5F,
+        "borderL": 101F,
+        "borderB": 0F,
+        "borderR": 105F,
+        "borderT": 0F
+      },
+      {
+        "name": "uiframealliance_3",
+        "x": 4F,
+        "y": 121F,
+        "width": 208F,
+        "height": 32F,
+        "pivotX": 0.5F,
+        "pivotY": 0.5F,
+        "borderL": 100F,
+        "borderB": 0F,
+        "borderR": 100F,
+        "borderT": 0F
+      },
+      {
+        "name": "Blue Row",
+        "x": 0F,
+        "y": 873F,
+        "width": 1024F,
+        "height": 87F,
+        "pivotX": 0.5F,
+        "pivotY": 0.5F,
+        "borderL": 0F,
+        "borderB": 0F,
+        "borderR": 0F,
+        "borderT": 0F
+      },
+      {
+        "name": "Blue Row Left",
+        "x": 774F,
+        "y": 577F,
+        "width": 204F,
+        "height": 87F,
+        "pivotX": 0.5F,
+        "pivotY": 0.5F,
+        "borderL": 0F,
+        "borderB": 0F,
+        "borderR": 0F,
+        "borderT": 0F
+      },
+      {
+        "name": "Blue Row Right",
+        "x": 771F,
+        "y": 490F,
+        "width": 204F,
+        "height": 87F,
+        "pivotX": 0.5F,
+        "pivotY": 0.5F,
+        "borderL": 0F,
+        "borderB": 0F,
+        "borderR": 0F,
+        "borderT": 0F
+      },
+      {
+        "name": "Allience Frame Separator",
+        "x": 840F,
+        "y": 961F,
+        "width": 184F,
+        "height": 29F,
+        "pivotX": 0F,
+        "pivotY": 0F,
+        "borderL": 0F,
+        "borderB": 0F,
+        "borderR": 0F,
+        "borderT": 0F
+      }
+    ],
+    "sprite": {
+      "$id": 1,
+      "Mode": 2L,
+      "PixelsPerUnit": 100F,
+      "GenerateTightMesh": false,
+      "TightMeshDetail": 1.5F,
+      "TightMeshAlphaThreshold": 1B,
+      "SecondaryTextures": {
+        "$id": 2,
+        "entries": [
+
+        ]
+      },
+      "SlicingTool": 1L,
+      "GeneratedPivot": 0L,
+      "GridCellSize": {
+        "X": 16,
+        "Y": 16
+      },
+      "GridCellCount": {
+        "X": 4,
+        "Y": 4
+      },
+      "GridOffset": {
+        "X": 0,
+        "Y": 0
+      },
+      "GridPadding": {
+        "X": 0,
+        "Y": 0
+      },
+      "KeepEmptyRects": false,
+      "IsoIsAlternate": false,
+      "Slices": {
+        "$id": 3,
+        "$values": [
+          {
+            "$id": 4,
+            "Name": "uiframealliance_0",
+            "Rect": [
+              256,
+              224,
+              513,
+              437
+            ],
+            "Alignment": 9L,
+            "CustomPivot": {
+              "X": 0.5F,
+              "Y": 0.5F
+            },
+            "PivotUnit": 0L,
+            "Border": {
+              "X": 144F,
+              "Y": 105F,
+              "Z": 126F,
+              "W": 178F
+            }
+          },
+          {
+            "$id": 5,
+            "Name": "uiframealliance_1",
+            "Rect": [
+              268,
+              18,
+              368,
+              204
+            ],
+            "Alignment": 9L,
+            "CustomPivot": {
+              "X": 0.5F,
+              "Y": 0.5F
+            },
+            "PivotUnit": 0L,
+            "Border": {
+              "X": 10F,
+              "Y": 34F,
+              "Z": 8F,
+              "W": 41F
+            }
+          },
+          {
+            "$id": 6,
+            "Name": "uiframealliance_2_left_border",
+            "Rect": [
+              258,
+              18,
+              10,
+              204
+            ],
+            "Alignment": 9L,
+            "CustomPivot": {
+              "X": 0.5F,
+              "Y": 0.5F
+            },
+            "PivotUnit": 0L,
+            "Border": {
+              "X": 0F,
+              "Y": 34F,
+              "Z": 0F,
+              "W": 41F
+            }
+          },
+          {
+            "$id": 7,
+            "Name": "uiframealliance_3_right_border",
+            "Rect": [
+              636,
+              18,
+              11,
+              204
+            ],
+            "Alignment": 9L,
+            "CustomPivot": {
+              "X": 0.5F,
+              "Y": 0.5F
+            },
+            "PivotUnit": 0L,
+            "Border": {
+              "X": 0F,
+              "Y": 34F,
+              "Z": 0F,
+              "W": 41F
+            }
+          },
+          {
+            "$id": 8,
+            "Name": "uiframealliance_2",
+            "Rect": [
+              651,
+              705,
+              210,
+              32
+            ],
+            "Alignment": 9L,
+            "CustomPivot": {
+              "X": 0.5F,
+              "Y": 0.5F
+            },
+            "PivotUnit": 0L,
+            "Border": {
+              "X": 101F,
+              "Y": 0F,
+              "Z": 105F,
+              "W": 0F
+            }
+          },
+          {
+            "$id": 9,
+            "Name": "uiframealliance_3",
+            "Rect": [
+              4,
+              121,
+              208,
+              32
+            ],
+            "Alignment": 9L,
+            "CustomPivot": {
+              "X": 0.5F,
+              "Y": 0.5F
+            },
+            "PivotUnit": 0L,
+            "Border": {
+              "X": 100F,
+              "Y": 0F,
+              "Z": 100F,
+              "W": 0F
+            }
+          },
+          {
+            "$id": 10,
+            "Name": "Blue Row",
+            "Rect": [
+              0,
+              873,
+              1024,
+              87
+            ],
+            "Alignment": 9L,
+            "CustomPivot": {
+              "X": 0.5F,
+              "Y": 0.5F
+            },
+            "PivotUnit": 0L,
+            "Border": {
+              "X": 0F,
+              "Y": 0F,
+              "Z": 0F,
+              "W": 0F
+            }
+          },
+          {
+            "$id": 11,
+            "Name": "Blue Row Left",
+            "Rect": [
+              774,
+              577,
+              204,
+              87
+            ],
+            "Alignment": 9L,
+            "CustomPivot": {
+              "X": 0.5F,
+              "Y": 0.5F
+            },
+            "PivotUnit": 0L,
+            "Border": {
+              "X": 0F,
+              "Y": 0F,
+              "Z": 0F,
+              "W": 0F
+            }
+          },
+          {
+            "$id": 12,
+            "Name": "Blue Row Right",
+            "Rect": [
+              771,
+              490,
+              204,
+              87
+            ],
+            "Alignment": 9L,
+            "CustomPivot": {
+              "X": 0.5F,
+              "Y": 0.5F
+            },
+            "PivotUnit": 0L,
+            "Border": {
+              "X": 0F,
+              "Y": 0F,
+              "Z": 0F,
+              "W": 0F
+            }
+          },
+          {
+            "$id": 13,
+            "Name": "Allience Frame Separator",
+            "Rect": [
+              840,
+              961,
+              184,
+              29
+            ],
+            "Alignment": 9L,
+            "CustomPivot": {
+              "X": 0F,
+              "Y": 0F
+            },
+            "PivotUnit": 0L,
+            "Border": {
+              "X": 0F,
+              "Y": 0F,
+              "Z": 0F,
+              "W": 0F
+            }
+          }
+        ]
+      }
+    }
+  }
+}

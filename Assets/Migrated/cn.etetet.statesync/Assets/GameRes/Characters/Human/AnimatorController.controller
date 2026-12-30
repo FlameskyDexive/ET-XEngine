@@ -1,0 +1,694 @@
+{
+  "$type": "XEngine.Animation.AnimatorController, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "Name": "AnimatorController",
+  "DefaultStateName": "Idle",
+  "Parameters": [
+    {
+      "$type": "XEngine.Animation.AnimatorController+Parameter, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "MoveSpeed",
+      "Type": 0L,
+      "DefaultFloat": 0F,
+      "DefaultInt": 0,
+      "DefaultBool": false
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+Parameter, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "Jump",
+      "Type": 2L,
+      "DefaultFloat": 0F,
+      "DefaultInt": 0,
+      "DefaultBool": false
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+Parameter, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "Stun",
+      "Type": 2L,
+      "DefaultFloat": 0F,
+      "DefaultInt": 0,
+      "DefaultBool": false
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+Parameter, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "Dead",
+      "Type": 2L,
+      "DefaultFloat": 0F,
+      "DefaultInt": 0,
+      "DefaultBool": false
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+Parameter, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "ReadySpellOmni",
+      "Type": 3L,
+      "DefaultFloat": 0F,
+      "DefaultInt": 0,
+      "DefaultBool": false
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+Parameter, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "SpellCastOmni",
+      "Type": 2L,
+      "DefaultFloat": 0F,
+      "DefaultInt": 0,
+      "DefaultBool": false
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+Parameter, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "SpellCastDirected",
+      "Type": 3L,
+      "DefaultFloat": 0F,
+      "DefaultInt": 0,
+      "DefaultBool": false
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+Parameter, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "ReadySpellDirected",
+      "Type": 2L,
+      "DefaultFloat": 0F,
+      "DefaultInt": 0,
+      "DefaultBool": false
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+Parameter, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "MeleeAttack1",
+      "Type": 3L,
+      "DefaultFloat": 0F,
+      "DefaultInt": 0,
+      "DefaultBool": false
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+Parameter, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "Tame",
+      "Type": 2L,
+      "DefaultFloat": 0F,
+      "DefaultInt": 0,
+      "DefaultBool": false
+    }
+  ],
+  "States": [
+    {
+      "$type": "XEngine.Animation.AnimatorController+State, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "Idle",
+      "Tag": "",
+      "Speed": 1F,
+      "CycleOffset": 0F,
+      "WriteDefaults": true,
+      "Mirror": false,
+      "IKOnFeet": false,
+      "PosX": 770F,
+      "PosY": 380F,
+      "IsLooping": true,
+      "Motion": {
+        "AssetID": "5d025e40-6600-40a2-a2e5-486ab43fdbc5"
+      },
+      "TransitionNames": [
+        "IdleToJump_1"
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+State, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "Death",
+      "Tag": "",
+      "Speed": 1F,
+      "CycleOffset": 0F,
+      "WriteDefaults": true,
+      "Mirror": false,
+      "IKOnFeet": false,
+      "PosX": 290F,
+      "PosY": 610F,
+      "IsLooping": false,
+      "Motion": {
+        "AssetID": "24875f40-f1d1-4517-9629-6e1207abaaf3"
+      },
+      "TransitionNames": [
+        "DeathToIdle_2"
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+State, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "Jump",
+      "Tag": "",
+      "Speed": 1F,
+      "CycleOffset": 0F,
+      "WriteDefaults": true,
+      "Mirror": false,
+      "IKOnFeet": false,
+      "PosX": 780F,
+      "PosY": 550F,
+      "IsLooping": true,
+      "Motion": {
+        "AssetID": "e95dc686-64ce-4964-82f2-0c4cbd367994"
+      },
+      "TransitionNames": [
+        "JumpToIdle_3"
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+State, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "Run",
+      "Tag": "",
+      "Speed": 1F,
+      "CycleOffset": 0F,
+      "WriteDefaults": true,
+      "Mirror": false,
+      "IKOnFeet": false,
+      "PosX": 290F,
+      "PosY": 680F,
+      "IsLooping": true,
+      "Motion": {
+        "AssetID": "a7e99ef8-3a7d-4879-957a-6f7d324c0cb3"
+      },
+      "TransitionNames": [
+        "RunToJump_4",
+        "RunToIdle_5"
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+State, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "Stun",
+      "Tag": "",
+      "Speed": 1F,
+      "CycleOffset": 0F,
+      "WriteDefaults": true,
+      "Mirror": false,
+      "IKOnFeet": false,
+      "PosX": 300F,
+      "PosY": 540F,
+      "IsLooping": true,
+      "Motion": {
+        "AssetID": "5204bef7-3f84-4d5b-9d2b-58d981519d40"
+      },
+      "TransitionNames": [
+        "StunToIdle_6"
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+State, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "ReadySpellDirected",
+      "Tag": "",
+      "Speed": 1F,
+      "CycleOffset": 0F,
+      "WriteDefaults": true,
+      "Mirror": false,
+      "IKOnFeet": false,
+      "PosX": 300F,
+      "PosY": 310F,
+      "IsLooping": true,
+      "Motion": {
+        "AssetID": "886aa94b-5548-477e-9962-83d0bc0f07a6"
+      },
+      "TransitionNames": [
+        "ReadySpellDirectedToSpellCastDirected_7"
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+State, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "SpellCastDirected",
+      "Tag": "",
+      "Speed": 1F,
+      "CycleOffset": 0F,
+      "WriteDefaults": true,
+      "Mirror": false,
+      "IKOnFeet": false,
+      "PosX": 300F,
+      "PosY": 390F,
+      "IsLooping": false,
+      "Motion": {
+        "AssetID": "1fec7b6e-2579-4c69-be2b-00354625f497"
+      },
+      "TransitionNames": [
+        "SpellCastDirectedToIdle_8"
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+State, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "SpellCastOmni",
+      "Tag": "",
+      "Speed": 1F,
+      "CycleOffset": 0F,
+      "WriteDefaults": true,
+      "Mirror": false,
+      "IKOnFeet": false,
+      "PosX": 300F,
+      "PosY": 460F,
+      "IsLooping": false,
+      "Motion": {
+        "AssetID": "daaafed4-e54f-4840-9ffe-7d82966cf7ab"
+      },
+      "TransitionNames": [
+        "SpellCastOmniToIdle_9"
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+State, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "MeleeAttack1",
+      "Tag": "",
+      "Speed": 1F,
+      "CycleOffset": 0F,
+      "WriteDefaults": true,
+      "Mirror": false,
+      "IKOnFeet": false,
+      "PosX": 300F,
+      "PosY": 230F,
+      "IsLooping": false,
+      "Motion": {
+        "AssetID": "1fec7b6e-2579-4c69-be2b-00354625f497"
+      },
+      "TransitionNames": [
+        "MeleeAttack1ToIdle_10"
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+State, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "Tame",
+      "Tag": "",
+      "Speed": 1F,
+      "CycleOffset": 0F,
+      "WriteDefaults": true,
+      "Mirror": false,
+      "IKOnFeet": false,
+      "PosX": 300F,
+      "PosY": 160F,
+      "IsLooping": false,
+      "Motion": {
+        "AssetID": "1fec7b6e-2579-4c69-be2b-00354625f497"
+      },
+      "TransitionNames": [
+        "TameToIdle_11"
+      ]
+    }
+  ],
+  "Transitions": [
+    {
+      "$type": "XEngine.Animation.AnimatorController+Transition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "IdleToJump_1",
+      "DestinationStateName": "Jump",
+      "Duration": 0.25F,
+      "Offset": 0F,
+      "HasExitTime": true,
+      "ExitTime": 0.905303F,
+      "Solo": false,
+      "Mute": false,
+      "HasFixedDuration": true,
+      "InterruptionSource": 0L,
+      "OrderedInterruption": true,
+      "CanTransitionToSelf": true,
+      "Conditions": [
+        {
+          "$type": "XEngine.Animation.AnimatorController+Condition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "Mode": 0L,
+          "ParamName": "Jump",
+          "Threshold": 0F
+        }
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+Transition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "DeathToIdle_2",
+      "DestinationStateName": "Idle",
+      "Duration": 0.25F,
+      "Offset": 0F,
+      "HasExitTime": false,
+      "ExitTime": 0.8737374F,
+      "Solo": false,
+      "Mute": false,
+      "HasFixedDuration": true,
+      "InterruptionSource": 0L,
+      "OrderedInterruption": true,
+      "CanTransitionToSelf": true,
+      "Conditions": [
+        {
+          "$type": "XEngine.Animation.AnimatorController+Condition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "Mode": 1L,
+          "ParamName": "Dead",
+          "Threshold": 0F
+        }
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+Transition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "JumpToIdle_3",
+      "DestinationStateName": "Idle",
+      "Duration": 0.25F,
+      "Offset": 0F,
+      "HasExitTime": true,
+      "ExitTime": 0.7479839F,
+      "Solo": false,
+      "Mute": false,
+      "HasFixedDuration": true,
+      "InterruptionSource": 0L,
+      "OrderedInterruption": true,
+      "CanTransitionToSelf": true,
+      "Conditions": [
+        {
+          "$type": "XEngine.Animation.AnimatorController+Condition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "Mode": 1L,
+          "ParamName": "Jump",
+          "Threshold": 0F
+        },
+        {
+          "$type": "XEngine.Animation.AnimatorController+Condition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "Mode": 3L,
+          "ParamName": "MoveSpeed",
+          "Threshold": 0.1F
+        }
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+Transition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "RunToJump_4",
+      "DestinationStateName": "Jump",
+      "Duration": 0.25F,
+      "Offset": 0F,
+      "HasExitTime": true,
+      "ExitTime": 0.6212121F,
+      "Solo": false,
+      "Mute": false,
+      "HasFixedDuration": true,
+      "InterruptionSource": 0L,
+      "OrderedInterruption": true,
+      "CanTransitionToSelf": true,
+      "Conditions": [
+        {
+          "$type": "XEngine.Animation.AnimatorController+Condition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "Mode": 0L,
+          "ParamName": "Jump",
+          "Threshold": 0F
+        }
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+Transition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "RunToIdle_5",
+      "DestinationStateName": "Idle",
+      "Duration": 0.11047697F,
+      "Offset": 0F,
+      "HasExitTime": false,
+      "ExitTime": 0.83261055F,
+      "Solo": false,
+      "Mute": false,
+      "HasFixedDuration": true,
+      "InterruptionSource": 0L,
+      "OrderedInterruption": true,
+      "CanTransitionToSelf": true,
+      "Conditions": [
+        {
+          "$type": "XEngine.Animation.AnimatorController+Condition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "Mode": 3L,
+          "ParamName": "MoveSpeed",
+          "Threshold": 0.1F
+        }
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+Transition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "StunToIdle_6",
+      "DestinationStateName": "Idle",
+      "Duration": 0.25F,
+      "Offset": 0F,
+      "HasExitTime": false,
+      "ExitTime": 0.8737374F,
+      "Solo": false,
+      "Mute": false,
+      "HasFixedDuration": true,
+      "InterruptionSource": 0L,
+      "OrderedInterruption": true,
+      "CanTransitionToSelf": true,
+      "Conditions": [
+        {
+          "$type": "XEngine.Animation.AnimatorController+Condition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "Mode": 1L,
+          "ParamName": "Stun",
+          "Threshold": 0F
+        }
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+Transition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "ReadySpellDirectedToSpellCastDirected_7",
+      "DestinationStateName": "SpellCastDirected",
+      "Duration": 0.25F,
+      "Offset": 0F,
+      "HasExitTime": false,
+      "ExitTime": 0.7595287F,
+      "Solo": false,
+      "Mute": false,
+      "HasFixedDuration": true,
+      "InterruptionSource": 0L,
+      "OrderedInterruption": true,
+      "CanTransitionToSelf": true,
+      "Conditions": [
+        {
+          "$type": "XEngine.Animation.AnimatorController+Condition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "Mode": 0L,
+          "ParamName": "SpellCastDirected",
+          "Threshold": 0F
+        }
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+Transition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "SpellCastDirectedToIdle_8",
+      "DestinationStateName": "Idle",
+      "Duration": 0.25F,
+      "Offset": 0F,
+      "HasExitTime": true,
+      "ExitTime": 0.7479839F,
+      "Solo": false,
+      "Mute": false,
+      "HasFixedDuration": true,
+      "InterruptionSource": 0L,
+      "OrderedInterruption": true,
+      "CanTransitionToSelf": true,
+      "Conditions": [
+
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+Transition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "SpellCastOmniToIdle_9",
+      "DestinationStateName": "Idle",
+      "Duration": 0.25F,
+      "Offset": 0F,
+      "HasExitTime": false,
+      "ExitTime": 0.7479839F,
+      "Solo": false,
+      "Mute": false,
+      "HasFixedDuration": true,
+      "InterruptionSource": 0L,
+      "OrderedInterruption": true,
+      "CanTransitionToSelf": true,
+      "Conditions": [
+        {
+          "$type": "XEngine.Animation.AnimatorController+Condition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "Mode": 1L,
+          "ParamName": "SpellCastOmni",
+          "Threshold": 0F
+        }
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+Transition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "MeleeAttack1ToIdle_10",
+      "DestinationStateName": "Idle",
+      "Duration": 0.25F,
+      "Offset": 0F,
+      "HasExitTime": true,
+      "ExitTime": 0.7479839F,
+      "Solo": false,
+      "Mute": false,
+      "HasFixedDuration": true,
+      "InterruptionSource": 0L,
+      "OrderedInterruption": true,
+      "CanTransitionToSelf": true,
+      "Conditions": [
+
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+Transition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "TameToIdle_11",
+      "DestinationStateName": "Idle",
+      "Duration": 0.25F,
+      "Offset": 0F,
+      "HasExitTime": false,
+      "ExitTime": 0.7479839F,
+      "Solo": false,
+      "Mute": false,
+      "HasFixedDuration": true,
+      "InterruptionSource": 0L,
+      "OrderedInterruption": true,
+      "CanTransitionToSelf": true,
+      "Conditions": [
+        {
+          "$type": "XEngine.Animation.AnimatorController+Condition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "Mode": 1L,
+          "ParamName": "Tame",
+          "Threshold": 0F
+        }
+      ]
+    }
+  ],
+  "AnyStateTransitions": [
+    {
+      "$type": "XEngine.Animation.AnimatorController+Transition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "AnyStateToStun_12",
+      "DestinationStateName": "Stun",
+      "Duration": 0.25F,
+      "Offset": 0F,
+      "HasExitTime": false,
+      "ExitTime": 0.75F,
+      "Solo": false,
+      "Mute": false,
+      "HasFixedDuration": true,
+      "InterruptionSource": 0L,
+      "OrderedInterruption": true,
+      "CanTransitionToSelf": true,
+      "Conditions": [
+        {
+          "$type": "XEngine.Animation.AnimatorController+Condition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "Mode": 0L,
+          "ParamName": "Stun",
+          "Threshold": 0F
+        }
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+Transition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "AnyStateToDeath_13",
+      "DestinationStateName": "Death",
+      "Duration": 0.25F,
+      "Offset": 0F,
+      "HasExitTime": false,
+      "ExitTime": 0.75F,
+      "Solo": false,
+      "Mute": false,
+      "HasFixedDuration": true,
+      "InterruptionSource": 0L,
+      "OrderedInterruption": true,
+      "CanTransitionToSelf": true,
+      "Conditions": [
+        {
+          "$type": "XEngine.Animation.AnimatorController+Condition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "Mode": 0L,
+          "ParamName": "Dead",
+          "Threshold": 0F
+        }
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+Transition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "AnyStateToRun_14",
+      "DestinationStateName": "Run",
+      "Duration": 0.25F,
+      "Offset": 0F,
+      "HasExitTime": false,
+      "ExitTime": 0.9502165F,
+      "Solo": false,
+      "Mute": false,
+      "HasFixedDuration": true,
+      "InterruptionSource": 0L,
+      "OrderedInterruption": true,
+      "CanTransitionToSelf": false,
+      "Conditions": [
+        {
+          "$type": "XEngine.Animation.AnimatorController+Condition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "Mode": 2L,
+          "ParamName": "MoveSpeed",
+          "Threshold": 3F
+        }
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+Transition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "AnyStateToSpellCastOmni_15",
+      "DestinationStateName": "SpellCastOmni",
+      "Duration": 0.25F,
+      "Offset": 0F,
+      "HasExitTime": false,
+      "ExitTime": 0.75F,
+      "Solo": false,
+      "Mute": false,
+      "HasFixedDuration": true,
+      "InterruptionSource": 0L,
+      "OrderedInterruption": true,
+      "CanTransitionToSelf": false,
+      "Conditions": [
+        {
+          "$type": "XEngine.Animation.AnimatorController+Condition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "Mode": 0L,
+          "ParamName": "SpellCastOmni",
+          "Threshold": 0F
+        }
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+Transition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "AnyStateToMeleeAttack1_16",
+      "DestinationStateName": "MeleeAttack1",
+      "Duration": 0.25F,
+      "Offset": 0F,
+      "HasExitTime": false,
+      "ExitTime": 0.75F,
+      "Solo": false,
+      "Mute": false,
+      "HasFixedDuration": true,
+      "InterruptionSource": 0L,
+      "OrderedInterruption": true,
+      "CanTransitionToSelf": true,
+      "Conditions": [
+        {
+          "$type": "XEngine.Animation.AnimatorController+Condition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "Mode": 0L,
+          "ParamName": "MeleeAttack1",
+          "Threshold": 0F
+        }
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+Transition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "AnyStateToReadySpellDirected_17",
+      "DestinationStateName": "ReadySpellDirected",
+      "Duration": 0.25F,
+      "Offset": 0F,
+      "HasExitTime": false,
+      "ExitTime": 0.75F,
+      "Solo": false,
+      "Mute": false,
+      "HasFixedDuration": true,
+      "InterruptionSource": 0L,
+      "OrderedInterruption": true,
+      "CanTransitionToSelf": false,
+      "Conditions": [
+        {
+          "$type": "XEngine.Animation.AnimatorController+Condition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "Mode": 0L,
+          "ParamName": "ReadySpellDirected",
+          "Threshold": 0F
+        }
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+Transition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "AnyStateToTame_18",
+      "DestinationStateName": "Tame",
+      "Duration": 0.25F,
+      "Offset": 0F,
+      "HasExitTime": false,
+      "ExitTime": 0.75F,
+      "Solo": false,
+      "Mute": false,
+      "HasFixedDuration": true,
+      "InterruptionSource": 0L,
+      "OrderedInterruption": true,
+      "CanTransitionToSelf": false,
+      "Conditions": [
+        {
+          "$type": "XEngine.Animation.AnimatorController+Condition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "Mode": 0L,
+          "ParamName": "Tame",
+          "Threshold": 0F
+        }
+      ]
+    }
+  ]
+}

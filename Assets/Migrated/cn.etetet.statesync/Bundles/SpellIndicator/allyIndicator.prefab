@@ -1,0 +1,83 @@
+{
+  "$id": 1,
+  "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "Name": "allyIndicator",
+  "AssetPath": "",
+  "Identifier": "11b5135d-11f3-4ec1-879c-6b5b8da6fbc0",
+  "Static": 0B,
+  "Enabled": 1B,
+  "EnabledInHierarchy": 1B,
+  "TagIndex": 0,
+  "LayerIndex": 9,
+  "HideFlags": 0,
+  "Transform": {
+    "$id": 2,
+    "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "_localPosition": {
+      "X": 0F,
+      "Y": 0F,
+      "Z": 0F
+    },
+    "_localScale": {
+      "X": 0.1F,
+      "Y": 0.1F,
+      "Z": 0.1F
+    },
+    "_localRotation": {
+      "X": 0F,
+      "Y": 0F,
+      "Z": 0F,
+      "W": 1F
+    }
+  },
+  "Components": [
+    {
+      "$type": "XEngine.Runtime.MeshCollider, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "_identifier": {
+        "$t": "g",
+        "$v": "7b9218d1-a7ff-4f67-b6ee-9f3766b1da9b"
+      },
+      "_enabled": true,
+      "_enabledInHierarchy": true,
+      "HideFlags": 0L,
+      "AssetPath": "",
+      "AssetID": {
+        "$t": "g",
+        "$v": "00000000-0000-0000-0000-000000000000"
+      },
+      "Name": "",
+      "mesh": {
+        "AssetID": "38151a92-9ae6-525d-b9cd-13fbcd700c8a"
+      },
+      "convex": false,
+      "isTrigger": false
+    },
+    {
+      "$type": "XEngine.Runtime.MeshRenderer, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "_identifier": {
+        "$t": "g",
+        "$v": "be86e09b-28d7-4e13-a3cc-a0907df7d07f"
+      },
+      "_enabled": true,
+      "_enabledInHierarchy": true,
+      "HideFlags": 0L,
+      "AssetPath": "",
+      "AssetID": {
+        "$t": "g",
+        "$v": "00000000-0000-0000-0000-000000000000"
+      },
+      "Name": "",
+      "Mesh": {
+        "AssetID": "38151a92-9ae6-525d-b9cd-13fbcd700c8a"
+      },
+      "Materials": [
+        {
+          "AssetID": "a328a4aa-7d3b-4e16-a5b1-2c36597d9b73"
+        }
+      ]
+    }
+  ],
+  "Children": [
+
+  ]
+}

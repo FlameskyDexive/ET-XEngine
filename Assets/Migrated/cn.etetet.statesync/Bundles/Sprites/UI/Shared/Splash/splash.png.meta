@@ -1,0 +1,94 @@
+{
+  "guid": "1a271d0b961c4c22a75d483932262b0f",
+  "importer": "TextureImporter",
+  "importerVersion": 3,
+  "settings": {
+    "textureType": 8,
+    "textureShape": 0,
+    "sRGB": true,
+    "generateMipmaps": false,
+    "minFilter": 1,
+    "magFilter": 1,
+    "wrapMode": 1,
+    "alphaSource": 1,
+    "maxSize": 2048,
+    "spriteMode": 2,
+    "pixelsPerUnit": 100F,
+    "sprites": [
+      {
+        "name": "splash_0",
+        "x": 6F,
+        "y": 18F,
+        "width": 356F,
+        "height": 86F,
+        "pivotX": 0F,
+        "pivotY": 0F,
+        "borderL": 310F,
+        "borderB": 0F,
+        "borderR": 42F,
+        "borderT": 0F
+      }
+    ],
+    "sprite": {
+      "$id": 1,
+      "Mode": 2L,
+      "PixelsPerUnit": 100F,
+      "GenerateTightMesh": false,
+      "TightMeshDetail": 1.5F,
+      "TightMeshAlphaThreshold": 1B,
+      "SecondaryTextures": {
+        "$id": 2,
+        "entries": [
+
+        ]
+      },
+      "SlicingTool": 1L,
+      "GeneratedPivot": 0L,
+      "GridCellSize": {
+        "X": 16,
+        "Y": 16
+      },
+      "GridCellCount": {
+        "X": 4,
+        "Y": 4
+      },
+      "GridOffset": {
+        "X": 0,
+        "Y": 0
+      },
+      "GridPadding": {
+        "X": 0,
+        "Y": 0
+      },
+      "KeepEmptyRects": false,
+      "IsoIsAlternate": false,
+      "Slices": {
+        "$id": 3,
+        "$values": [
+          {
+            "$id": 4,
+            "Name": "splash_0",
+            "Rect": [
+              6,
+              18,
+              356,
+              86
+            ],
+            "Alignment": 9L,
+            "CustomPivot": {
+              "X": 0F,
+              "Y": 0F
+            },
+            "PivotUnit": 0L,
+            "Border": {
+              "X": 310F,
+              "Y": 0F,
+              "Z": 42F,
+              "W": 0F
+            }
+          }
+        ]
+      }
+    }
+  }
+}

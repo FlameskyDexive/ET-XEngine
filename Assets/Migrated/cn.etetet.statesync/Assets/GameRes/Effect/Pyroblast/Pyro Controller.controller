@@ -1,0 +1,90 @@
+{
+  "$type": "XEngine.Animation.AnimatorController, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "Name": "Pyro Controller",
+  "DefaultStateName": "Flying",
+  "Parameters": [
+
+  ],
+  "States": [
+    {
+      "$type": "XEngine.Animation.AnimatorController+State, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "Flying",
+      "Tag": "",
+      "Speed": 1F,
+      "CycleOffset": 0F,
+      "WriteDefaults": true,
+      "Mirror": false,
+      "IKOnFeet": false,
+      "PosX": 370F,
+      "PosY": 120F,
+      "IsLooping": true,
+      "Motion": {
+        "AssetID": "ba3756ae-15f2-433d-863d-d7961fb0d0d7"
+      },
+      "TransitionNames": [
+
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+State, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "Fade",
+      "Tag": "",
+      "Speed": 5F,
+      "CycleOffset": 0F,
+      "WriteDefaults": false,
+      "Mirror": false,
+      "IKOnFeet": false,
+      "PosX": 370F,
+      "PosY": 300F,
+      "IsLooping": false,
+      "Motion": {
+        "AssetID": "0d43763b-8f9b-4d8a-b476-c5881fb43c8e"
+      },
+      "TransitionNames": [
+        "FadeToIdle_1"
+      ]
+    },
+    {
+      "$type": "XEngine.Animation.AnimatorController+State, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "Idle",
+      "Tag": "",
+      "Speed": 1F,
+      "CycleOffset": 0F,
+      "WriteDefaults": false,
+      "Mirror": false,
+      "IKOnFeet": false,
+      "PosX": 370F,
+      "PosY": 200F,
+      "IsLooping": false,
+      "Motion": {
+        "AssetID": "1cc2872d-0081-4f96-802a-997e2bb3fe8f"
+      },
+      "TransitionNames": [
+
+      ]
+    }
+  ],
+  "Transitions": [
+    {
+      "$type": "XEngine.Animation.AnimatorController+Transition, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "Name": "FadeToIdle_1",
+      "DestinationStateName": "Idle",
+      "Duration": 0F,
+      "Offset": 0F,
+      "HasExitTime": true,
+      "ExitTime": 1F,
+      "Solo": false,
+      "Mute": false,
+      "HasFixedDuration": false,
+      "InterruptionSource": 0L,
+      "OrderedInterruption": true,
+      "CanTransitionToSelf": true,
+      "Conditions": [
+
+      ]
+    }
+  ],
+  "AnyStateTransitions": [
+
+  ]
+}

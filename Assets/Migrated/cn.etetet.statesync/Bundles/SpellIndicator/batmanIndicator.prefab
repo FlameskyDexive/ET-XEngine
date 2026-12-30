@@ -1,0 +1,62 @@
+{
+  "$id": 1,
+  "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "Name": "batmanIndicator",
+  "AssetPath": "",
+  "Identifier": "9bc365d1-d807-44c3-995a-1953c809468c",
+  "Static": 0B,
+  "Enabled": 1B,
+  "EnabledInHierarchy": 1B,
+  "TagIndex": 0,
+  "LayerIndex": 9,
+  "HideFlags": 0,
+  "Transform": {
+    "$id": 2,
+    "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "_localPosition": {
+      "X": 1.81F,
+      "Y": 0F,
+      "Z": 0F
+    },
+    "_localScale": {
+      "X": 0.13F,
+      "Y": 0.13F,
+      "Z": 0.13F
+    },
+    "_localRotation": {
+      "X": 0F,
+      "Y": 0F,
+      "Z": 0F,
+      "W": 1F
+    }
+  },
+  "Components": [
+    {
+      "$type": "XEngine.Runtime.MeshRenderer, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "_identifier": {
+        "$t": "g",
+        "$v": "523daa6e-4d77-4d41-96f7-ce2828916379"
+      },
+      "_enabled": true,
+      "_enabledInHierarchy": true,
+      "HideFlags": 0L,
+      "AssetPath": "",
+      "AssetID": {
+        "$t": "g",
+        "$v": "00000000-0000-0000-0000-000000000000"
+      },
+      "Name": "",
+      "Mesh": {
+        "AssetID": "38151a92-9ae6-525d-b9cd-13fbcd700c8a"
+      },
+      "Materials": [
+        {
+          "AssetID": "19d822b7-3254-4e74-8623-e6e80cc65448"
+        }
+      ]
+    }
+  ],
+  "Children": [
+
+  ]
+}

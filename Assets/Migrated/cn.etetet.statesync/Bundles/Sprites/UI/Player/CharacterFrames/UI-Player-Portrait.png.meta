@@ -1,0 +1,304 @@
+{
+  "guid": "b93d253f463747e08af5ed2a9a6272bc",
+  "importer": "TextureImporter",
+  "importerVersion": 3,
+  "settings": {
+    "textureType": 8,
+    "textureShape": 0,
+    "sRGB": true,
+    "generateMipmaps": false,
+    "minFilter": 1,
+    "magFilter": 1,
+    "wrapMode": 1,
+    "alphaSource": 1,
+    "maxSize": 1024,
+    "spriteMode": 2,
+    "pixelsPerUnit": 100F,
+    "sprites": [
+      {
+        "name": "UI-Player-Portrait_0",
+        "x": 0F,
+        "y": 55F,
+        "width": 200F,
+        "height": 72F,
+        "pivotX": 0F,
+        "pivotY": 1F,
+        "borderL": 0F,
+        "borderB": 0F,
+        "borderR": 0F,
+        "borderT": 0F
+      },
+      {
+        "name": "UI-Player-Edge",
+        "x": 184F,
+        "y": 93F,
+        "width": 8F,
+        "height": 21F,
+        "pivotX": 0.5F,
+        "pivotY": 0.5F,
+        "borderL": 0F,
+        "borderB": 0F,
+        "borderR": 0F,
+        "borderT": 0F
+      },
+      {
+        "name": "UI-Player-Border",
+        "x": 125F,
+        "y": 93F,
+        "width": 53F,
+        "height": 21F,
+        "pivotX": 0.5F,
+        "pivotY": 0.5F,
+        "borderL": 0F,
+        "borderB": 0F,
+        "borderR": 0F,
+        "borderT": 0F
+      },
+      {
+        "name": "UI-Player-Vert",
+        "x": 184F,
+        "y": 103F,
+        "width": 10F,
+        "height": 12F,
+        "pivotX": 0.5F,
+        "pivotY": 0.5F,
+        "borderL": 0F,
+        "borderB": 0F,
+        "borderR": 0F,
+        "borderT": 0F
+      },
+      {
+        "name": "UI-Player-Small_Border",
+        "x": 156F,
+        "y": 103F,
+        "width": 3F,
+        "height": 12F,
+        "pivotX": 0.5F,
+        "pivotY": 0.5F,
+        "borderL": 0F,
+        "borderB": 0F,
+        "borderR": 0F,
+        "borderT": 0F
+      },
+      {
+        "name": "UI-Player-Small_Side",
+        "x": 181F,
+        "y": 100F,
+        "width": 12F,
+        "height": 3F,
+        "pivotX": 0.5F,
+        "pivotY": 0.5F,
+        "borderL": 0F,
+        "borderB": 0F,
+        "borderR": 0F,
+        "borderT": 0F
+      },
+      {
+        "name": "UI-Player-Centered_Edge",
+        "x": 181F,
+        "y": 103F,
+        "width": 12F,
+        "height": 12F,
+        "pivotX": 0.5F,
+        "pivotY": 0.5F,
+        "borderL": 0F,
+        "borderB": 0F,
+        "borderR": 0F,
+        "borderT": 0F
+      }
+    ],
+    "sprite": {
+      "$id": 1,
+      "Mode": 2L,
+      "PixelsPerUnit": 100F,
+      "GenerateTightMesh": false,
+      "TightMeshDetail": 1.5F,
+      "TightMeshAlphaThreshold": 1B,
+      "SecondaryTextures": {
+        "$id": 2,
+        "entries": [
+
+        ]
+      },
+      "SlicingTool": 1L,
+      "GeneratedPivot": 0L,
+      "GridCellSize": {
+        "X": 16,
+        "Y": 16
+      },
+      "GridCellCount": {
+        "X": 4,
+        "Y": 4
+      },
+      "GridOffset": {
+        "X": 0,
+        "Y": 0
+      },
+      "GridPadding": {
+        "X": 0,
+        "Y": 0
+      },
+      "KeepEmptyRects": false,
+      "IsoIsAlternate": false,
+      "Slices": {
+        "$id": 3,
+        "$values": [
+          {
+            "$id": 4,
+            "Name": "UI-Player-Portrait_0",
+            "Rect": [
+              0,
+              55,
+              200,
+              72
+            ],
+            "Alignment": 9L,
+            "CustomPivot": {
+              "X": 0F,
+              "Y": 1F
+            },
+            "PivotUnit": 0L,
+            "Border": {
+              "X": 0F,
+              "Y": 0F,
+              "Z": 0F,
+              "W": 0F
+            }
+          },
+          {
+            "$id": 5,
+            "Name": "UI-Player-Edge",
+            "Rect": [
+              184,
+              93,
+              8,
+              21
+            ],
+            "Alignment": 9L,
+            "CustomPivot": {
+              "X": 0.5F,
+              "Y": 0.5F
+            },
+            "PivotUnit": 0L,
+            "Border": {
+              "X": 0F,
+              "Y": 0F,
+              "Z": 0F,
+              "W": 0F
+            }
+          },
+          {
+            "$id": 6,
+            "Name": "UI-Player-Border",
+            "Rect": [
+              125,
+              93,
+              53,
+              21
+            ],
+            "Alignment": 9L,
+            "CustomPivot": {
+              "X": 0.5F,
+              "Y": 0.5F
+            },
+            "PivotUnit": 0L,
+            "Border": {
+              "X": 0F,
+              "Y": 0F,
+              "Z": 0F,
+              "W": 0F
+            }
+          },
+          {
+            "$id": 7,
+            "Name": "UI-Player-Vert",
+            "Rect": [
+              184,
+              103,
+              10,
+              12
+            ],
+            "Alignment": 9L,
+            "CustomPivot": {
+              "X": 0.5F,
+              "Y": 0.5F
+            },
+            "PivotUnit": 0L,
+            "Border": {
+              "X": 0F,
+              "Y": 0F,
+              "Z": 0F,
+              "W": 0F
+            }
+          },
+          {
+            "$id": 8,
+            "Name": "UI-Player-Small_Border",
+            "Rect": [
+              156,
+              103,
+              3,
+              12
+            ],
+            "Alignment": 9L,
+            "CustomPivot": {
+              "X": 0.5F,
+              "Y": 0.5F
+            },
+            "PivotUnit": 0L,
+            "Border": {
+              "X": 0F,
+              "Y": 0F,
+              "Z": 0F,
+              "W": 0F
+            }
+          },
+          {
+            "$id": 9,
+            "Name": "UI-Player-Small_Side",
+            "Rect": [
+              181,
+              100,
+              12,
+              3
+            ],
+            "Alignment": 9L,
+            "CustomPivot": {
+              "X": 0.5F,
+              "Y": 0.5F
+            },
+            "PivotUnit": 0L,
+            "Border": {
+              "X": 0F,
+              "Y": 0F,
+              "Z": 0F,
+              "W": 0F
+            }
+          },
+          {
+            "$id": 10,
+            "Name": "UI-Player-Centered_Edge",
+            "Rect": [
+              181,
+              103,
+              12,
+              12
+            ],
+            "Alignment": 9L,
+            "CustomPivot": {
+              "X": 0.5F,
+              "Y": 0.5F
+            },
+            "PivotUnit": 0L,
+            "Border": {
+              "X": 0F,
+              "Y": 0F,
+              "Z": 0F,
+              "W": 0F
+            }
+          }
+        ]
+      }
+    }
+  }
+}

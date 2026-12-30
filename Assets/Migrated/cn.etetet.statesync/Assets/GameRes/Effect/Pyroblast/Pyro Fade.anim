@@ -1,0 +1,101 @@
+{
+  "$type": "XEngine.Runtime.AnimationClip, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "Name": "Pyro Fade",
+  "Duration": 0.25F,
+  "TicksPerSecond": 20F,
+  "FrameRate": 20F,
+  "DurationInTicks": 5F,
+  "Wrap": 0,
+  "LoopTime": false,
+  "Bones": [
+
+  ],
+  "BlendShapes": [
+
+  ],
+  "GenericCurves": [
+    {
+      "Path": "pyroblast_missile",
+      "TypeName": "XEngine.Runtime.SkinnedMeshRenderer",
+      "Property": "material._Color.r",
+      "Curve": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.8F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "Path": "pyroblast_missile",
+      "TypeName": "XEngine.Runtime.SkinnedMeshRenderer",
+      "Property": "material._Color.g",
+      "Curve": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.8F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "Path": "pyroblast_missile",
+      "TypeName": "XEngine.Runtime.SkinnedMeshRenderer",
+      "Property": "material._Color.b",
+      "Curve": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.8F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "Path": "pyroblast_missile",
+      "TypeName": "XEngine.Runtime.SkinnedMeshRenderer",
+      "Property": "material._Color.a",
+      "Curve": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 1F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.25F,
+            "Value": 0F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      }
+    }
+  ]
+}

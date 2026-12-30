@@ -15,10 +15,18 @@ namespace ET.Server
 				return;
 			}
 
-			unit.GetComponent<TargetComponent>().Unit = target;
+			TargetComponent targetComponent = unit.GetComponent<TargetComponent>();
+			if (targetComponent != null)
+			{
+				targetComponent.Unit = target;
+			}
 			
 			// 有可接任务则发送任务信息
 			QuestComponent questComponent = unit.GetComponent<QuestComponent>();
+			if (questComponent == null)
+			{
+				return;
+			}
 			
             QuestConfigCategory questConfigCategory = unit.Fiber().GetSingleton<QuestConfigCategory>();
             HashSet<int> allIds = questConfigCategory.GetAllQuestsById(target.Id);
@@ -39,7 +47,7 @@ namespace ET.Server
 					Show_QuestInfo questInfo = Show_QuestInfo.Create();
 					questInfo.QuestId = questId;
 					// 已接已完成
-					if (submitQuestIds.Contains(questId))
+					if (submitQuestIds != null && submitQuestIds.Contains(questId))
 					{
 						questInfo.Status = (int)QuestStatus.Submited;
 					}
@@ -51,7 +59,7 @@ namespace ET.Server
 				}
 				else
 				{
-					if (!questIds.Contains(questId))
+					if (questIds == null || !questIds.Contains(questId))
 					{
 						continue;
 					}

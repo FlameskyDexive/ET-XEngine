@@ -1,0 +1,4189 @@
+{
+  "$type": "XEngine.Runtime.AnimationClip, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "Name": "Druid Cat - KneelLoop [67]",
+  "Duration": 1.98F,
+  "TicksPerSecond": 30F,
+  "FrameRate": 30F,
+  "DurationInTicks": 59.4F,
+  "Wrap": 1,
+  "LoopTime": true,
+  "Bones": [
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0",
+      "PosX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.035245575F,
+            "TangentIn": 0.042845335F,
+            "TangentOut": 0.042845335F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.132F,
+            "Value": 0.040901154F,
+            "TangentIn": 0.042845394F,
+            "TangentOut": 0.03136378F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.264F,
+            "Value": 0.04500587F,
+            "TangentIn": 0.031006664F,
+            "TangentOut": 0.018623363F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.462F,
+            "Value": 0.047680244F,
+            "TangentIn": 0.0036087174F,
+            "TangentOut": 0.0036089611F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.6F,
+            "Value": 0.04710431F,
+            "TangentIn": -0.012419932F,
+            "TangentOut": -0.012420394F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.155F,
+            "Value": 0.03127475F,
+            "TangentIn": -0.032038603F,
+            "TangentOut": -0.032038458F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.3000001F,
+            "Value": 0.027395977F,
+            "TangentIn": -0.020593474F,
+            "TangentOut": -0.020593423F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.4333334F,
+            "Value": 0.025186688F,
+            "TangentIn": -0.0044982824F,
+            "TangentOut": -0.00449833F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.5666667F,
+            "Value": 0.025105745F,
+            "TangentIn": 0.010912633F,
+            "TangentOut": 0.01091278F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.749F,
+            "Value": 0.027765967F,
+            "TangentIn": 0.024595952F,
+            "TangentOut": 0.024595682F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9333334F,
+            "Value": 0.03295607F,
+            "TangentIn": 0.034342706F,
+            "TangentOut": 0.03434266F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.98F,
+            "Value": 0.034558725F,
+            "TangentIn": 0.03434245F,
+            "TangentOut": 0.03434245F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "PosY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.20855957F,
+            "TangentIn": -0.0041638F,
+            "TangentOut": -0.0041638F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.132F,
+            "Value": -0.20910913F,
+            "TangentIn": -0.0041627893F,
+            "TangentOut": -0.010657249F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.264F,
+            "Value": -0.21053669F,
+            "TangentIn": -0.010865673F,
+            "TangentOut": -0.014762794F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.462F,
+            "Value": -0.21362218F,
+            "TangentIn": -0.016957894F,
+            "TangentOut": -0.016957622F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.6F,
+            "Value": -0.21592163F,
+            "TangentIn": -0.016349042F,
+            "TangentOut": -0.01634954F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.155F,
+            "Value": -0.21898212F,
+            "TangentIn": 0.007672873F,
+            "TangentOut": 0.0076723746F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.3000001F,
+            "Value": -0.21740492F,
+            "TangentIn": 0.014608677F,
+            "TangentOut": 0.014608397F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.4333334F,
+            "Value": -0.21537882F,
+            "TangentIn": 0.016959837F,
+            "TangentOut": 0.01695875F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.5666667F,
+            "Value": -0.21315087F,
+            "TangentIn": 0.015972972F,
+            "TangentOut": 0.01597337F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.749F,
+            "Value": -0.21045797F,
+            "TangentIn": 0.011492923F,
+            "TangentOut": 0.011492577F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9333334F,
+            "Value": -0.20883507F,
+            "TangentIn": 0.0041326922F,
+            "TangentOut": 0.004132445F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.98F,
+            "Value": -0.20864223F,
+            "TangentIn": 0.0041313577F,
+            "TangentOut": 0.0041313577F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "PosZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0F,
+            "TangentIn": -0F,
+            "TangentOut": -0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.132F,
+            "Value": 0F,
+            "TangentIn": -0F,
+            "TangentOut": -0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.264F,
+            "Value": 0F,
+            "TangentIn": -0F,
+            "TangentOut": -0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.462F,
+            "Value": 0F,
+            "TangentIn": -0F,
+            "TangentOut": -0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.6F,
+            "Value": 0F,
+            "TangentIn": -0F,
+            "TangentOut": -0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.155F,
+            "Value": 0F,
+            "TangentIn": -0F,
+            "TangentOut": -0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.3000001F,
+            "Value": 0F,
+            "TangentIn": -0F,
+            "TangentOut": -0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.4333334F,
+            "Value": 0F,
+            "TangentIn": -0F,
+            "TangentOut": -0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.5666667F,
+            "Value": 0F,
+            "TangentIn": -0F,
+            "TangentOut": -0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.749F,
+            "Value": 0F,
+            "TangentIn": -0F,
+            "TangentOut": -0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9333334F,
+            "Value": 0F,
+            "TangentIn": -0F,
+            "TangentOut": -0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.98F,
+            "Value": 0F,
+            "TangentIn": -0F,
+            "TangentOut": -0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 1F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 1F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_1/druidcat_bone_5",
+      "PosX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.28485343F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.98F,
+            "Value": 0.28485343F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "PosY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.081052065F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.98F,
+            "Value": -0.081052065F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "PosZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.0016211919F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.98F,
+            "Value": -0.0016211919F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.0043336046F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.0043336046F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.023834286F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.023834286F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.072174326F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.072174326F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.9970978F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.9970978F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_1/druidcat_bone_5/druidcat_bone_15",
+      "PosX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.23620637F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.98F,
+            "Value": 0.23620637F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "PosY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.031051187F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.98F,
+            "Value": 0.031051187F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "PosZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.00015037584F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.98F,
+            "Value": -0.00015037584F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.036041804F,
+            "TangentIn": 0.016634502F,
+            "TangentOut": 0.016634502F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.2333333F,
+            "Value": 0.035045844F,
+            "TangentIn": -0.009170131F,
+            "TangentOut": -0.009170131F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.035694428F,
+            "TangentIn": 0.009626535F,
+            "TangentOut": 0.009626535F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.05343668F,
+            "TangentIn": -0.07209241F,
+            "TangentOut": -0.07209241F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.2333333F,
+            "Value": -0.044939693F,
+            "TangentIn": 0.03404514F,
+            "TangentOut": 0.03404514F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.051853895F,
+            "TangentIn": -0.04617131F,
+            "TangentOut": -0.04617131F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.08404635F,
+            "TangentIn": 0.0074158604F,
+            "TangentOut": 0.0074158604F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.2333333F,
+            "Value": -0.0682606F,
+            "TangentIn": -0.022990309F,
+            "TangentOut": -0.022990309F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.08407103F,
+            "TangentIn": -0.0022812127F,
+            "TangentOut": -0.0022812127F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.99437505F,
+            "TangentIn": -0.0039428473F,
+            "TangentOut": -0.0039428473F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.2333333F,
+            "Value": 0.99603856F,
+            "TangentIn": 0.00028431424F,
+            "TangentOut": 0.00028431424F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.9944693F,
+            "TangentIn": -0.002909295F,
+            "TangentOut": -0.002909295F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_2/druidcat_bone_6",
+      "PosX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.0018249074F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.98F,
+            "Value": 0.0018249074F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "PosY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.071033604F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.98F,
+            "Value": -0.071033604F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "PosZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.11107159F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.98F,
+            "Value": -0.11107159F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.017822657F,
+            "TangentIn": 0.009240824F,
+            "TangentOut": 0.009240824F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.9666667F,
+            "Value": -0.018954841F,
+            "TangentIn": -0.0072612497F,
+            "TangentOut": -0.0072612497F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.8666668F,
+            "Value": -0.018772889F,
+            "TangentIn": 0.0068538766F,
+            "TangentOut": 0.0068538766F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.018065315F,
+            "TangentIn": 0.007313471F,
+            "TangentOut": 0.007313471F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.01727307F,
+            "TangentIn": -0.009233392F,
+            "TangentOut": -0.009233392F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.9666667F,
+            "Value": -0.016811205F,
+            "TangentIn": 0.0073108426F,
+            "TangentOut": 0.0073108426F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.8666668F,
+            "Value": -0.016306158F,
+            "TangentIn": -0.006748153F,
+            "TangentOut": -0.006748153F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.017014576F,
+            "TangentIn": -0.007446128F,
+            "TangentOut": -0.007446128F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.24188632F,
+            "TangentIn": -0.10540231F,
+            "TangentOut": -0.10540231F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.9666667F,
+            "Value": 0.24104078F,
+            "TangentIn": 0.08072004F,
+            "TangentOut": 0.08072004F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.8666668F,
+            "Value": 0.25238177F,
+            "TangentIn": -0.07144281F,
+            "TangentOut": -0.07144281F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.24463299F,
+            "TangentIn": -0.08151748F,
+            "TangentOut": -0.08151748F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.96998715F,
+            "TangentIn": 0.026083587F,
+            "TangentOut": 0.026083587F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.9666667F,
+            "Value": 0.9701842F,
+            "TangentIn": -0.0200692F,
+            "TangentOut": -0.0200692F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.8666668F,
+            "Value": 0.9673082F,
+            "TangentIn": 0.018654749F,
+            "TangentOut": 0.018654749F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.9692981F,
+            "TangentIn": 0.020701235F,
+            "TangentOut": 0.020701235F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_2/druidcat_bone_7",
+      "PosX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.0005955836F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.98F,
+            "Value": 0.0005955836F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "PosY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.035871167F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.98F,
+            "Value": -0.035871167F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "PosZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.11115064F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.98F,
+            "Value": 0.11115064F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.0044251797F,
+            "TangentIn": 0.0055723586F,
+            "TangentOut": 0.0055723586F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.9666667F,
+            "Value": 0.004820557F,
+            "TangentIn": -0.0038463403F,
+            "TangentOut": -0.0038463403F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9333334F,
+            "Value": 0.004128442F,
+            "TangentIn": 0.004113932F,
+            "TangentOut": 0.004113932F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.004273436F,
+            "TangentIn": 0.0043498054F,
+            "TangentOut": 0.0043498054F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.08401747F,
+            "TangentIn": 0.005622133F,
+            "TangentOut": 0.005622133F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.9666667F,
+            "Value": -0.08389555F,
+            "TangentIn": -0.0036723947F,
+            "TangentOut": -0.0036723947F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9333334F,
+            "Value": -0.084259704F,
+            "TangentIn": 0.0036435544F,
+            "TangentOut": 0.0036435544F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.084138155F,
+            "TangentIn": 0.0036464536F,
+            "TangentOut": 0.0036464536F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.17160562F,
+            "TangentIn": -0.10151803F,
+            "TangentOut": -0.10151803F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.9666667F,
+            "Value": -0.1734603F,
+            "TangentIn": 0.074896514F,
+            "TangentOut": 0.074896514F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9333334F,
+            "Value": -0.16635439F,
+            "TangentIn": -0.07643127F,
+            "TangentOut": -0.07643127F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.16896273F,
+            "TangentIn": -0.07825011F,
+            "TangentOut": -0.07825011F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.9815666F,
+            "TangentIn": -0.017473698F,
+            "TangentOut": -0.017473698F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.9666667F,
+            "Value": 0.9812491F,
+            "TangentIn": 0.012946141F,
+            "TangentOut": 0.012946141F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9333334F,
+            "Value": 0.9824508F,
+            "TangentIn": -0.012651969F,
+            "TangentOut": -0.012651969F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.9820153F,
+            "TangentIn": -0.013064112F,
+            "TangentOut": -0.013064112F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_1",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.0003662264F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.0003662264F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.01229893F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.01229893F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.08810672F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.08810672F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.99603504F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.99603504F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_1/druidcat_bone_4",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.07205314F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.07205314F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.0014953399F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.0014953399F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.021087982F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.021087982F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.9971767F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.9971767F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_1/druidcat_bone_5/druidcat_bone_15/druidcat_bone_21",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.121063426F,
+            "TangentIn": -0.0031080095F,
+            "TangentOut": -0.0031080095F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.8000001F,
+            "Value": -0.1332401F,
+            "TangentIn": -0.017421395F,
+            "TangentOut": -0.017421395F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.7333335F,
+            "Value": -0.12555228F,
+            "TangentIn": 0.02213234F,
+            "TangentOut": 0.02213234F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.121450916F,
+            "TangentIn": 0.0116295805F,
+            "TangentOut": 0.0116295805F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.10934495F,
+            "TangentIn": -0.021116136F,
+            "TangentOut": -0.021116136F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.8000001F,
+            "Value": 0.06994264F,
+            "TangentIn": -0.048851747F,
+            "TangentOut": -0.048851747F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.7333335F,
+            "Value": 0.09794829F,
+            "TangentIn": 0.061267078F,
+            "TangentOut": 0.061267078F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.10853284F,
+            "TangentIn": 0.024356406F,
+            "TangentOut": 0.024356406F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.03729182F,
+            "TangentIn": -0.058040094F,
+            "TangentOut": -0.058040094F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.8000001F,
+            "Value": 0.020723427F,
+            "TangentIn": 0.053438827F,
+            "TangentOut": 0.053438827F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.7333335F,
+            "Value": 0.051690836F,
+            "TangentIn": -0.05219496F,
+            "TangentOut": -0.05219496F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.03915176F,
+            "TangentIn": -0.05580545F,
+            "TangentOut": -0.05580545F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.9858989F,
+            "TangentIn": 0.004091263F,
+            "TangentOut": 0.004091263F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.8000001F,
+            "Value": 0.9883955F,
+            "TangentIn": -1.2517063E-05F,
+            "TangentOut": -1.2517063E-05F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.7333335F,
+            "Value": 0.9858858F,
+            "TangentIn": -0.0005319712F,
+            "TangentOut": -0.0005319712F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.9858689F,
+            "TangentIn": 0.0010317537F,
+            "TangentOut": 0.0010317537F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_1/druidcat_bone_5/druidcat_bone_15/druidcat_bone_21/druidcat_bone_26",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.024627684F,
+            "TangentIn": 0.033054203F,
+            "TangentOut": 0.033054203F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.36666667F,
+            "Value": -0.0126878135F,
+            "TangentIn": 0.03138766F,
+            "TangentOut": 0.03138766F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.7666667F,
+            "Value": -0.017711185F,
+            "TangentIn": -0.039723817F,
+            "TangentOut": -0.039723817F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.5333334F,
+            "Value": -0.03786222F,
+            "TangentIn": 0.021360798F,
+            "TangentOut": 0.021360798F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.02539032F,
+            "TangentIn": 0.022894997F,
+            "TangentOut": 0.022894997F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.12728848F,
+            "TangentIn": 0.18874055F,
+            "TangentOut": 0.18874055F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.36666667F,
+            "Value": -0.059044722F,
+            "TangentIn": 0.18061167F,
+            "TangentOut": 0.18061167F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.7666667F,
+            "Value": -0.06926682F,
+            "TangentIn": -0.13691078F,
+            "TangentOut": -0.13691078F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.5333334F,
+            "Value": -0.16757385F,
+            "TangentIn": 0.016028896F,
+            "TangentOut": 0.016028896F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.1307267F,
+            "TangentIn": 0.10318744F,
+            "TangentOut": 0.10318744F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.004669395F,
+            "TangentIn": -0.036461264F,
+            "TangentOut": -0.036461264F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.36666667F,
+            "Value": -0.016950531F,
+            "TangentIn": -0.08733743F,
+            "TangentOut": -0.08733743F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.7666667F,
+            "Value": -0.053899005F,
+            "TangentIn": -0.0642108F,
+            "TangentOut": -0.0642108F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.5333334F,
+            "Value": -0.025782626F,
+            "TangentIn": 0.09917955F,
+            "TangentOut": 0.09917955F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.0040392894F,
+            "TangentIn": 0.018921517F,
+            "TangentOut": 0.018921517F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.99154896F,
+            "TangentIn": 0.024572609F,
+            "TangentOut": 0.024572609F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.36666667F,
+            "Value": 0.9980308F,
+            "TangentIn": 0.009668467F,
+            "TangentOut": 0.009668467F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.7666667F,
+            "Value": 0.9959836F,
+            "TangentIn": -0.013787437F,
+            "TangentOut": -0.013787437F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.5333334F,
+            "Value": 0.9847948F,
+            "TangentIn": 0.0061449464F,
+            "TangentOut": 0.0061449464F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.99108505F,
+            "TangentIn": 0.0143175945F,
+            "TangentOut": 0.0143175945F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_1/druidcat_bone_5/druidcat_bone_15/druidcat_bone_21/druidcat_bone_26/druidcat_bone_31",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.0016479286F,
+            "TangentIn": 0.013860877F,
+            "TangentOut": 0.013860877F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.36666667F,
+            "Value": 0.004772899F,
+            "TangentIn": -0.00012467378F,
+            "TangentOut": -0.00012467378F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.0666667F,
+            "Value": -0.00036183881F,
+            "TangentIn": -0.006366638F,
+            "TangentOut": -0.006366638F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.7333335F,
+            "Value": -0.0030633283F,
+            "TangentIn": 0.009559255F,
+            "TangentOut": 0.009559255F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.00095702574F,
+            "TangentIn": 0.023158481F,
+            "TangentOut": 0.023158481F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.123201154F,
+            "TangentIn": 0.05299553F,
+            "TangentOut": 0.05299553F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.36666667F,
+            "Value": -0.09545418F,
+            "TangentIn": 0.117052115F,
+            "TangentOut": 0.117052115F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.0666667F,
+            "Value": -0.04015244F,
+            "TangentIn": -0.02383497F,
+            "TangentOut": -0.02383497F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.7333335F,
+            "Value": -0.1065675F,
+            "TangentIn": -0.1057802F,
+            "TangentOut": -0.1057802F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.122043304F,
+            "TangentIn": -0.039264083F,
+            "TangentOut": -0.039264083F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.010376118F,
+            "TangentIn": 0.13036686F,
+            "TangentOut": 0.13036686F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.36666667F,
+            "Value": 0.047698736F,
+            "TangentIn": 0.058033984F,
+            "TangentOut": 0.058033984F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.0666667F,
+            "Value": -0.010743719F,
+            "TangentIn": -0.16188124F,
+            "TangentOut": -0.16188124F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.7333335F,
+            "Value": -0.03337124F,
+            "TangentIn": 0.12401292F,
+            "TangentOut": 0.12401292F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.0045923037F,
+            "TangentIn": 0.19441845F,
+            "TangentOut": 0.19441845F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.99232614F,
+            "TangentIn": 0.004856586F,
+            "TangentOut": 0.004856586F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.36666667F,
+            "Value": 0.9942789F,
+            "TangentIn": 0.00845432F,
+            "TangentOut": 0.00845432F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.0666667F,
+            "Value": 0.99913573F,
+            "TangentIn": -0.002700987F,
+            "TangentOut": -0.002700987F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.7333335F,
+            "Value": 0.9937406F,
+            "TangentIn": -0.00714987F,
+            "TangentOut": -0.00714987F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.9925137F,
+            "TangentIn": -0.0050800904F,
+            "TangentOut": -0.0050800904F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_1/druidcat_bone_5/druidcat_bone_15/druidcat_bone_21/druidcat_bone_26/druidcat_bone_31/druidcat_bone_34",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.017822906F,
+            "TangentIn": 0.035658684F,
+            "TangentOut": 0.035658684F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.40000004F,
+            "Value": 0.03076547F,
+            "TangentIn": 0.027122766F,
+            "TangentOut": 0.027122766F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.1666667F,
+            "Value": 0.016405119F,
+            "TangentIn": -0.043881666F,
+            "TangentOut": -0.043881666F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.6333334F,
+            "Value": 0.009033264F,
+            "TangentIn": 0.01165861F,
+            "TangentOut": 0.01165861F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.017011855F,
+            "TangentIn": 0.029130446F,
+            "TangentOut": 0.029130446F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.09149297F,
+            "TangentIn": -0.14469644F,
+            "TangentOut": -0.14469644F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.40000004F,
+            "Value": -0.13712992F,
+            "TangentIn": -0.058967F,
+            "TangentOut": -0.058967F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.1666667F,
+            "Value": -0.06286588F,
+            "TangentIn": 0.15123717F,
+            "TangentOut": 0.15123717F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.6333334F,
+            "Value": -0.04326625F,
+            "TangentIn": -0.07230231F,
+            "TangentOut": -0.07230231F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.08712308F,
+            "TangentIn": -0.1566379F,
+            "TangentOut": -0.1566379F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.12872522F,
+            "TangentIn": 0.043979283F,
+            "TangentOut": 0.043979283F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.40000004F,
+            "Value": -0.10493938F,
+            "TangentIn": 0.09087992F,
+            "TangentOut": 0.09087992F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.1666667F,
+            "Value": -0.07019936F,
+            "TangentIn": -0.043463673F,
+            "TangentOut": -0.043463673F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.6333334F,
+            "Value": -0.10788534F,
+            "TangentIn": -0.092353575F,
+            "TangentOut": -0.092353575F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.12750499F,
+            "TangentIn": -0.04419196F,
+            "TangentOut": -0.04419196F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.98728985F,
+            "TangentIn": -0.008727908F,
+            "TangentOut": -0.008727908F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.40000004F,
+            "Value": 0.98449814F,
+            "TangentIn": 0.0006258484F,
+            "TangentOut": 0.0006258484F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.1666667F,
+            "Value": 0.9954149F,
+            "TangentIn": 0.007209785F,
+            "TangentOut": 0.007209785F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.6333334F,
+            "Value": 0.99318033F,
+            "TangentIn": -0.013288571F,
+            "TangentOut": -0.013288571F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.9878576F,
+            "TangentIn": -0.019553252F,
+            "TangentOut": -0.019553252F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_1/druidcat_bone_5/druidcat_bone_15/druidcat_bone_22",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.22217046F,
+            "TangentIn": -0.019537209F,
+            "TangentOut": -0.019537209F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.9333334F,
+            "Value": 0.21949053F,
+            "TangentIn": 0.016059503F,
+            "TangentOut": 0.016059503F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.7666668F,
+            "Value": 0.2253495F,
+            "TangentIn": -0.010073492F,
+            "TangentOut": -0.010073492F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.22268249F,
+            "TangentIn": -0.01589473F,
+            "TangentOut": -0.01589473F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.15582693F,
+            "TangentIn": 0.114587985F,
+            "TangentOut": 0.114587985F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.9333334F,
+            "Value": -0.15667747F,
+            "TangentIn": -0.08162588F,
+            "TangentOut": -0.08162588F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.7666668F,
+            "Value": -0.17327283F,
+            "TangentIn": 0.061172083F,
+            "TangentOut": 0.061172083F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.15860707F,
+            "TangentIn": 0.08242183F,
+            "TangentOut": 0.08242183F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.27695096F,
+            "TangentIn": -0.09536325F,
+            "TangentOut": -0.09536325F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.9333334F,
+            "Value": 0.24913242F,
+            "TangentIn": 0.055643104F,
+            "TangentOut": 0.055643104F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.7666668F,
+            "Value": 0.28707826F,
+            "TangentIn": -0.017983334F,
+            "TangentOut": -0.017983334F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.2790812F,
+            "TangentIn": -0.05905225F,
+            "TangentOut": -0.05905225F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.9217681F,
+            "TangentIn": 0.05227446F,
+            "TangentOut": 0.05227446F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.9333334F,
+            "Value": 0.9301662F,
+            "TangentIn": -0.03244758F,
+            "TangentOut": -0.03244758F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.7666668F,
+            "Value": 0.9147569F,
+            "TangentIn": 0.01970442F,
+            "TangentOut": 0.01970442F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.92052704F,
+            "TangentIn": 0.036165025F,
+            "TangentOut": 0.036165025F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_1/druidcat_bone_5/druidcat_bone_15/druidcat_bone_22/druidcat_bone_27",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.0038147664F,
+            "TangentIn": -0.002752931F,
+            "TangentOut": -0.002752931F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.86666673F,
+            "Value": -0.0043816967F,
+            "TangentIn": 0.0016446551F,
+            "TangentOut": 0.0016446551F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.7666668F,
+            "Value": -0.0033806097F,
+            "TangentIn": -0.0014951024F,
+            "TangentOut": -0.0014951024F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.0037465207F,
+            "TangentIn": -0.0020499567F,
+            "TangentOut": -0.0020499567F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.0075988234F,
+            "TangentIn": -0.0057307486F,
+            "TangentOut": -0.0057307486F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.86666673F,
+            "Value": -0.008714066F,
+            "TangentIn": 0.0034717845F,
+            "TangentOut": 0.0034717845F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.7666668F,
+            "Value": -0.0067227497F,
+            "TangentIn": -0.0027865176F,
+            "TangentOut": -0.0027865176F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.0074544223F,
+            "TangentIn": -0.004328236F,
+            "TangentOut": -0.004328236F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.15725702F,
+            "TangentIn": 0.11670201F,
+            "TangentOut": 0.11670201F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.86666673F,
+            "Value": 0.18022649F,
+            "TangentIn": -0.07345766F,
+            "TangentOut": -0.07345766F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.7666668F,
+            "Value": 0.13924056F,
+            "TangentIn": 0.057374295F,
+            "TangentOut": 0.057374295F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.15428708F,
+            "TangentIn": 0.089067884F,
+            "TangentOut": 0.089067884F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.9875211F,
+            "TangentIn": -0.018875597F,
+            "TangentOut": -0.018875597F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.86666673F,
+            "Value": 0.9835768F,
+            "TangentIn": 0.013498665F,
+            "TangentOut": 0.013498665F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.7666668F,
+            "Value": 0.99023F,
+            "TangentIn": -0.008099385F,
+            "TangentOut": -0.008099385F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.98799086F,
+            "TangentIn": -0.013811552F,
+            "TangentOut": -0.013811552F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_1/druidcat_bone_5/druidcat_bone_15/druidcat_bone_22/druidcat_bone_27/druidcat_bone_32",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.0028381962F,
+            "TangentIn": 0.0019806507F,
+            "TangentOut": 0.0019806507F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.9666667F,
+            "Value": 0.00312348F,
+            "TangentIn": -0.0016701343F,
+            "TangentOut": -0.0016701343F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9000001F,
+            "Value": 0.0026863567F,
+            "TangentIn": 0.0013734215F,
+            "TangentOut": 0.0013734215F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.0027814663F,
+            "TangentIn": 0.0014796535F,
+            "TangentOut": 0.0014796535F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.005737449F,
+            "TangentIn": 0.004116562F,
+            "TangentOut": 0.004116562F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.9666667F,
+            "Value": 0.006283376F,
+            "TangentIn": -0.0032548287F,
+            "TangentOut": -0.0032548287F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9000001F,
+            "Value": 0.005433965F,
+            "TangentIn": 0.002746808F,
+            "TangentOut": 0.002746808F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.0056241783F,
+            "TangentIn": 0.002959321F,
+            "TangentOut": 0.002959321F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.11856372F,
+            "TangentIn": -0.082473F,
+            "TangentOut": -0.082473F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.9666667F,
+            "Value": -0.12979151F,
+            "TangentIn": 0.067773454F,
+            "TangentOut": 0.067773454F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9000001F,
+            "Value": -0.112301365F,
+            "TangentIn": -0.056919884F,
+            "TangentOut": -0.056919884F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.11623636F,
+            "TangentIn": -0.06112403F,
+            "TangentOut": -0.06112403F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.9929258F,
+            "TangentIn": -0.00999391F,
+            "TangentOut": -0.00999391F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.9666667F,
+            "Value": 0.99151653F,
+            "TangentIn": 0.00889779F,
+            "TangentOut": 0.00889779F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9000001F,
+            "Value": 0.99365574F,
+            "TangentIn": -0.006451613F,
+            "TangentOut": -0.006451613F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.9932018F,
+            "TangentIn": -0.0071096234F,
+            "TangentOut": -0.0071096234F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_1/druidcat_bone_5/druidcat_bone_15/druidcat_bone_22/druidcat_bone_27/druidcat_bone_32/druidcat_bone_35",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.24567342F,
+            "TangentIn": 0.011327415F,
+            "TangentOut": 0.011327415F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1F,
+            "Value": -0.24922724F,
+            "TangentIn": -0.0120916115F,
+            "TangentOut": -0.0120916115F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.24617492F,
+            "TangentIn": 0.015042236F,
+            "TangentOut": 0.015042236F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.18384218F,
+            "TangentIn": -0.032889694F,
+            "TangentOut": -0.032889694F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1F,
+            "Value": 0.18704985F,
+            "TangentIn": 0.029770259F,
+            "TangentOut": 0.029770259F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.18499607F,
+            "TangentIn": -0.03327227F,
+            "TangentOut": -0.03327227F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.20404635F,
+            "TangentIn": 0.037102547F,
+            "TangentOut": 0.037102547F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1F,
+            "Value": -0.20276484F,
+            "TangentIn": -0.028272247F,
+            "TangentOut": -0.028272247F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.2050944F,
+            "TangentIn": 0.028972251F,
+            "TangentOut": 0.028972251F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.92962986F,
+            "TangentIn": 0.017589927F,
+            "TangentOut": 0.017589927F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1F,
+            "Value": 0.92832357F,
+            "TangentIn": -0.015420007F,
+            "TangentOut": -0.015420007F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.9290375F,
+            "TangentIn": 0.017051652F,
+            "TangentOut": 0.017051652F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_1/druidcat_bone_5/druidcat_bone_15/druidcat_bone_22/druidcat_bone_27/druidcat_bone_32/druidcat_bone_35/druidcat_bone_37",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.005127099F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.005127099F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 5.1369553E-10F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 5.1369553E-10F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.024079055F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.024079055F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.9996969F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.9996969F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_1/druidcat_bone_5/druidcat_bone_15/druidcat_bone_23",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.062499158F,
+            "TangentIn": 0.038764734F,
+            "TangentOut": 0.038764734F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.1333334F,
+            "Value": -0.06591138F,
+            "TangentIn": -0.022854077F,
+            "TangentOut": -0.022854077F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.06339573F,
+            "TangentIn": 0.026419913F,
+            "TangentOut": 0.026419913F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.14151235F,
+            "TangentIn": 0.035143197F,
+            "TangentOut": 0.035143197F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.1333334F,
+            "Value": 0.14133023F,
+            "TangentIn": -0.017900378F,
+            "TangentOut": -0.017900378F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.14081056F,
+            "TangentIn": 0.019507656F,
+            "TangentOut": 0.019507656F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.30823216F,
+            "TangentIn": -0.04988819F,
+            "TangentOut": -0.04988819F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.1333334F,
+            "Value": 0.29133147F,
+            "TangentIn": 0.049071424F,
+            "TangentOut": 0.049071424F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.3094173F,
+            "TangentIn": -0.031493522F,
+            "TangentOut": -0.031493522F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.9386485F,
+            "TangentIn": 0.013570189F,
+            "TangentOut": 0.013570189F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.1333334F,
+            "Value": 0.94382596F,
+            "TangentIn": -0.014063705F,
+            "TangentOut": -0.014063705F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.93830395F,
+            "TangentIn": 0.009280419F,
+            "TangentOut": 0.009280419F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_1/druidcat_bone_5/druidcat_bone_15/druidcat_bone_23/druidcat_bone_28",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.005462803F,
+            "TangentIn": 0.001838291F,
+            "TangentOut": 0.001838291F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1F,
+            "Value": 0.005798547F,
+            "TangentIn": -0.0015259662F,
+            "TangentOut": -0.0015259662F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.005407982F,
+            "TangentIn": 0.0013098645F,
+            "TangentOut": 0.0013098645F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.010986428F,
+            "TangentIn": 0.0036698205F,
+            "TangentOut": 0.0036698205F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1F,
+            "Value": 0.011627073F,
+            "TangentIn": -0.0030523795F,
+            "TangentOut": -0.0030523795F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.010874959F,
+            "TangentIn": 0.0027920327F,
+            "TangentOut": 0.0027920327F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.22653534F,
+            "TangentIn": 0.0760062F,
+            "TangentOut": 0.0760062F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1F,
+            "Value": 0.23967054F,
+            "TangentIn": -0.0618081F,
+            "TangentOut": -0.0618081F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.22447118F,
+            "TangentIn": 0.055933747F,
+            "TangentOut": 0.055933747F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.9739257F,
+            "TangentIn": -0.01783669F,
+            "TangentOut": -0.01783669F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1F,
+            "Value": 0.9707673F,
+            "TangentIn": 0.015305566F,
+            "TangentOut": 0.015305566F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.97440505F,
+            "TangentIn": -0.012867417F,
+            "TangentOut": -0.012867417F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_1/druidcat_bone_5/druidcat_bone_15/druidcat_bone_23/druidcat_bone_28/druidcat_bone_33",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.0041504856F,
+            "TangentIn": -0.0012591154F,
+            "TangentOut": -0.0012591154F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.0333334F,
+            "Value": -0.004353437F,
+            "TangentIn": 0.0012216823F,
+            "TangentOut": 0.0012216823F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.0041097538F,
+            "TangentIn": -0.0012205696F,
+            "TangentOut": -0.0012205696F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.008270486F,
+            "TangentIn": -0.0025212483F,
+            "TangentOut": -0.0025212483F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.0333334F,
+            "Value": -0.008666777F,
+            "TangentIn": 0.0022898782F,
+            "TangentOut": 0.0022898782F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.008189105F,
+            "TangentIn": -0.0024413068F,
+            "TangentOut": -0.0024413068F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.17096393F,
+            "TangentIn": -0.053972747F,
+            "TangentOut": -0.053972747F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.0333334F,
+            "Value": -0.17925423F,
+            "TangentIn": 0.047631744F,
+            "TangentOut": 0.047631744F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.1694277F,
+            "TangentIn": -0.046078444F,
+            "TangentOut": -0.046078444F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.98523384F,
+            "TangentIn": -0.009443163F,
+            "TangentOut": -0.009443163F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.0333334F,
+            "Value": 0.983755F,
+            "TangentIn": 0.008704655F,
+            "TangentOut": 0.008704655F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.98550004F,
+            "TangentIn": -0.007910708F,
+            "TangentOut": -0.007910708F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_1/druidcat_bone_5/druidcat_bone_15/druidcat_bone_23/druidcat_bone_28/druidcat_bone_33/druidcat_bone_36",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.061309543F,
+            "TangentIn": -0.030271856F,
+            "TangentOut": -0.030271856F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.0666667F,
+            "Value": 0.06346996F,
+            "TangentIn": 0.02522307F,
+            "TangentOut": 0.02522307F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.0622664F,
+            "TangentIn": -0.02689008F,
+            "TangentOut": -0.02689008F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.040833604F,
+            "TangentIn": 0.030908769F,
+            "TangentOut": 0.030908769F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.0666667F,
+            "Value": 0.038404442F,
+            "TangentIn": -0.026182184F,
+            "TangentOut": -0.026182184F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.03984686F,
+            "TangentIn": 0.027906412F,
+            "TangentOut": 0.027906412F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.2939785F,
+            "TangentIn": 0.014061927F,
+            "TangentOut": 0.014061927F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.0666667F,
+            "Value": -0.2964762F,
+            "TangentIn": -0.013533993F,
+            "TangentOut": -0.013533993F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.29451072F,
+            "TangentIn": 0.015264411F,
+            "TangentOut": 0.015264411F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.9529693F,
+            "TangentIn": 0.004922747F,
+            "TangentOut": 0.004922747F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.0666667F,
+            "Value": 0.9521547F,
+            "TangentIn": -0.0048387097F,
+            "TangentOut": -0.0048387097F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.95278466F,
+            "TangentIn": 0.00533937F,
+            "TangentOut": 0.00533937F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_2",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.06579792F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.06579792F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.99783295F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.99783295F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_2/druidcat_bone_6/druidcat_bone_16",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -2.2380762E-07F,
+            "TangentIn": 3.3998824E-06F,
+            "TangentOut": 3.3998824E-06F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.0333334F,
+            "Value": 2.54242E-07F,
+            "TangentIn": -2.8119935E-06F,
+            "TangentOut": -2.8119935E-06F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 7.289982E-08F,
+            "TangentIn": -6.8047143E-06F,
+            "TangentOut": -6.8047143E-06F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.033601105F,
+            "TangentIn": 0.0007389485F,
+            "TangentOut": 0.0007389485F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.0333334F,
+            "Value": -0.034364082F,
+            "TangentIn": -0.0008399217F,
+            "TangentOut": -0.0008399217F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.03363441F,
+            "TangentIn": 0.0012501297F,
+            "TangentOut": 0.0012501297F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.7508767F,
+            "TangentIn": 0.01690507F,
+            "TangentOut": 0.01690507F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.0333334F,
+            "Value": -0.7676264F,
+            "TangentIn": -0.019771436F,
+            "TangentOut": -0.019771436F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.75167453F,
+            "TangentIn": 0.027227927F,
+            "TangentOut": 0.027227927F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.6595871F,
+            "TangentIn": 0.019265411F,
+            "TangentOut": 0.019265411F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.0333334F,
+            "Value": 0.6399756F,
+            "TangentIn": -0.023755407F,
+            "TangentOut": -0.023755407F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.658676F,
+            "TangentIn": 0.031177916F,
+            "TangentOut": 0.031177916F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_2/druidcat_bone_6/druidcat_bone_16/druidcat_bone_24",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.03536889F,
+            "TangentIn": -0.007952526F,
+            "TangentOut": -0.007952526F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.0666667F,
+            "Value": -0.035148934F,
+            "TangentIn": 0.007986844F,
+            "TangentOut": 0.007986844F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.035112377F,
+            "TangentIn": -0.0076887556F,
+            "TangentOut": -0.0076887556F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.094942056F,
+            "TangentIn": -0.0017702578F,
+            "TangentOut": -0.0017702578F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.0666667F,
+            "Value": 0.09567242F,
+            "TangentIn": 0.0018350797F,
+            "TangentOut": 0.0018350797F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.09501486F,
+            "TangentIn": -0.0021859945F,
+            "TangentOut": -0.0021859945F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.56709176F,
+            "TangentIn": 0.052771565F,
+            "TangentOut": 0.052771565F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.0666667F,
+            "Value": 0.58223F,
+            "TangentIn": -0.046961054F,
+            "TangentOut": -0.046961054F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.56599426F,
+            "TangentIn": 0.032912407F,
+            "TangentOut": 0.032912407F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.8173995F,
+            "TangentIn": -0.036835667F,
+            "TangentOut": -0.036835667F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.0666667F,
+            "Value": 0.8066099F,
+            "TangentIn": 0.034028325F,
+            "TangentOut": 0.034028325F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.81816244F,
+            "TangentIn": -0.022813022F,
+            "TangentOut": -0.022813022F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_2/druidcat_bone_6/druidcat_bone_16/druidcat_bone_24/druidcat_bone_29",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.04647896F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.04647896F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 2.2020315E-07F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 2.2020315E-07F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.1519799F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.1519799F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.98729014F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.98729014F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_2/druidcat_bone_7/druidcat_bone_17",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -2.3588673E-07F,
+            "TangentIn": -7.916534E-06F,
+            "TangentOut": -7.916534E-06F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.8000001F,
+            "Value": -1.6424848E-06F,
+            "TangentIn": -4.3994346E-06F,
+            "TangentOut": -4.3994346E-06F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.7333335F,
+            "Value": -8.216771E-07F,
+            "TangentIn": -8.791383E-06F,
+            "TangentOut": -8.791383E-06F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -3.51518E-07F,
+            "TangentIn": 9.8964E-07F,
+            "TangentOut": 9.8964E-07F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.019745179F,
+            "TangentIn": -0.004140269F,
+            "TangentOut": -0.004140269F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.8000001F,
+            "Value": 0.019942906F,
+            "TangentIn": 0.0041251257F,
+            "TangentOut": 0.0041251257F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.7333335F,
+            "Value": 0.0207515F,
+            "TangentIn": -0.0035407646F,
+            "TangentOut": -0.0035407646F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.019881794F,
+            "TangentIn": -0.003995922F,
+            "TangentOut": -0.003995922F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.44074425F,
+            "TangentIn": 0.09215086F,
+            "TangentOut": 0.09215086F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.8000001F,
+            "Value": -0.44513232F,
+            "TangentIn": -0.09103463F,
+            "TangentOut": -0.09103463F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.7333335F,
+            "Value": -0.46297726F,
+            "TangentIn": 0.07892215F,
+            "TangentOut": 0.07892215F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.4436903F,
+            "TangentIn": 0.086779065F,
+            "TangentOut": 0.086779065F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.8974155F,
+            "TangentIn": 0.04515409F,
+            "TangentOut": 0.04515409F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.8000001F,
+            "Value": 0.8952427F,
+            "TangentIn": -0.045357052F,
+            "TangentOut": -0.045357052F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.7333335F,
+            "Value": 0.88612723F,
+            "TangentIn": 0.041306883F,
+            "TangentOut": 0.041306883F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.8959597F,
+            "TangentIn": 0.043238886F,
+            "TangentOut": 0.043238886F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_2/druidcat_bone_7/druidcat_bone_17/druidcat_bone_25",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.05129888F,
+            "TangentIn": 0.0026139242F,
+            "TangentOut": 0.0026139242F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.0666667F,
+            "Value": 0.05211539F,
+            "TangentIn": -0.0020841344F,
+            "TangentOut": -0.0020841344F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.05124625F,
+            "TangentIn": 0.0010663988F,
+            "TangentOut": 0.0010663988F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.07754691F,
+            "TangentIn": 0.0013109295F,
+            "TangentOut": 0.0013109295F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.0666667F,
+            "Value": -0.07739576F,
+            "TangentIn": -0.0011225055F,
+            "TangentOut": -0.0011225055F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.077576F,
+            "TangentIn": 0.0008232125F,
+            "TangentOut": 0.0008232125F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.58592093F,
+            "TangentIn": -0.0015789269F,
+            "TangentOut": -0.0015789269F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.0666667F,
+            "Value": 0.60571414F,
+            "TangentIn": 0.0023067018F,
+            "TangentOut": 0.0023067018F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.58644736F,
+            "TangentIn": -0.021067802F,
+            "TangentOut": -0.021067802F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.8050165F,
+            "TangentIn": 0.0011086464F,
+            "TangentOut": 0.0011086464F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.0666667F,
+            "Value": 0.79019254F,
+            "TangentIn": -0.0017407553F,
+            "TangentOut": -0.0017407553F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.8046337F,
+            "TangentIn": 0.015381535F,
+            "TangentOut": 0.015381535F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_2/druidcat_bone_7/druidcat_bone_17/druidcat_bone_25/druidcat_bone_30",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.05624355F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.05624355F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -7.5089844E-07F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -7.5089844E-07F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.1840813F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.1840813F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.98130053F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.98130053F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_3",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.04455562F,
+            "TangentIn": 0.0038392467F,
+            "TangentOut": 0.0038392467F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.86666673F,
+            "Value": 0.04478256F,
+            "TangentIn": -0.0046803993F,
+            "TangentOut": -0.0046803993F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.8333334F,
+            "Value": 0.043764748F,
+            "TangentIn": 0.0047386773F,
+            "TangentOut": 0.0047386773F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.044397205F,
+            "TangentIn": 0.004747162F,
+            "TangentOut": 0.004747162F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.018829431F,
+            "TangentIn": 0.0071517746F,
+            "TangentOut": 0.0071517746F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.86666673F,
+            "Value": -0.018157927F,
+            "TangentIn": -0.008239523F,
+            "TangentOut": -0.008239523F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.8333334F,
+            "Value": -0.020242717F,
+            "TangentIn": 0.008482199F,
+            "TangentOut": 0.008482199F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.019111997F,
+            "TangentIn": 0.008479055F,
+            "TangentOut": 0.008479055F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.033691343F,
+            "TangentIn": -0.040788796F,
+            "TangentOut": -0.040788796F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.86666673F,
+            "Value": 0.027808147F,
+            "TangentIn": 0.04160495F,
+            "TangentOut": 0.04160495F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.8333334F,
+            "Value": 0.040148936F,
+            "TangentIn": -0.038750343F,
+            "TangentOut": -0.038750343F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.034982767F,
+            "TangentIn": -0.038743403F,
+            "TangentOut": -0.038743403F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.9982611F,
+            "TangentIn": 0.001310706F,
+            "TangentOut": 0.001310706F,
+            "Continuity": 0
+          },
+          {
+            "Position": 0.86666673F,
+            "Value": 0.99844456F,
+            "TangentIn": -0.0010988116F,
+            "TangentOut": -0.0010988116F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.8333334F,
+            "Value": 0.99802953F,
+            "TangentIn": 0.0015234936F,
+            "TangentOut": 0.0015234936F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.99821836F,
+            "TangentIn": 0.0013357366F,
+            "TangentOut": 0.0013357366F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_3/druidcat_bone_8",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.024200698F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.024200698F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.032563F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.032563F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.25061536F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.25061536F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.9672362F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.9672362F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_3/druidcat_bone_8/druidcat_bone_18",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.21600598F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.21600598F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.06451494F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.06451494F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.016906349F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.016906349F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.9741116F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.9741116F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      }
+    },
+    {
+      "BoneName": "druidcat 1/druidcat_bone_0/druidcat_bone_3/druidcat_bone_8/druidcat_bone_19",
+      "RotX": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.19083257F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.19083257F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotY": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.265226F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.265226F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotZ": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": -0.2778384F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": -0.2778384F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      },
+      "RotW": {
+        "$type": "XEngine.Runtime.AnimationCurve, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "PreLoop": 0,
+        "PostLoop": 0,
+        "Keys": [
+          {
+            "Position": 0F,
+            "Value": 0.9033515F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          },
+          {
+            "Position": 1.9666668F,
+            "Value": 0.9033515F,
+            "TangentIn": 0F,
+            "TangentOut": 0F,
+            "Continuity": 0
+          }
+        ]
+      }
+    }
+  ],
+  "BlendShapes": [
+
+  ]
+}

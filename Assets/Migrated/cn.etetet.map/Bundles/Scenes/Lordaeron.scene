@@ -1,0 +1,272 @@
+{
+  "$id": 1,
+  "$type": "XEngine.Runtime.Resources.Scene, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "serializeObj": {
+    "$id": 2,
+    "array": [
+      {
+        "$id": 3,
+        "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "Name": "Main Camera",
+        "AssetPath": "",
+        "Identifier": "242cafba-da1f-4e57-a062-52f2e7cf94cb",
+        "Static": 0B,
+        "Enabled": 1B,
+        "EnabledInHierarchy": 1B,
+        "TagIndex": 1,
+        "LayerIndex": 0,
+        "HideFlags": 0,
+        "Transform": {
+          "$id": 4,
+          "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "_localPosition": {
+            "X": 0F,
+            "Y": 1F,
+            "Z": -10F
+          },
+          "_localScale": {
+            "X": 1F,
+            "Y": 1F,
+            "Z": 1F
+          },
+          "_localRotation": {
+            "X": 0F,
+            "Y": 0F,
+            "Z": 0F,
+            "W": 1F
+          }
+        },
+        "Components": [
+          {
+            "$type": "XEngine.Runtime.AudioListener, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "_identifier": {
+              "$t": "g",
+              "$v": "d1e92d7d-7615-42f3-bf2a-859f497e359a"
+            },
+            "_enabled": true,
+            "_enabledInHierarchy": true,
+            "HideFlags": 0L,
+            "AssetPath": "",
+            "AssetID": {
+              "$t": "g",
+              "$v": "00000000-0000-0000-0000-000000000000"
+            },
+            "Name": ""
+          },
+          {
+            "$type": "XEngine.Runtime.Camera, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "_identifier": {
+              "$t": "g",
+              "$v": "b4b2237f-ba68-4d4b-bf4b-60993e9ed493"
+            },
+            "_enabled": true,
+            "_enabledInHierarchy": true,
+            "HideFlags": 0L,
+            "AssetPath": "",
+            "AssetID": {
+              "$t": "g",
+              "$v": "00000000-0000-0000-0000-000000000000"
+            },
+            "Name": "",
+            "FieldOfView": 60F,
+            "NearClipPlane": 0.3F,
+            "FarClipPlane": 1000F,
+            "Depth": -1,
+            "HDR": true,
+            "ClearColor": {
+              "R": 0.19215687F,
+              "G": 0.3019608F,
+              "B": 0.4745098F,
+              "A": 0F
+            },
+            "ProjectionMode": 0,
+            "OrthographicSize": 5F
+          }
+        ],
+        "Children": [
+
+        ]
+      },
+      {
+        "$id": 5,
+        "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "Name": "Directional Light",
+        "AssetPath": "",
+        "Identifier": "666f8e8d-bf8e-4b50-8c5b-6227ab9db4ed",
+        "Static": 0B,
+        "Enabled": 1B,
+        "EnabledInHierarchy": 1B,
+        "TagIndex": 0,
+        "LayerIndex": 0,
+        "HideFlags": 0,
+        "Transform": {
+          "$id": 6,
+          "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "_localPosition": {
+            "X": 0F,
+            "Y": 3F,
+            "Z": 0F
+          },
+          "_localScale": {
+            "X": 1F,
+            "Y": 1F,
+            "Z": 1F
+          },
+          "_localRotation": {
+            "X": 0.40821788F,
+            "Y": -0.23456968F,
+            "Z": 0.10938163F,
+            "W": 0.8754261F
+          }
+        },
+        "Components": [
+          {
+            "$type": "XEngine.Runtime.DirectionalLight, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "_identifier": {
+              "$t": "g",
+              "$v": "ec399d34-8a57-415b-bd86-64afb3db0797"
+            },
+            "_enabled": true,
+            "_enabledInHierarchy": true,
+            "HideFlags": 0L,
+            "AssetPath": "",
+            "AssetID": {
+              "$t": "g",
+              "$v": "00000000-0000-0000-0000-000000000000"
+            },
+            "Name": "",
+            "Color": {
+              "R": 1F,
+              "G": 0.95686275F,
+              "B": 0.8392157F,
+              "A": 1F
+            },
+            "Intensity": 1F
+          }
+        ],
+        "Children": [
+
+        ]
+      },
+      {
+        "$id": 7,
+        "$type": "XEngine.Runtime.GameObject, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+        "Name": "pvp_lordaeron_arena",
+        "AssetPath": "",
+        "Identifier": "9a0b7d07-e7d7-4209-9525-e3b4a37f4d19",
+        "Static": 0B,
+        "Enabled": 1B,
+        "EnabledInHierarchy": 1B,
+        "TagIndex": 0,
+        "LayerIndex": 0,
+        "HideFlags": 0,
+        "Transform": {
+          "$id": 8,
+          "$type": "XEngine.Vector.Transform, XEngine.Runtime, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+          "_localPosition": {
+            "X": -0F,
+            "Y": 0F,
+            "Z": 0F
+          },
+          "_localScale": {
+            "X": 1F,
+            "Y": 1F,
+            "Z": 1F
+          },
+          "_localRotation": {
+            "X": 0F,
+            "Y": -0F,
+            "Z": -0F,
+            "W": 1F
+          }
+        },
+        "Components": [
+
+        ],
+        "Children": [
+
+        ]
+      }
+    ]
+  },
+  "Fog": {
+    "Mode": 0,
+    "Color": {
+      "R": 0.5F,
+      "G": 0.5F,
+      "B": 0.5F,
+      "A": 1F
+    },
+    "Density": 0.01F,
+    "Start": 0F,
+    "End": 300F
+  },
+  "Ambient": {
+    "Mode": 1,
+    "Strength": 1.2F,
+    "SkyColor": {
+      "X": 0.55F,
+      "Y": 0.65F,
+      "Z": 0.78F,
+      "W": 1F
+    },
+    "Color": {
+      "X": 0.45F,
+      "Y": 0.55F,
+      "Z": 0.65F,
+      "W": 1F
+    },
+    "GroundColor": {
+      "X": 0.25F,
+      "Y": 0.30F,
+      "Z": 0.22F,
+      "W": 1F
+    }
+  },
+  "Skybox": {
+    "Mode": 2
+  },
+  "_goIdentifiers": {
+    "$type": "System.Guid[], System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+    "array": [
+      {
+        "$t": "g",
+        "$v": "242cafba-da1f-4e57-a062-52f2e7cf94cb"
+      },
+      {
+        "$t": "g",
+        "$v": "666f8e8d-bf8e-4b50-8c5b-6227ab9db4ed"
+      },
+      {
+        "$t": "g",
+        "$v": "9a0b7d07-e7d7-4209-9525-e3b4a37f4d19"
+      }
+    ]
+  },
+  "_compIdentifiers": {
+    "$type": "System.Guid[], System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+    "array": [
+      {
+        "$t": "g",
+        "$v": "d1e92d7d-7615-42f3-bf2a-859f497e359a"
+      },
+      {
+        "$t": "g",
+        "$v": "b4b2237f-ba68-4d4b-bf4b-60993e9ed493"
+      },
+      {
+        "$t": "g",
+        "$v": "ec399d34-8a57-415b-bd86-64afb3db0797"
+      }
+    ]
+  },
+  "_compIdOffsets": {
+    "$type": "System.Int32[], System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e",
+    "array": [
+      0,
+      2,
+      3,
+      3
+    ]
+  }
+}

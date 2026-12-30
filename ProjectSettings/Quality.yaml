@@ -1,0 +1,7 @@
+PreviewPipeline:
+  AssetID: "00000000-0000-0000-0000-000000000000"
+FullPipeline:
+  AssetID: "00000000-0000-0000-0000-000000000000"
+AnisotropicFiltering: 1
+$id: 1
+$type: "XEngine.Editor.Projects.Settings.QualitySettingsPanel, XEngine.Editor"

@@ -1,0 +1,13 @@
+{
+  "guid": "f0e1d2c3-b4a5-4697-8899-aabbccddeeff",
+  "importer": "EditorModelImporter",
+  "importerVersion": 36,
+  "settings": {
+    "unitScale": 1F,
+    "animationType": 0,
+    "importAnimation": false,
+    "avatarDefinition": 0,
+    "xengineMeshOptimizationPolicyVersion": 1,
+    "meshOptimizationFlags": -1
+  }
+}

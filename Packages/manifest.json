@@ -5,6 +5,7 @@
     "com.xengine.camerarig": "0.1.1",
     "com.xengine.ai.navigation": "0.1.0",
     "com.xengine.2d.sprite": "0.1.0",
+    "com.xengine.terrain": "0.1.0",
     "com.xengine.ilinterpreter": "0.1.0"
   },
   "testables": []
