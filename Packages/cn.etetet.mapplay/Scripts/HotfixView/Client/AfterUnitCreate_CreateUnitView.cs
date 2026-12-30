@@ -16,16 +16,35 @@ namespace ET.Client
             GameObject bundleGameObject = await scene.GetComponent<ResourcesLoaderComponent>().LoadAssetAsync<GameObject>(assetsName);
 
             scene = sceneRef;
+            unit = unitRef;
+            if (scene == null || unit == null)
+            {
+                if (bundleGameObject != null)
+                {
+                    XEngine.Runtime.EngineObject.Destroy(bundleGameObject);
+                }
+                return;
+            }
+
             GlobalComponent globalComponent = scene.Root().GetComponent<GlobalComponent>();
             GameObject go = bundleGameObject;
             if (go != null && globalComponent.Unit != null) go.Transform.SetParent(globalComponent.Unit, true);
-            unit = unitRef;
             go.AddComponent<GameObjectEntityRef>().Entity = unit;
             go.Transform.Position = unit.Position;
             go.Transform.Rotation = unit.Rotation;
 
             {
                 using var _ = await scene.Root().CoroutineLockComponent.Wait(CoroutineLockType.SceneChange, 0);
+                scene = sceneRef;
+                unit = unitRef;
+                if (scene == null || unit == null)
+                {
+                    if (go != null)
+                    {
+                        XEngine.Runtime.EngineObject.Destroy(go);
+                    }
+                    return;
+                }
                 GameObjectPosHelper.OnTerrain(go.Transform);
             }
 

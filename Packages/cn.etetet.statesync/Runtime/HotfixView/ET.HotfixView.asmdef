@@ -13,7 +13,8 @@
         "ET.YIUIFramework",
         "XEngine.XGUI.Runtime",
         "XEngine.CameraRig.Runtime",
-        "XEngine.InputSystem.Runtime"
+        "XEngine.InputSystem.Runtime",
+        "XEngine.Terrain.Runtime"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
