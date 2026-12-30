@@ -1,0 +1,48 @@
+{
+  "name": "cn.etetet.lockstep",
+  "displayName": "ET.LockStep",
+  "version": "4.0.0",
+  "unity": "2022.3",
+  "description": "预测回滚的帧同步demo (XEngine)",
+  "author": {
+    "name": "tanghai",
+    "url": "https://github.com/egametang/ET"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/egametang/ET"
+  },
+  "relatedPackages": {},
+  "dependencies": {
+    "cn.etetet.actorlocation": "4.0.0",
+    "cn.etetet.bridge": "4.0.0",
+    "cn.etetet.config": "4.0.0",
+    "cn.etetet.console": "4.0.0",
+    "cn.etetet.core": "4.0.0",
+    "cn.etetet.db": "4.0.0",
+    "cn.etetet.http": "4.0.0",
+    "cn.etetet.loader": "4.0.0",
+    "cn.etetet.login": "4.0.0",
+    "cn.etetet.lsentity": "4.0.0",
+    "cn.etetet.netinner": "4.0.0",
+    "cn.etetet.proto": "4.0.0",
+    "cn.etetet.router": "4.0.0",
+    "cn.etetet.servicediscovery": "4.0.0",
+    "cn.etetet.sourcegenerator": "4.0.0",
+    "cn.etetet.startconfig": "4.0.0",
+    "cn.etetet.test": "4.0.0",
+    "cn.etetet.truesync": "4.0.0",
+    "cn.etetet.xassets": "4.0.0",
+    "cn.etetet.yiuiframework": "4.0.0",
+    "cn.etetet.yiuigm": "4.0.0",
+    "cn.etetet.yiuiinvoke": "4.0.0",
+    "cn.etetet.yiuiloopscrollrectasync": "4.0.0",
+    "cn.etetet.yiuiluban": "4.0.0",
+    "cn.etetet.yiuireddot": "4.0.0",
+    "cn.etetet.yiuitips": "4.0.0",
+    "cn.etetet.yiuixassets": "4.0.0"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com/@ET-Packages"
+  }
+}

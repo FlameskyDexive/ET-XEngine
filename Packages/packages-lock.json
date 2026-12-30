@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "resolverVersion": "xengine-package-resolver/1",
   "manifestHash": "a3c2be8cb2fe3f10fad2fe5c793b0436238ae02b4474f681a8bf28a21a177347",
-  "generatedAtUtc": "2026-12-30T09:16:49.8593414Z",
+  "generatedAtUtc": "2026-12-30T09:51:12.1709874Z",
   "packages": [
     {
       "name": "cn.etetet.achievement",
@@ -415,12 +415,90 @@
       ]
     },
     {
+      "name": "cn.etetet.lockstep",
+      "version": "4.0.0",
+      "source": "embed",
+      "logicalRoot": "Packages/cn.etetet.lockstep",
+      "resolvedPath": "Packages/cn.etetet.lockstep",
+      "contentHash": "1f2d608fd6191efee09a83030277cd63e2e742dc00ff82f10a7335606f253caf",
+      "dependencies": {
+        "cn.etetet.actorlocation": "4.0.0",
+        "cn.etetet.bridge": "4.0.0",
+        "cn.etetet.config": "4.0.0",
+        "cn.etetet.console": "4.0.0",
+        "cn.etetet.core": "4.0.0",
+        "cn.etetet.db": "4.0.0",
+        "cn.etetet.http": "4.0.0",
+        "cn.etetet.loader": "4.0.0",
+        "cn.etetet.login": "4.0.0",
+        "cn.etetet.lsentity": "4.0.0",
+        "cn.etetet.netinner": "4.0.0",
+        "cn.etetet.proto": "4.0.0",
+        "cn.etetet.router": "4.0.0",
+        "cn.etetet.servicediscovery": "4.0.0",
+        "cn.etetet.sourcegenerator": "4.0.0",
+        "cn.etetet.startconfig": "4.0.0",
+        "cn.etetet.test": "4.0.0",
+        "cn.etetet.truesync": "4.0.0",
+        "cn.etetet.xassets": "4.0.0",
+        "cn.etetet.yiuiframework": "4.0.0",
+        "cn.etetet.yiuigm": "4.0.0",
+        "cn.etetet.yiuiinvoke": "4.0.0",
+        "cn.etetet.yiuiloopscrollrectasync": "4.0.0",
+        "cn.etetet.yiuiluban": "4.0.0",
+        "cn.etetet.yiuireddot": "4.0.0",
+        "cn.etetet.yiuitips": "4.0.0",
+        "cn.etetet.yiuixassets": "4.0.0"
+      },
+      "dependencyClosure": [
+        "cn.etetet.actorlocation",
+        "cn.etetet.aoi",
+        "cn.etetet.behaviortree",
+        "cn.etetet.bridge",
+        "cn.etetet.config",
+        "cn.etetet.console",
+        "cn.etetet.core",
+        "cn.etetet.db",
+        "cn.etetet.http",
+        "cn.etetet.item",
+        "cn.etetet.loader",
+        "cn.etetet.login",
+        "cn.etetet.lsentity",
+        "cn.etetet.map",
+        "cn.etetet.mapplay",
+        "cn.etetet.memorypack",
+        "cn.etetet.move",
+        "cn.etetet.netinner",
+        "cn.etetet.numeric",
+        "cn.etetet.proto",
+        "cn.etetet.quest",
+        "cn.etetet.recast",
+        "cn.etetet.router",
+        "cn.etetet.servicediscovery",
+        "cn.etetet.sourcegenerator",
+        "cn.etetet.spell",
+        "cn.etetet.startconfig",
+        "cn.etetet.test",
+        "cn.etetet.truesync",
+        "cn.etetet.unit",
+        "cn.etetet.xassets",
+        "cn.etetet.yiuiframework",
+        "cn.etetet.yiuigm",
+        "cn.etetet.yiuiinvoke",
+        "cn.etetet.yiuiloopscrollrectasync",
+        "cn.etetet.yiuiluban",
+        "cn.etetet.yiuireddot",
+        "cn.etetet.yiuitips",
+        "cn.etetet.yiuixassets"
+      ]
+    },
+    {
       "name": "cn.etetet.login",
       "version": "2.0.1",
       "source": "embed",
       "logicalRoot": "Packages/cn.etetet.login",
       "resolvedPath": "Packages/cn.etetet.login",
-      "contentHash": "239d2d7e47bf7582fb59788fca7c970566500cc018533afb8a220e1e2f10a37e",
+      "contentHash": "d6b6630f0f01eead65b7a6c5b47dadadea4738d809f893f9f00c1275632f5ed5",
       "dependencies": {
         "cn.etetet.actorlocation": "2.0.1",
         "cn.etetet.core": "4.0.0",
@@ -443,6 +521,16 @@
         "cn.etetet.startconfig",
         "cn.etetet.xassets"
       ]
+    },
+    {
+      "name": "cn.etetet.lsentity",
+      "version": "3.0.0",
+      "source": "embed",
+      "logicalRoot": "Packages/cn.etetet.lsentity",
+      "resolvedPath": "Packages/cn.etetet.lsentity",
+      "contentHash": "d9ce40c5867ae60407d6ed8fa0d1ebf352b93988d09acfac2eda7ed8a03ce763",
+      "dependencies": {},
+      "dependencyClosure": []
     },
     {
       "name": "cn.etetet.map",
@@ -617,7 +705,7 @@
       "source": "embed",
       "logicalRoot": "Packages/cn.etetet.memorypack",
       "resolvedPath": "Packages/cn.etetet.memorypack",
-      "contentHash": "796611e7f3ea10725d214cd23f959c9a427c43b3184cce81a5ffcc8ca92618ed",
+      "contentHash": "b818a9f8bde9d6ccc99eb04b07aee22138d5b806c3f27e2768c8ee0e43c09611",
       "dependencies": {},
       "dependencyClosure": []
     },
@@ -722,7 +810,7 @@
       "source": "embed",
       "logicalRoot": "Packages/cn.etetet.proto",
       "resolvedPath": "Packages/cn.etetet.proto",
-      "contentHash": "bfc801b520fd2a5298e31ed35011e6a60fcb102e9fd0816a88eb27ea51c2c137",
+      "contentHash": "f48e7d82f8911d7991bd70e1942d94c92666b69f47a4e22347f6d6c14879e60a",
       "dependencies": {
         "cn.etetet.core": "2.0.0"
       },
@@ -909,7 +997,7 @@
       "source": "embed",
       "logicalRoot": "Packages/cn.etetet.sourcegenerator",
       "resolvedPath": "Packages/cn.etetet.sourcegenerator",
-      "contentHash": "f00d8d65adf86a56caa77ea6b81552c875d4ff763f3085b8d8409a38e4a56b3f",
+      "contentHash": "a46eca919c5821093a0f7cdb206159522d9b101b2fbfdb91f202a5f8ab38a026",
       "dependencies": {},
       "dependencyClosure": []
     },
@@ -992,7 +1080,7 @@
       "source": "embed",
       "logicalRoot": "Packages/cn.etetet.statesync",
       "resolvedPath": "Packages/cn.etetet.statesync",
-      "contentHash": "18664ab96e4b08ff15bfbbeeeef04d53194425ad79e77dd363962ed9595855a8",
+      "contentHash": "5e1400e65a4fff00734d8d3a65c018d0ea47b150cf4492c4d3f4962d75df326f",
       "dependencies": {
         "cn.etetet.actorlocation": "4.0.0",
         "cn.etetet.aoi": "4.0.0",
@@ -1137,7 +1225,7 @@
       "source": "embed",
       "logicalRoot": "Packages/cn.etetet.transfer",
       "resolvedPath": "Packages/cn.etetet.transfer",
-      "contentHash": "099fd576e69b24757b1f9f3a5fd05f26d148730be75ed9be47fc193ea6ad6e24",
+      "contentHash": "4cd12ed83fa1f0845f439a868f60f27f2a0726f50a411429a25a39f0d5c7e700",
       "dependencies": {
         "cn.etetet.actorlocation": "2.0.1",
         "cn.etetet.aoi": "4.0.0",
@@ -1192,6 +1280,16 @@
         "cn.etetet.yiuiloopscrollrectasync",
         "cn.etetet.yiuitips"
       ]
+    },
+    {
+      "name": "cn.etetet.truesync",
+      "version": "3.0.0",
+      "source": "embed",
+      "logicalRoot": "Packages/cn.etetet.truesync",
+      "resolvedPath": "Packages/cn.etetet.truesync",
+      "contentHash": "a130a8fe6e72dcfa8d792b4ca615a96f04794ba8de0116cb25f64301575a36cf",
+      "dependencies": {},
+      "dependencyClosure": []
     },
     {
       "name": "cn.etetet.unit",

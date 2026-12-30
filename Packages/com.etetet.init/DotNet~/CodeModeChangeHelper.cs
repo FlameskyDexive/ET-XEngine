@@ -130,7 +130,7 @@ namespace ET
                                 }
 
                                 // 对于目标包，根据 codeMode 处理；Editor 作为通用扩展入口，对所有包保留。
-                                HandleAssemblyReferenceFile(codeMode, moduleDir, scriptDir, modelDir, serverDir, isTargetPackage);
+                                HandleAssemblyReferenceFile(codeMode, moduleDir, scriptDir, modelDir, serverDir, isTargetPackage, targetPackages);
                             }
                         }
                     }
@@ -138,12 +138,17 @@ namespace ET
             }
         }
 
-        private static void HandleAssemblyReferenceFile(string codeMode, string moduleDir, string scriptDir, string modelDir, string serverDir, bool isTargetPackage)
+        private static void HandleAssemblyReferenceFile(string codeMode, string moduleDir, string scriptDir, string modelDir, string serverDir, bool isTargetPackage, HashSet<string> targetPackages)
         {
             string filePath = Path.Combine(moduleDir, scriptDir, modelDir, serverDir, "AssemblyReference.asmref");
             DeleteAssemblyReference(filePath);
 
-            if (isTargetPackage || modelDir == "Editor")
+            if (serverDir == "Test" && !targetPackages.Contains("cn.etetet.unit"))
+            {
+                return;
+            }
+
+            if (isTargetPackage)
             {
                 string path = $"{codeMode}/{scriptDir}/{modelDir}/{serverDir}";
                 if (v.Contains(path))
