@@ -17,7 +17,7 @@
     "mipBias": 0F,
     "sprite": {
       "$id": 1,
-      "Mode": 0L,
+      "Mode": 1L,
       "PixelsPerUnit": 100F,
       "GenerateTightMesh": false,
       "TightMeshDetail": 1.5F,
@@ -55,6 +55,6 @@
         ]
       }
     },
-    "textureType": 0
+    "textureType": 8
   }
 }

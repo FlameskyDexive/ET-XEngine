@@ -51,9 +51,9 @@
           "Z": 0F
         },
         "_localScale": {
-          "X": 1.5F,
-          "Y": 1.5F,
-          "Z": 1.5F
+          "X": 1F,
+          "Y": 1F,
+          "Z": 1F
         },
         "_localRotation": {
           "X": 0F,
@@ -121,9 +121,9 @@
           "Z": 0F
         },
         "_localScale": {
-          "X": 1.5F,
-          "Y": 1.5F,
-          "Z": 1.5F
+          "X": 1F,
+          "Y": 1F,
+          "Z": 1F
         },
         "_localRotation": {
           "X": 0F,

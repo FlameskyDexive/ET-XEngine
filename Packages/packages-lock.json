@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "resolverVersion": "xengine-package-resolver/1",
   "manifestHash": "a3c2be8cb2fe3f10fad2fe5c793b0436238ae02b4474f681a8bf28a21a177347",
-  "generatedAtUtc": "2026-12-30T09:51:12.1709874Z",
+  "generatedAtUtc": "2026-12-30T11:13:46.1576847Z",
   "packages": [
     {
       "name": "cn.etetet.achievement",
@@ -420,7 +420,7 @@
       "source": "embed",
       "logicalRoot": "Packages/cn.etetet.lockstep",
       "resolvedPath": "Packages/cn.etetet.lockstep",
-      "contentHash": "1f2d608fd6191efee09a83030277cd63e2e742dc00ff82f10a7335606f253caf",
+      "contentHash": "238e6348c8e5473bb66f76e9c5489d87588c8d6d75b7e452c7b1087e7a444b44",
       "dependencies": {
         "cn.etetet.actorlocation": "4.0.0",
         "cn.etetet.bridge": "4.0.0",
@@ -705,7 +705,7 @@
       "source": "embed",
       "logicalRoot": "Packages/cn.etetet.memorypack",
       "resolvedPath": "Packages/cn.etetet.memorypack",
-      "contentHash": "b818a9f8bde9d6ccc99eb04b07aee22138d5b806c3f27e2768c8ee0e43c09611",
+      "contentHash": "796611e7f3ea10725d214cd23f959c9a427c43b3184cce81a5ffcc8ca92618ed",
       "dependencies": {},
       "dependencyClosure": []
     },
@@ -810,7 +810,7 @@
       "source": "embed",
       "logicalRoot": "Packages/cn.etetet.proto",
       "resolvedPath": "Packages/cn.etetet.proto",
-      "contentHash": "f48e7d82f8911d7991bd70e1942d94c92666b69f47a4e22347f6d6c14879e60a",
+      "contentHash": "5a187be9079d0d1324832ed8c3d578bd5718ad12639258551fcc16a547460a74",
       "dependencies": {
         "cn.etetet.core": "2.0.0"
       },
@@ -1080,7 +1080,7 @@
       "source": "embed",
       "logicalRoot": "Packages/cn.etetet.statesync",
       "resolvedPath": "Packages/cn.etetet.statesync",
-      "contentHash": "5e1400e65a4fff00734d8d3a65c018d0ea47b150cf4492c4d3f4962d75df326f",
+      "contentHash": "259ccd27a7582254e6281b615c94e90f979298f42d04a7d31af61f961b8fb57a",
       "dependencies": {
         "cn.etetet.actorlocation": "4.0.0",
         "cn.etetet.aoi": "4.0.0",
