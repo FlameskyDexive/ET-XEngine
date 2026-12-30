@@ -117,8 +117,10 @@ namespace ET.Client
 
         private static void SelectTarget(this InputSystemComponent self, InputSystem.InputActionState.CallbackContext context)
         {
-            var camGo = SceneFindHelper.Find("/Global/Main Camera");
-            if (camGo == null || !camGo.IsValid()) camGo = SceneFindHelper.Find("Main Camera");
+            var camGo = SceneFindHelper.Find("/Global/MainCamera")
+                ?? SceneFindHelper.Find("MainCamera")
+                ?? SceneFindHelper.Find("/Global/Main Camera")
+                ?? SceneFindHelper.Find("Main Camera");
             Camera mainCam = camGo != null && camGo.IsValid() ? camGo.GetComponent<Camera>() : null;
             if (mainCam == null || !mainCam.IsValid())
             {

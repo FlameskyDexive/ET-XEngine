@@ -17,7 +17,7 @@ namespace ET.Client
         {
             self.m_OwnerUnit = self.Parent.GetParent<Unit>();
 
-            var bindPoint = self.OwnerUnit?.GetComponent<GameObjectComponent>()?.GameObject?.GetComponent<BindPointComponent>()?.BindPoints;
+            var bindPoint = self.OwnerUnit?.GetComponent<GameObjectComponent>()?.GameObject?.GetComponent<BindPointComponent>()?.GetBindPoints();
             if (bindPoint != null)
             {
                 if (!bindPoint.TryGetValue(BindPoint.HP, out self.HPPoint))
@@ -80,7 +80,9 @@ namespace ET.Client
 
             if (Float3.Distance(self.Player.Position, self.OwnerUnit.Position) <= 20)
             {
-                var camGo = SceneFindHelper.Find("/Global/Main Camera");
+                var camGo = SceneFindHelper.Find("/Global/MainCamera");
+                if (camGo == null || !camGo.IsValid()) camGo = SceneFindHelper.Find("MainCamera");
+                if (camGo == null || !camGo.IsValid()) camGo = SceneFindHelper.Find("/Global/Main Camera");
                 if (camGo == null || !camGo.IsValid()) camGo = SceneFindHelper.Find("Main Camera");
                 var cam = camGo != null && camGo.IsValid() ? camGo.GetComponent<Camera>() : null;
                 if (cam == null || !cam.IsValid())
@@ -120,9 +122,13 @@ namespace ET.Client
 
                 if (self.UIBase.OwnerRectTransform.Transform.Parent != self.YIUIMgr().UICache.Transform)
                 {
-                    var parentRt = self.UIBase.OwnerRectTransform.Transform.Parent.GameObject.RectTransform;
-                    RectTransformUtility.ScreenPointToLocalPointInRectangle(parentRt, screenPos, self.YIUIMgr().UICamera, out var targetLocalPosition);
-                    self.UIBase.OwnerRectTransform.LocalPosition = new Float3(targetLocalPosition.X, targetLocalPosition.Y, 0f);
+                    float ax = ndc.X * 0.5f + 0.5f;
+                    float ay = ndc.Y * 0.5f + 0.5f;
+                    RectTransform rt = self.UIBase.OwnerRectTransform;
+                    rt.AnchorMin = new Float2(ax, ay);
+                    rt.AnchorMax = new Float2(ax, ay);
+                    rt.Pivot = new Float2(0.5f, 0.5f);
+                    rt.AnchoredPosition = Float2.Zero;
                 }
             }
             else

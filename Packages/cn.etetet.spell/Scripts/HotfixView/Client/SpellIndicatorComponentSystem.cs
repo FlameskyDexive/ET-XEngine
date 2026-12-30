@@ -50,8 +50,10 @@ namespace ET.Client
 
         private static Camera FindMainCamera()
         {
-            var go = SceneFindHelper.Find("/Global/Main Camera");
-            if (go == null || !go.IsValid()) go = SceneFindHelper.Find("Main Camera");
+            var go = SceneFindHelper.Find("/Global/MainCamera")
+                ?? SceneFindHelper.Find("MainCamera")
+                ?? SceneFindHelper.Find("/Global/Main Camera")
+                ?? SceneFindHelper.Find("Main Camera");
             return go != null && go.IsValid() ? go.GetComponent<Camera>() : null;
         }
 

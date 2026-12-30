@@ -20,6 +20,7 @@ namespace ET.Client
         public GameObject GameObject;
         public RectTransform RectTransform;
         public Text Text;
+        public Text ShadowText;
         public Vector2 Velocity;
         public float Lifetime;
         public float Elapsed;

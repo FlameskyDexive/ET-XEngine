@@ -24,7 +24,18 @@ namespace ET.Client
                 if (uv.X >= 0f && uv.X <= 1f && uv.Y >= 0f && uv.Y <= 1f)
                 {
                     float groundY = terrain.SampleHeight(logicalPos);
-                    return new Float3(logicalPos.X, groundY, logicalPos.Z);
+                    if (!float.IsFinite(groundY))
+                    {
+                        groundY = terrain.SampleHeight(new Float3(logicalPos.X + 0.003f, logicalPos.Y, logicalPos.Z + 0.003f));
+                    }
+                    if (!float.IsFinite(groundY))
+                    {
+                        groundY = terrain.SampleHeight(new Float3(logicalPos.X - 0.003f, logicalPos.Y, logicalPos.Z - 0.003f));
+                    }
+                    if (float.IsFinite(groundY))
+                    {
+                        return new Float3(logicalPos.X, groundY, logicalPos.Z);
+                    }
                 }
             }
 

@@ -1,4 +1,6 @@
+using XEngine.Async;
 using XEngine.Runtime;
+using XEngine.Vector;
 
 namespace ET.Client
 {
@@ -8,46 +10,93 @@ namespace ET.Client
         {
             Unit caster = env.GetEntity<Unit>(node.Caster);
             Unit target = env.GetEntity<Unit>(node.Target);
+            if (caster == null || target == null)
+            {
+                return 0;
+            }
 
-            GameObject targetGameObject = target.GetComponent<GameObjectComponent>().GameObject;
-            Transform targetTransform = targetGameObject.GetComponent<BindPointComponent>().GetBindPoints()[node.TargetBindPoint];
-            
+            GameObject targetGameObject = target.GetComponent<GameObjectComponent>()?.GameObject;
+            if (targetGameObject == null || !targetGameObject.IsValid())
+            {
+                return 0;
+            }
+
+            Transform targetTransform = targetGameObject.Transform;
+            BindPointComponent targetBp = targetGameObject.GetComponent<BindPointComponent>();
+            if (targetBp != null && targetBp.TryGetBindPoint(node.TargetBindPoint, out Transform bpTransform))
+            {
+                targetTransform = bpTransform;
+            }
+
             CreateEffectOnPosAsync(caster, targetTransform, node.EffectName, node.CasterBindPoint, node.Duration, node).Coroutine();
-            
             return 0;
         }
-        
+
         private static async ETTask CreateEffectOnPosAsync(
-                Unit caster, Transform target, string effectName, 
+                Unit caster, Transform target, string effectName,
                 BindPoint casterBindPoint, int duration, BTCreateFakeBullet node)
         {
             EntityRef<Unit> casterRef = caster;
             GameObject go = await caster.Scene().GetComponent<ResourcesLoaderComponent>().LoadAssetAsync<GameObject>(effectName);
             caster = casterRef;
-            GameObject effect = EffectUnitHelper.Create(caster, casterBindPoint, go, true, duration);
-            await MoveToTarget(caster.Root(), effect.Transform, target, node);;
-        }
-        
-        private static async ETTask MoveToTarget(Scene root, Transform gameObject, Transform bindPoint, BTCreateFakeBullet node)
-        {
-            TimerComponent timerComponent = root.TimerComponent;
-            float startTime = Time.TimeSinceStartup;
-            while (Time.TimeSinceStartup - startTime < node.Duration)
+            if (caster == null || go == null || !go.IsValid())
             {
-                Float3 v = bindPoint.Position - gameObject.Position;
-                float dist = Float3.Length(v);
-                if (dist < 0.3f)
+                return;
+            }
+
+            GameObject effect = EffectUnitHelper.Create(caster, casterBindPoint, go, true, duration);
+            if (effect == null || !effect.IsValid())
+            {
+                return;
+            }
+
+            MoveToTargetAsync(effect, target, node.Speed, node.Duration).Forget();
+        }
+
+        private static async XTaskVoid MoveToTargetAsync(GameObject effectGo, Transform bindPoint, int speedMilli, int durationMs)
+        {
+            float maxSec = durationMs > 0 ? durationMs / 1000f : 5f;
+            float speed = speedMilli > 0 ? speedMilli / 1000f : 25f;
+            float elapsed = 0f;
+
+            bool hitTarget = false;
+            while (elapsed < maxSec)
+            {
+                if (effectGo == null || !effectGo.IsValid() || bindPoint == null || bindPoint.GameObject == null || !bindPoint.GameObject.IsValid())
                 {
                     break;
                 }
 
+                Float3 targetPos = bindPoint.Position;
+                Float3 curPos = effectGo.Transform.Position;
+                Float3 v = targetPos - curPos;
+                float dist = Float3.Length(v);
+                if (dist < 0.35f)
+                {
+                    hitTarget = true;
+                    break;
+                }
+
+                float dt = Maths.Clamp(Time.DeltaTime, 0.001f, 0.05f);
                 Float3 dir = v / dist;
-                gameObject.Position += dir * (node.Speed / 1000f * Time.DeltaTime);
-                gameObject.Rotation = Quaternion.LookRotationSafe(dir, Maths.Up());
-                
-                await timerComponent.WaitAsync(1);
+                float step = Maths.Min(dist, speed * dt);
+                effectGo.Transform.Position = curPos + dir * step;
+                effectGo.Transform.Rotation = Quaternion.LookRotationSafe(dir, Maths.Up());
+
+                elapsed += dt;
+                await XTask.Yield();
             }
-            XEngine.Runtime.EngineObject.Destroy(gameObject.GameObject);
+
+            if (hitTarget && effectGo != null && effectGo.IsValid())
+            {
+                // Brief impact hold so frost glow particles register on target impact before cleanup.
+                await XTask.Delay(System.TimeSpan.FromMilliseconds(120));
+            }
+
+            if (effectGo != null && effectGo.IsValid())
+            {
+                EngineObject.Destroy(effectGo);
+            }
         }
     }
 }

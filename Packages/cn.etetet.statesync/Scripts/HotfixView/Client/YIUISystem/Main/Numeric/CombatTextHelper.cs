@@ -26,8 +26,9 @@ namespace ET.Client
                 return;
             }
 
-            var unitPos = unit.Position;
-            Vector3 worldPos = new Vector3(unitPos.X, unitPos.Y + 2.0f, unitPos.Z);
+            Transform goTrans = unit.GetComponent<GameObjectComponent>()?.Transform;
+            var unitPos = (goTrans != null && goTrans.GameObject.IsValid()) ? goTrans.Position : unit.Position;
+            Vector3 worldPos = new Vector3(unitPos.X, unitPos.Y + 2.45f, unitPos.Z);
 
             if (delta < 0)
             {
@@ -38,16 +39,16 @@ namespace ET.Client
                 }
 
                 bool isCritical = IsCriticalDamage(unit, damageValue);
-                combatTextComponent.Show(worldPos, FormatValue(damageValue),
-                    isCritical ? new Color(1.0f, 0.76f, 0.2f, 1.0f) : new Color(1.0f, 0.2f, 0.2f, 1.0f),
-                    isCritical ? 52 : 44,
+                combatTextComponent.Show(worldPos, $"-{FormatValue(damageValue)}",
+                    isCritical ? new Color(1.0f, 0.88f, 0.12f, 1.0f) : new Color(1.0f, 0.25f, 0.15f, 1.0f),
+                    isCritical ? 72 : 58,
                     isCritical);
                 return;
             }
 
             long healValue = delta;
 
-            combatTextComponent.Show(worldPos, $"+{FormatValue(healValue)}", new Color(0.2f, 1.0f, 0.35f, 1.0f), 42, false);
+            combatTextComponent.Show(worldPos, $"+{FormatValue(healValue)}", new Color(0.2f, 1.0f, 0.35f, 1.0f), 48, false);
         }
 
         private static CombatTextComponent GetOrCreateCombatTextComponent(Scene scene)

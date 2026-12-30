@@ -3,7 +3,7 @@
   "$type": "XEngine.Runtime.GameObject, XEngine.Runtime",
   "Name": "TrainingDummy",
   "AssetPath": "",
-  "Identifier": "cb987398-af9c-44fd-8913-b54e7729d7b5",
+  "Identifier": "ac1439ae-936d-4d02-b076-26522dbac722",
   "Static": 0B,
   "Enabled": 1B,
   "EnabledInHierarchy": 1B,
@@ -35,7 +35,7 @@
       "$id": 3,
       "$type": "XEngine.Runtime.MeshRenderer, XEngine.Runtime",
       "Mesh": {
-        "AssetID": "f40a9090-52f1-d8eb-83c5-74a8409f6b23"
+        "AssetID": "bc608952-74e0-cb59-372e-61059c4a7578"
       },
       "Materials": {
         "$id": 4,
@@ -59,49 +59,59 @@
       "ReceiveShadows": true,
       "RayTracingMode": 2L,
       "RayTracingSubMeshFlags": 3L,
-      "_identifier": "cdaeb265-3cbd-46f4-a02a-a1bae8e83a73",
+      "_identifier": "bac66368-02fd-4d16-ae08-5dd984e28740",
       "_enabled": true,
       "_enabledInHierarchy": true,
       "HideFlags": 0L,
       "AssetPath": "",
       "AssetID": "00000000-0000-0000-0000-000000000000",
-      "Name": ""
+      "Name": "NewMeshRenderer"
     },
     {
       "$id": 5,
+      "$type": "XEngine.Runtime.BoxCollider, XEngine.Runtime",
+      "size": {
+        "X": 1.2F,
+        "Y": 2F,
+        "Z": 1.2F
+      },
+      "Center": {
+        "X": 0F,
+        "Y": 1F,
+        "Z": 0F
+      },
+      "Rotation": {
+        "X": 0F,
+        "Y": 0F,
+        "Z": 0F
+      },
+      "isTrigger": false,
+      "sharedMaterial": {
+        "AssetID": "00000000-0000-0000-0000-000000000000"
+      },
+      "sweepVelocityThreshold": 0F,
+      "_identifier": "c20cec23-7fe6-4b39-8f5b-d20ce0147475",
+      "_enabled": true,
+      "_enabledInHierarchy": true,
+      "HideFlags": 0L,
+      "AssetPath": "",
+      "AssetID": "00000000-0000-0000-0000-000000000000",
+      "Name": "NewBoxCollider"
+    },
+    {
+      "$id": 6,
       "$type": "ET.Client.BindPointComponent, ET.ModelView",
       "BindPoints": {
-        "$id": 6,
+        "$id": 7,
         "entries": [
-          {
-            "key": 8L,
-            "value": {
-              "$id": 7,
-              "_localPosition": {
-                "X": 0F,
-                "Y": 1F,
-                "Z": 0F
-              },
-              "_localScale": {
-                "X": 1F,
-                "Y": 1F,
-                "Z": 1F
-              },
-              "_localRotation": {
-                "X": -0F,
-                "Y": -0F,
-                "Z": -0F,
-                "W": 1F
-              }
-            }
-          }
+
         ],
         "$comparer": {
           "$id": 8,
           "$type": "ET.Client.BindPointComparer, ET.ModelView"
         }
       },
-      "_identifier": "450f6dcf-efdf-4368-a707-5ef7d94a1ef9",
+      "_identifier": "21f6d17b-9ae8-464c-824b-9fb7cb1bd481",
       "_enabled": true,
       "_enabledInHierarchy": true,
       "HideFlags": 0L,
@@ -115,16 +125,32 @@
       "$id": 9,
       "Name": "HPPoint",
       "AssetPath": "",
-      "Identifier": "2cf09fa8-8e0d-46f4-b3c0-1d896bed8371",
+      "Identifier": "b5797941-9f06-4980-ac28-b2f9d17f7485",
       "Static": 0B,
       "Enabled": 1B,
       "EnabledInHierarchy": 1B,
       "TagIndex": 0,
-      "LayerIndex": 7,
+      "LayerIndex": 0,
       "HideFlags": 0,
       "Transform": {
-        "$id": 7,
-        "$type": "XEngine.Vector.Transform, XEngine.Runtime"
+        "$id": 10,
+        "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+        "_localPosition": {
+          "X": 0F,
+          "Y": 2.3F,
+          "Z": 0F
+        },
+        "_localScale": {
+          "X": 1F,
+          "Y": 1F,
+          "Z": 1F
+        },
+        "_localRotation": {
+          "X": 0F,
+          "Y": 0F,
+          "Z": 0F,
+          "W": 1F
+        }
       },
       "Components": [
 
@@ -133,5 +159,7 @@
 
       ]
     }
-  ]
+  ],
+  "PrefabComponentCount": 1,
+  "PrefabChildCount": 0
 }

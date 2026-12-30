@@ -63,7 +63,7 @@ namespace ET.Client
             Transform bindPointTransform = null;
             if (bindPointComponent != null)
             {
-                bindPointComponent.GetBindPoints().TryGetValue(bindPoint, out bindPointTransform);
+                bindPointComponent.TryGetBindPoint(bindPoint, out bindPointTransform);
             }
 
             GameObject effect = gameObject;
