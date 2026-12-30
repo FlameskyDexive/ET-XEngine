@@ -9,6 +9,10 @@ namespace ET.Client
         {
             using var _ = input ; // 方法结束时回收消息
             Room room = root.GetComponent<Room>();
+            if (room == null || room.IsReplay)
+            {
+                return;
+            }
             
             Log.Debug($"OneFrameInputs: {room.AuthorityFrame + 1} {input.ToJson()}");
                         

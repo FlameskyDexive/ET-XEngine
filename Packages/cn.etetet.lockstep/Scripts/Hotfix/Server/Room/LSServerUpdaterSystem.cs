@@ -44,7 +44,7 @@ namespace ET.Server
             OneFrameInputs oneFrameInputs = frameBuffer.FrameInputs(frame);
             frameBuffer.MoveForward(frame);
 
-            if (oneFrameInputs.Inputs.Count == LSConstValue.MatchCount)
+            if (oneFrameInputs.Inputs.Count == room.PlayerIds.Count)
             {
                 return oneFrameInputs;
             }

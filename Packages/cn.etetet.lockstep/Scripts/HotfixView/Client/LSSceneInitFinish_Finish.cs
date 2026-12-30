@@ -5,6 +5,12 @@ namespace ET.Client
     {
         protected override async ETTask Run(Scene clientScene, LSSceneInitFinish args)
         {
+            EntityRef<Scene> clientSceneRef = clientScene;
+            if (clientScene.Name != null && clientScene.Name.StartsWith("LSBot"))
+            {
+                return;
+            }
+
             Room room = clientScene.GetComponent<Room>();
             EntityRef<Room> roomRef = room;
             
@@ -17,6 +23,11 @@ namespace ET.Client
             {
                 room.AddComponent<LSOperaComponent>();
             }
+
+            clientScene = clientSceneRef;
+            room = roomRef;
+            LSUIComponent ui = clientScene.GetComponent<LSUIComponent>();
+            ui?.ShowRoomHud(room);
 
             await ETTask.CompletedTask;
         }

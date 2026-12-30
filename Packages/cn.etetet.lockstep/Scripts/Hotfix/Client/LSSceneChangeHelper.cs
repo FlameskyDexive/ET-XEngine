@@ -37,25 +37,38 @@ namespace ET.Client
         // 场景切换协程
         public static async ETTask SceneChangeToReplay(Scene root, Replay replay)
         {
-            root.RemoveComponent<Room>();
+            try
+            {
+                root.RemoveComponent<Room>();
 
-            Room room = root.AddComponent<Room>();
-            room.Name = "Map1";
-            room.IsReplay = true;
-            room.Replay = replay;
-            room.LSWorld = new LSWorld(SceneType.LockStepClient);
-            room.Init(replay.UnitInfos, root.GetSingleton<TimeInfo>().ServerNow());
+                Room room = root.AddComponent<Room>();
+                room.Name = "Map1";
+                room.IsReplay = true;
+                room.Replay = replay;
+                room.LSWorld = new LSWorld(SceneType.LockStepClient);
+                room.Init(replay.UnitInfos, root.GetSingleton<TimeInfo>().ServerNow());
 
-            EntityRef<Scene> rootRef = root;
-            EntityRef<Room> roomRef = room;
-            // 等待表现层订阅的事件完成
-            await EventSystem.Instance.PublishAsync(root, new LSSceneChangeStart() {Room = room});
+                EntityRef<Scene> rootRef = root;
+                EntityRef<Room> roomRef = room;
+                // 等待表现层订阅的事件完成
+                await EventSystem.Instance.PublishAsync(root, new LSSceneChangeStart() {Room = room});
 
-            room = roomRef;
-            room.AddComponent<LSReplayUpdater>();
-            // 这个事件中可以订阅取消loading
-            root = rootRef;
-            EventSystem.Instance.Publish(root, new LSSceneInitFinish());
+                room = roomRef;
+                if (room == null)
+                {
+                    Log.Error("SceneChangeToReplay: room became null after LSSceneChangeStart");
+                    return;
+                }
+
+                room.AddComponent<LSReplayUpdater>();
+                // 这个事件中可以订阅取消loading
+                root = rootRef;
+                EventSystem.Instance.Publish(root, new LSSceneInitFinish());
+            }
+            catch (System.Exception e)
+            {
+                Log.Error(e);
+            }
         }
         
         // 场景切换协程
@@ -65,6 +78,7 @@ namespace ET.Client
 
             Room room = root.AddComponent<Room>();
             room.Name = "Map1";
+            room.IsReconnected = true;
             
             room.LSWorld = new LSWorld(SceneType.LockStepClient);
             room.Init(message.UnitInfos, message.StartTime, message.Frame);

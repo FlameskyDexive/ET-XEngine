@@ -48,5 +48,11 @@ namespace ET
         public bool IsReplay { get; set; }
         
         public int SpeedMultiply { get; set; }
+
+        public int RollbackCount { get; set; }
+
+        public int HashFailCount { get; set; }
+
+        public bool IsReconnected { get; set; }
     }
 }

@@ -5,6 +5,11 @@ namespace ET.Server
     {
         protected override async ETTask Run(Scene root, EntryEvent2 args)
         {
+            if (root.Name != null && root.Name.StartsWith("LSBot"))
+            {
+                return;
+            }
+
             LogMsg.Instance.AddIgnore(typeof(ServiceHeartbeatRequest));
             LogMsg.Instance.AddIgnore(typeof(ServiceHeartbeatResponse));
             

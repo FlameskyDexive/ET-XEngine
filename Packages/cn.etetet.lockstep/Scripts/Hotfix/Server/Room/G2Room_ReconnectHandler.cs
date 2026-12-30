@@ -8,6 +8,16 @@ namespace ET.Server
         protected override async ETTask Run(Scene root, G2Room_Reconnect request, Room2G_Reconnect response)
         {
             Room room = root.GetComponent<Room>();
+            RoomServerComponent roomServerComponent = room.GetComponent<RoomServerComponent>();
+            if (roomServerComponent != null)
+            {
+                RoomPlayer roomPlayer = roomServerComponent.GetChild<RoomPlayer>(request.PlayerId);
+                if (roomPlayer != null)
+                {
+                    roomPlayer.IsOnline = true;
+                }
+            }
+
             response.StartTime = room.StartTime;
             LSUnitComponent lsUnitComponent = room.LSWorld.GetComponent<LSUnitComponent>();
             foreach (long playerId in room.PlayerIds)

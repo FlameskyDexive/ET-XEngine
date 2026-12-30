@@ -19,6 +19,28 @@
 			}
 
 			session = sessionRef;
+			player = playerRef;
+			PlayerRoomComponent playerRoomComponent = player.GetComponent<PlayerRoomComponent>();
+			if (playerRoomComponent != null)
+			{
+				ActorId roomActorId = playerRoomComponent.RoomActorId;
+				Scene gateRoot = session.Root();
+				G2Room_Reconnect g2RoomReconnect = G2Room_Reconnect.Create();
+				g2RoomReconnect.PlayerId = playerId;
+				Room2G_Reconnect room2GReconnect = await gateRoot.GetComponent<MessageSender>().Call(roomActorId, g2RoomReconnect) as Room2G_Reconnect;
+				session = sessionRef;
+				if (session != null && room2GReconnect != null && room2GReconnect.Error == ErrorCode.ERR_Success)
+				{
+					G2C_Reconnect g2CReconnect = G2C_Reconnect.Create();
+					g2CReconnect.StartTime = room2GReconnect.StartTime;
+					g2CReconnect.Frame = room2GReconnect.Frame;
+					g2CReconnect.UnitInfos.AddRange(room2GReconnect.UnitInfos);
+					session.Send(g2CReconnect);
+					return;
+				}
+			}
+
+			session = sessionRef;
             Fiber fiber = session.Fiber();
 			Scene root = session.Root();
 			EntityRef<Scene> rootRef = root;

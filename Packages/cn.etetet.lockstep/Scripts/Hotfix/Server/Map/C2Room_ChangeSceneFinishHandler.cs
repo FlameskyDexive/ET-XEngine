@@ -27,11 +27,21 @@ namespace ET.Server
             room2CStart.StartTime = room.GetSingleton<TimeInfo>().ServerNow();
 
             roomServerComponent = room.GetComponent<RoomServerComponent>();
+            List<RoomPlayer> players = new(roomServerComponent.Children.Count);
             foreach (RoomPlayer rp in roomServerComponent.Children.Values)
             {
+                players.Add(rp);
+            }
+            players.Sort((a, b) => a.Id.CompareTo(b.Id));
+
+            int count = players.Count;
+            for (int idx = 0; idx < count; idx++)
+            {
+                RoomPlayer rp = players[idx];
                 LockStepUnitInfo lockStepUnitInfo = LockStepUnitInfo.Create();
                 lockStepUnitInfo.PlayerId = rp.Id;
-                lockStepUnitInfo.Position = new TSVector(20, 0, -10);
+                int spawnX = -2 * (count - 1) + idx * 4;
+                lockStepUnitInfo.Position = new TSVector(spawnX, 0, 4);
                 lockStepUnitInfo.Rotation = TSQuaternion.identity;
                 room2CStart.UnitInfo.Add(lockStepUnitInfo);
             }

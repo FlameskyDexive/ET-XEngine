@@ -1,4 +1,5 @@
 ﻿using XEngine.Runtime;
+using XEngine.Vector;
 
 namespace ET.Client
 {
@@ -24,32 +25,54 @@ namespace ET.Client
             EntityRef<LSUnitComponent> lsUnitComponentRef = lsUnitComponent;
             Scene root = self.Root();
             EntityRef<Scene> rootRef = root;
+
+            int playerIndex = 0;
             foreach (long playerId in room.PlayerIds)
             {
+                playerIndex++;
                 lsUnitComponent = lsUnitComponentRef;
                 LSUnit lsUnit = lsUnitComponent.GetChild<LSUnit>(playerId);
+                if (lsUnit == null)
+                {
+                    continue;
+                }
+
                 long unitId = lsUnit.Id;
-                var initPos = lsUnit.Position.ToVector();
+                Float3 logicalPos = lsUnit.Position.ToVector();
+                Quaternion logicalRot = lsUnit.Rotation.ToQuaternion();
 
                 room = roomRef;
                 ResourcesLoaderComponent loader = room.GetComponent<ResourcesLoaderComponent>();
                 GameObject unitGo = await loader.LoadAssetAsync<GameObject>("Packages/cn.etetet.map/Bundles/Units/Mage.prefab");
                 if (unitGo == null)
                 {
-                    unitGo = new GameObject($"LSUnit_{playerId}");
+                    unitGo = new GameObject($"LSUnit_P{playerIndex}_{playerId}");
+                }
+                else
+                {
+                    unitGo.Name = $"LSUnit_P{playerIndex}_{playerId}";
                 }
 
                 root = rootRef;
                 GlobalComponent globalComponent = root.GetComponent<GlobalComponent>();
-                if (globalComponent?.Unit != null)
+                if (globalComponent?.Unit != null && globalComponent.Unit.GameObject.IsValid())
                 {
                     unitGo.Transform.SetParent(globalComponent.Unit, false);
                 }
 
-                unitGo.Transform.Position = initPos;
+                unitGo.Transform.Position = LSViewTerrainHelper.WithGroundY(logicalPos);
+                unitGo.Transform.Rotation = logicalRot;
 
                 self = selfRef;
+                if (self == null)
+                {
+                    EngineObject.Destroy(unitGo);
+                    return;
+                }
+
                 LSUnitView lsUnitView = self.AddChildWithId<LSUnitView, GameObject>(unitId, unitGo);
+                lsUnitView.Position = logicalPos;
+                lsUnitView.Rotation = logicalRot;
                 lsUnitView.AddComponent<LSAnimatorComponent>();
             }
         }

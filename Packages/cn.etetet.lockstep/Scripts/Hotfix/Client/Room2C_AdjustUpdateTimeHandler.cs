@@ -6,6 +6,10 @@ namespace ET.Client
         protected override async ETTask Run(Scene root, Room2C_AdjustUpdateTime message)
         {
             Room room = root.GetComponent<Room>();
+            if (room == null || room.IsReplay || room.FixedTimeCounter == null)
+            {
+                return;
+            }
             int newInterval = (1000 + (message.DiffTime - LSConstValue.UpdateInterval)) * LSConstValue.UpdateInterval / 1000;
 
             if (newInterval < 40)

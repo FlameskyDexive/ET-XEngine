@@ -5,17 +5,25 @@ namespace ET.Client
     {
         protected override async ETTask Run(Scene root, Room2C_CheckHashFail message)
         {
+            Room room = root.GetComponent<Room>();
+            if (room != null)
+            {
+                room.HashFailCount++;
+            }
+
             LSWorld serverWorld = MemoryPackHelper.Deserialize(typeof(LSWorld), message.LSWorldBytes, 0, message.LSWorldBytes.Length) as LSWorld;
             using (root.AddChild(serverWorld))
             {
-                Log.Debug($"check hash fail, server: {message.Frame} {serverWorld.ToJson()}");
+                Log.Error($"check hash fail, server: {message.Frame} {serverWorld.ToJson()}");
             }
 
-            Room room = root.GetComponent<Room>();
-            LSWorld clientWorld = room.GetLSWorld(SceneType.LockStepClient, message.Frame);
-            using (root.AddChild(clientWorld))
+            if (room != null)
             {
-                Log.Debug($"check hash fail, client: {message.Frame} {clientWorld.ToJson()}");
+                LSWorld clientWorld = room.GetLSWorld(SceneType.LockStepClient, message.Frame);
+                using (root.AddChild(clientWorld))
+                {
+                    Log.Error($"check hash fail, client: {message.Frame} {clientWorld.ToJson()}");
+                }
             }
             
             await ETTask.CompletedTask;

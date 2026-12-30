@@ -33,6 +33,7 @@ namespace ET.Client
         // 回滚
         public static void Rollback(Room room, int frame)
         {
+            room.RollbackCount++;
             room.LSWorld.Dispose();
             FrameBuffer frameBuffer = room.FrameBuffer;
             
