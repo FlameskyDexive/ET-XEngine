@@ -34,8 +34,7 @@
         "y": 228F,
         "width": 174F,
         "height": 28F,
-        "pivotX": 0F,
-        "pivotY": 0F,
+        "pivotX": 0.5F, "pivotY": 0.5F,
         "borderL": 0F,
         "borderB": 0F,
         "borderR": 0F,
@@ -111,8 +110,7 @@
             ],
             "Alignment": 9L,
             "CustomPivot": {
-              "X": 0F,
-              "Y": 0F
+              "X": 0.5F, "Y": 0.5F
             },
             "PivotUnit": 0L,
             "Border": {

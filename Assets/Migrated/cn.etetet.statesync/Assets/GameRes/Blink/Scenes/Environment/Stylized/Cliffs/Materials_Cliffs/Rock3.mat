@@ -89,7 +89,7 @@
         },
         {
           "key": "_Parallax",
-          "value": 0.02F
+          "value": 0F
         }
       ]
     },
@@ -124,12 +124,6 @@
           "key": "_NormalTex",
           "value": {
             "AssetID": "7090e758-51e2-4e3c-9682-bff239ca215c"
-          }
-        },
-        {
-          "key": "_SurfaceTex",
-          "value": {
-            "AssetID": "f58dd6a5-4c7b-4c88-bbae-c2aeea4c90a3"
           }
         }
       ]

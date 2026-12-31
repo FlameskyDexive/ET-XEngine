@@ -1,0 +1,48 @@
+{
+  "$type": "XEngine.Runtime.Resources.Material, XEngine.Runtime",
+  "Name": "DefaultWhite",
+  "_shader": {
+    "AssetID": "87bedf66-4e8b-0056-bc2e-4f8c7fc22a5a"
+  },
+  "_properties": {
+    "_colors": {
+      "entries": [
+        {
+          "key": "_MainColor",
+          "value": { "R": 0.92F, "G": 0.92F, "B": 0.92F, "A": 1F }
+        }
+      ]
+    },
+    "_vectors2": {
+      "entries": [
+        { "key": "_Tiling", "value": { "X": 1F, "Y": 1F } },
+        { "key": "_Offset", "value": { "X": 0F, "Y": 0F } }
+      ]
+    },
+    "_vectors3": { "entries": [] },
+    "_vectors4": { "entries": [] },
+    "_floats": {
+      "entries": [
+        { "key": "_AlphaClip", "value": 0F },
+        { "key": "_AlphaCutoff", "value": 0.5F },
+        { "key": "_Cull", "value": 2F },
+        { "key": "_Surface", "value": 0F },
+        { "key": "_Blend", "value": 0F },
+        { "key": "_ZWrite", "value": 1F },
+        { "key": "_SrcBlend", "value": 1F },
+        { "key": "_DstBlend", "value": 0F }
+      ]
+    },
+    "_ints": { "entries": [] },
+    "_matrices": { "entries": [] },
+    "_matrixArr": { "entries": [] },
+    "_textures": {
+      "entries": [
+        {
+          "key": "_MainTex",
+          "value": { "AssetID": "d1000001-0000-4000-a000-000000000001" }
+        }
+      ]
+    }
+  }
+}

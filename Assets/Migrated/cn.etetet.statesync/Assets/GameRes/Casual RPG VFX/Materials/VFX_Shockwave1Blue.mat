@@ -1,0 +1,39 @@
+{
+  "$type": "XEngine.Runtime.Resources.Material, XEngine.Runtime",
+  "Name": "VFX_Shockwave1Blue",
+  "_shader": {
+    "AssetID": "ef989fb1-f1ef-5e55-9c2c-d342ef352b13"
+  },
+  "_properties": {
+    "_colors": {
+      "entries": [
+        {
+          "key": "_MainColor",
+          "value": { "R": 0.82F, "G": 0.96F, "B": 1F, "A": 1F }
+        }
+      ]
+    },
+    "_floats": {
+      "entries": [
+        { "key": "_Cull", "value": 0F },
+        { "key": "_AlphaClip", "value": 0F },
+        { "key": "_Cutoff", "value": 0.5F },
+        { "key": "_SoftParticlesFactor", "value": 0F }
+      ]
+    },
+    "_textures": {
+      "entries": [
+        {
+          "key": "_MainTex",
+          "value": { "AssetID": "d4e3ca4d-4b73-4813-8c44-8473392dc375" }
+        }
+      ]
+    },
+    "_vectors2": { "entries": [] },
+    "_vectors3": { "entries": [] },
+    "_vectors4": { "entries": [] },
+    "_ints": { "entries": [] },
+    "_matrices": { "entries": [] },
+    "_matrixArr": { "entries": [] }
+  }
+}

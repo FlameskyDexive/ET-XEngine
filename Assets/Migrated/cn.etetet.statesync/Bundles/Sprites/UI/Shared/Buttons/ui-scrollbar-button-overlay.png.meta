@@ -50,7 +50,28 @@
       "Slices": {
         "$id": 3,
         "$values": [
-
+          {
+            "$id": 4,
+            "Name": "ui-scrollbar-button-overlay",
+            "Rect": [
+              0,
+              0,
+              32,
+              32
+            ],
+            "Alignment": 9L,
+            "CustomPivot": {
+              "X": 0.5F,
+              "Y": 0.5F
+            },
+            "PivotUnit": 0L,
+            "Border": {
+              "X": 13F,
+              "Y": 13F,
+              "Z": 13F,
+              "W": 13F
+            }
+          }
         ]
       }
     }

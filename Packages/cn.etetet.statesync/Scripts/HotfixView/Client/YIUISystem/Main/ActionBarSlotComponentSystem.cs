@@ -16,6 +16,19 @@ namespace ET.Client
         private static void YIUIInitialize(this ActionBarSlotComponent self)
         {
             self.ResetInfo();
+            GameObject owner = self.UIBase?.OwnerGameObject;
+            if (owner != null && owner.IsValid())
+            {
+                foreach (XEngine.Runtime.UI.Text txt in owner.GetComponentsInChildren<XEngine.Runtime.UI.Text>())
+                {
+                    if (txt != null && txt.IsValid() && txt.GameObject.Name == "Timer")
+                    {
+                        txt.Size = 20;
+                        txt.Alignment = XEngine.Runtime.UI.TextAlignment.CenterMiddle;
+                        txt.TextColor = new Color(1.0f, 0.92f, 0.35f, 1.0f);
+                    }
+                }
+            }
         }
 
         [EntitySystem]

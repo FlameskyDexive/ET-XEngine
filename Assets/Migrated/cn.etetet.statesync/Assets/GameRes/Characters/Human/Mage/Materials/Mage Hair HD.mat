@@ -89,7 +89,15 @@
         },
         {
           "key": "_Parallax",
-          "value": 0.02F
+          "value": 0F
+        },
+        {
+          "key": "_Roughness",
+          "value": 0.72F
+        },
+        {
+          "key": "_Metallic",
+          "value": 0F
         }
       ]
     },

@@ -50,7 +50,28 @@
       "Slices": {
         "$id": 3,
         "$values": [
-
+          {
+            "$id": 4,
+            "Name": "Item Selected Border",
+            "Rect": [
+              0,
+              0,
+              64,
+              64
+            ],
+            "Alignment": 9L,
+            "CustomPivot": {
+              "X": 0.5F,
+              "Y": 0.5F
+            },
+            "PivotUnit": 0L,
+            "Border": {
+              "X": 10F,
+              "Y": 10F,
+              "Z": 10F,
+              "W": 10F
+            }
+          }
         ]
       }
     }

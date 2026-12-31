@@ -50,7 +50,28 @@
       "Slices": {
         "$id": 3,
         "$values": [
-
+          {
+            "$id": 4,
+            "Name": "ChatFrameBorder",
+            "Rect": [
+              0,
+              0,
+              64,
+              128
+            ],
+            "Alignment": 9L,
+            "CustomPivot": {
+              "X": 0.5F,
+              "Y": 0.5F
+            },
+            "PivotUnit": 0L,
+            "Border": {
+              "X": 10F,
+              "Y": 9F,
+              "Z": 9F,
+              "W": 30F
+            }
+          }
         ]
       }
     }

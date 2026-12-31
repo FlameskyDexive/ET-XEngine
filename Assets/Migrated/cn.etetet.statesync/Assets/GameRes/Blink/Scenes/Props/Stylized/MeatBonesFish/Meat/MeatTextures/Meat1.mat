@@ -127,12 +127,6 @@
           }
         },
         {
-          "key": "_SurfaceTex",
-          "value": {
-            "AssetID": "b4fd6468-7235-450f-8115-4f22b0456ebe"
-          }
-        },
-        {
           "key": "_ParallaxMap",
           "value": {
             "AssetID": "590df865-b81f-4bb2-908f-f75380eee76f"

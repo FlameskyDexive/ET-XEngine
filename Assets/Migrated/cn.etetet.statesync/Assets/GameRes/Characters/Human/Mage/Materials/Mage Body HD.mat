@@ -13,9 +13,9 @@
         {
           "key": "_MainColor",
           "value": {
-            "R": 0.8F,
-            "G": 0.8F,
-            "B": 0.8F,
+            "R": 1F,
+            "G": 1F,
+            "B": 1F,
             "A": 1F
           }
         }
@@ -89,7 +89,15 @@
         },
         {
           "key": "_Parallax",
-          "value": 0.02F
+          "value": 0F
+        },
+        {
+          "key": "_Roughness",
+          "value": 0.65F
+        },
+        {
+          "key": "_Metallic",
+          "value": 0F
         }
       ]
     },

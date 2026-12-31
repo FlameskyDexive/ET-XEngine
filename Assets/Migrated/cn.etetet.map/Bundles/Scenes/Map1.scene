@@ -9487,7 +9487,7 @@
                 },
                 "Materials": [
                   {
-                    "AssetID": "d7009b28-9353-6559-8847-62e877cec576"
+                    "AssetID": "d7009b28-9353-6559-8847-62e877cec577"
                   }
                 ]
               }
@@ -9643,10 +9643,10 @@
                 "Z": 1F
               },
               "_localRotation": {
-                "X": 0.36193767F,
-                "Y": 0.55788386F,
-                "Z": -0.6864759F,
-                "W": 0.2941388F
+                "X": 0.6864759F,
+                "Y": 0.2941388F,
+                "Z": 0.36193767F,
+                "W": -0.55788386F
               }
             },
             "Components": [
@@ -9671,7 +9671,12 @@
                   "B": 0.79432184F,
                   "A": 1F
                 },
-                "Intensity": 1.8F
+                "Intensity": 1.6F,
+                "CastShadows": true,
+                "ShadowStrength": 0.75F,
+                "ShadowDistance": 120F,
+                "ShadowBias": 0.002F,
+                "ShadowNormalBias": 0.02F
               }
             ],
             "Children": [
@@ -9690,7 +9695,7 @@
       "B": 0.7176471F,
       "A": 1F
     },
-    "Density": 0.0018F,
+    "Density": 0.0032F,
     "Start": 0F,
     "End": 400F
   },

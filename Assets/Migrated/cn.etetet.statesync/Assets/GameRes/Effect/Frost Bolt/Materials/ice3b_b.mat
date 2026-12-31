@@ -13,10 +13,7 @@
         {
           "key": "_MainColor",
           "value": {
-            "R": 1F,
-            "G": 1F,
-            "B": 1F,
-            "A": 1F
+            "R": 2.4F, "G": 4.2F, "B": 5.5F, "A": 1F
           }
         }
       ]
@@ -73,7 +70,7 @@
         },
         {
           "key": "_Blend",
-          "value": 2F
+          "value": 0F
         },
         {
           "key": "_ZWrite",
@@ -89,7 +86,7 @@
         },
         {
           "key": "_Parallax",
-          "value": 0.02F
+          "value": 0F
         }
       ]
     },
@@ -117,7 +114,7 @@
         {
           "key": "_MainTex",
           "value": {
-            "AssetID": "b265a353-ac8b-4271-a70d-f7046a34a94f"
+            "AssetID": "c1000001-0000-4000-a000-000000000014"
           }
         }
       ]
