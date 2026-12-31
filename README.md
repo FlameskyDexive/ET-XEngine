@@ -1,3 +1,55 @@
+<div align="center">
+
+# ET-XEngine
+
+**基于 [XEngine](https://github.com/FlameskyDexive/XEngine)（`V1.2.7f1`）与 `.NET 11` 的 ET11 完整迁移版（状态同步 + 帧同步）**
+
+[![XEngine](https://img.shields.io/badge/XEngine-V1.2.7f1-blue?style=flat-square)](https://github.com/FlameskyDexive/XEngine/releases/tag/v1.2.7f1)
+[![.NET](https://img.shields.io/badge/.NET-11.0-512BD4?style=flat-square&logo=dotnet)](https://dotnet.microsoft.com)
+[![Engine Docs](https://img.shields.io/badge/XEngine%20Docs-在线文档-0A7EA4?style=flat-square)](https://flameskydexive.github.io/XEngine/)
+[![Engine License](https://img.shields.io/badge/XEngine%20License-MIT-green?style=flat-square)](https://github.com/FlameskyDexive/XEngine/blob/main/LICENSE)
+
+</div>
+
+## 🎮 适配引擎：XEngine 版本说明与介绍
+
+| 项目 | 说明 |
+| --- | --- |
+| **当前适配引擎版本** | **[XEngine `V1.2.7f1`](https://github.com/FlameskyDexive/XEngine/releases/tag/v1.2.7f1)**（配套 **XHub `0.1.6`**，运行时目标 **`.NET 11.0 / CoreCLR`**） |
+| **引擎开源仓库** | <https://github.com/FlameskyDexive/XEngine> |
+| **官方文档** | <https://flameskydexive.github.io/XEngine/> |
+| **版本发布 / 下载** | <https://github.com/FlameskyDexive/XEngine/releases> |
+
+**XEngine 简介**：XEngine 是一款采用 **MIT 协议开源**的纯 C# / `.NET 11` 实时 2D/3D **AI 原生游戏引擎**，运行时、编辑器与工具链全部以现代 C# 编写。它采用开发者熟悉的组件化心智模型（`GameObject` + `MonoBehaviour`、Scene / Hierarchy / Inspector / Project / Console / Game 视图、预制体、`.meta` GUID 与人类可读的文本优先资产格式），并具备以下核心特性：
+
+- **AI 原生工作流**：内核内置双通道 MCP（离线 `xengine-cli` + 编辑器内 `--serve` 运行时控制），支持风险分级、`dryRun`、实时场景编辑与截图验收。
+- **统一 RHI 七后端**：D3D12 · D3D11 · Vulkan · OpenGL · Metal · WebGPU · WebGL2 共享一套抽象层，配套 Standard Render Pipeline（Forward+、实时阴影、SSGI / DDGI、Virtual Geometry、硬件光线追踪、Shader Graph）。
+- **高性能与跨平台**：零分配 `XTask` 异步框架、编译期 Roslyn 性能分析器（PR0001–PR0011）；支持 Windows、Linux、macOS、Android 与微信 / 抖音小游戏（鸿蒙 HarmonyOS、iOS、WASM 持续推进中）。
+
+> 本仓库 **ET-XEngine** 将原版 Unity 2022 + ET11 完整迁移至 **XEngine + `.NET 11`**，保留 `Packages/cn.etetet.*` 模块化包架构、全量 ET / YIUI Roslyn 分析器、YIUI 框架、XAssets 资源加载、本地 `cn.etetet.mathematics` 数学库与 DotRecast 寻路，并同时支持**状态同步**（默认 `cn.etetet.statesync`）与**帧同步**（`cn.etetet.lockstep`）一键切换。
+
+---
+
+## 🎬 实机演示
+
+### 1. 状态同步（StateSync）全流程实战
+
+登录 → 羊皮纸大厅 → `Map1` 阳光谷地与实时阴影 → 紫金法师 / 橡木木桩 / 9-Slice 血条 / WoW 圆形小地图 → 寒冰箭弹道与爆散（`-5`）→ 暴风雪三层贴地冰环与雪花（`-3`）→ 冰霜新星与普攻暴击（`-20`）→ 3D 野猪驯服爱心特效。
+
+![ET-XEngine 状态同步全流程实战演示](docs/videos/ET-XEngine-StateSync-Demo.gif)
+
+> 高清原视频：[docs/videos/ET-XEngine-StateSync-Demo.mp4](docs/videos/ET-XEngine-StateSync-Demo.mp4)
+
+### 2. 帧同步（Lockstep）双端联机
+
+登录 → 帧同步大厅（1P / 2P / 回放）→ `Map1` 双端并发联机移动与预测回滚（`HashCheck: OK 0 Fail`）→ 断线重连 → 确定性回放倍速 / 切换视角 / 跳帧。
+
+![ET-XEngine 帧同步双端联机演示](docs/videos/ET-XEngine-Lockstep-Demo.gif)
+
+> 高清原视频：[docs/videos/ET-XEngine-Lockstep-Demo.mp4](docs/videos/ET-XEngine-Lockstep-Demo.mp4)
+
+---
+
 # ET11 介绍!
 
 > 写给正在用 ET10 的同学：master 分支（ET11）与 ET10 在 2026 年 7 月底分叉，之后 ET11 前进了 137 个提交，ET10 只多了 1 个提交，且该提交做的事 ET11 也做了（还多带了回归测试）。ET11 是 ET10 的完整超集：切过去不会丢任何东西，只会多得下面的改进。
